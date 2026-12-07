@@ -1,0 +1,7 @@
+// Entry point. Build:
+//   npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css
+@import 'tokens';
+@import 'master';
+@import 'base';
+@import 'grid';
+@import '_paper'; // explicit partial: 'paper' would be ambiguous with this file

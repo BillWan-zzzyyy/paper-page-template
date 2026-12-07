@@ -1,0 +1,91 @@
+// Design tokens. Colours follow www.zhengyangwan.com so paper pages and the
+// personal site read as one family. Change the values here to re-theme.
+
+@mixin light-tokens {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f5f5f7;
+  --text: #1a1a1a;
+  --meta: #5c5c61;
+  --heading: #16233f;
+  --accent: #b4161b;
+  --accent-hover: #8f1115;
+  --on-accent: #ffffff;
+  --hairline: rgba(29, 29, 31, 0.12);
+  // Header link buttons (ink navy, turn accent on hover)
+  --btn-bg: #16233f;
+  --btn-text: #ffffff;
+  --btn-bg-hover: #b4161b;
+  --btn-text-hover: #ffffff;
+  // Backing for figures drawn on white / transparent backgrounds
+  --figure-bg: transparent;
+}
+
+@mixin dark-tokens {
+  color-scheme: dark;
+  --bg: #111113;
+  --bg-card: #1d1d1f;
+  --bg-subtle: #242426;
+  --text: #e6e6e8;
+  --meta: #a1a1a6;
+  --heading: #e6ebf5;
+  --accent: #ff7b72;
+  --accent-hover: #ffa198;
+  --on-accent: #111113;
+  --hairline: rgba(245, 245, 247, 0.14);
+  --btn-bg: #e6ebf5;
+  --btn-text: #111113;
+  --btn-bg-hover: #ff7b72;
+  --btn-text-hover: #111113;
+  --figure-bg: #ffffff;
+}
+
+:root {
+  @include light-tokens;
+
+  // Type
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  // Layout
+  --col-text: 760px; // running text
+  --col-wide: 1000px; // figures, tables, video grids
+  --gutter: 24px;
+
+  // Spacing scale (same steps as the personal site)
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  // Shape and motion
+  --radius: 4px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t1: 120ms;
+  --t2: 200ms;
+  --t3: 240ms;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+// Explicit choice from the theme toggle
+:root[data-theme="dark"] {
+  @include dark-tokens;
+}
+
+// No stored choice (or no JS): follow the system
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-tokens;
+  }
+}

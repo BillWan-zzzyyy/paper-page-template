@@ -1,0 +1,512 @@
+// Paper-page components: top bar, paper header and link buttons, teaser,
+// video grid, comparison slider, BibTeX, footer. Imported last, so these
+// rules sit on top of the base styles. Every rule is scoped to its own class.
+
+// ======================================================== Utilities
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.center {
+    text-align: center;
+}
+
+// Sprite icons: <svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>
+// Drawn as 2px strokes on a 24px grid; 16px by default.
+.icon {
+    display: inline-block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: -0.125em;
+}
+
+// ======================================================== Top bar
+// <div class="container blog large"><nav class="site-bar">...</nav></div>
+.site-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s4);
+    min-height: 52px;
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+
+    a.site-bar-home {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--heading);
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--accent);
+            text-decoration: none;
+        }
+    }
+}
+
+.site-bar-links {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--s4);
+
+    a {
+        color: var(--meta);
+        white-space: nowrap;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--heading);
+            text-decoration: none;
+        }
+    }
+}
+
+// Three icons in the button; CSS shows the one for the current setting.
+button.theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-right: -9px; // optical: line the icon up with the column edge
+    padding: 0;
+    color: var(--meta);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: color var(--t1) var(--ease), background-color var(--t1) var(--ease);
+
+    &:hover {
+        color: var(--heading);
+        background: var(--bg-subtle);
+    }
+
+    .icon {
+        display: none;
+        width: 18px;
+        height: 18px;
+    }
+}
+
+html[data-theme-setting="system"] .theme-toggle .icon-system,
+html[data-theme-setting="light"] .theme-toggle .icon-light,
+html[data-theme-setting="dark"] .theme-toggle .icon-dark {
+    display: block;
+}
+
+// No script, no toggle.
+html:not([data-theme-setting]) .theme-toggle {
+    display: none;
+}
+
+// Added by paper.js for 250ms during a manual theme switch.
+@media (prefers-reduced-motion: no-preference) {
+    html.theme-transition,
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+        transition: background-color var(--t2) var(--ease), color var(--t2) var(--ease), border-color var(--t2) var(--ease) !important;
+    }
+}
+
+// ======================================================== Paper header
+// Centred title, authors, affiliations, venue and link buttons (after Nerfies).
+// <header class="paper-header container blog large">
+header.paper-header {
+    padding-top: var(--s6);
+    padding-bottom: var(--s2);
+    text-align: center;
+    overflow-wrap: break-word;
+
+    h1.title {
+        max-width: 22em;
+        margin: 0 auto;
+        text-wrap: balance;
+    }
+
+    sup {
+        top: -0.5em;
+        margin-left: 1px;
+        font-size: 0.7em;
+        color: var(--meta);
+    }
+
+    p.paper-subtitle {
+        max-width: 60ch;
+        margin: var(--s2) auto 0;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.125rem;
+        line-height: 1.45;
+        color: var(--meta);
+        text-wrap: balance;
+    }
+
+    // One <li> per author; role="list" keeps list semantics in Safari.
+    ol.paper-authors {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--s1) 20px;
+        max-width: 52em;
+        margin: var(--s4) auto 0;
+        padding: 0;
+        list-style: none;
+        font-family: var(--font-sans);
+        font-size: 1.0625rem;
+        line-height: 1.5;
+
+        li {
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: none;
+
+            &:hover {
+                color: var(--accent);
+                text-decoration: none;
+            }
+        }
+    }
+
+    p.paper-affil {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px 20px;
+        margin: var(--s2) 0 0;
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        line-height: 1.45;
+        color: var(--meta);
+
+        sup {
+            margin: 0 2px 0 0;
+        }
+    }
+
+    p.paper-notes {
+        margin: var(--s1) 0 0;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        line-height: 1.45;
+        color: var(--meta);
+
+        sup {
+            margin: 0 1px 0 0;
+        }
+    }
+
+    div.paper-logos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: var(--s3) var(--s5);
+        margin: var(--s4) 0 0;
+
+        img {
+            display: block;
+            width: auto;
+            height: 32px;
+            max-width: 100%;
+        }
+    }
+
+    p.paper-venue {
+        margin: var(--s4) 0 0;
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--accent);
+    }
+
+    ul.paper-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 8px;
+        margin: var(--s4) 0 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            margin: 0;
+            padding: 0;
+        }
+    }
+
+    // Venue right above the buttons: keep them together.
+    p.paper-venue + ul.paper-links {
+        margin-top: var(--s3);
+    }
+}
+
+// ======================================================== Link buttons
+// <a class="link-btn" href="..."><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a>
+a.link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--btn-text);
+    background: var(--btn-bg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease), border-color var(--t1) var(--ease);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--btn-text-hover);
+        background: var(--btn-bg-hover);
+        text-decoration: none;
+    }
+
+    // Secondary links: hairline outline, ink text.
+    &.is-outline {
+        color: var(--heading);
+        background: transparent;
+        border-color: var(--hairline);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--accent);
+            background: transparent;
+            border-color: currentColor;
+        }
+    }
+
+    // Not available yet: <a class="link-btn" role="link" aria-disabled="true">
+    &[aria-disabled="true"] {
+        color: var(--meta);
+        background: var(--bg-subtle);
+        border-color: transparent;
+        cursor: default;
+        pointer-events: none;
+    }
+}
+
+// ======================================================== Teaser
+figure.teaser {
+    margin-top: var(--s5);
+
+    > :where(img, video) {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+// ======================================================== Text blocks
+ul.key-points {
+    margin: 0 0 var(--s4);
+    padding-left: 1.25em;
+    list-style: disc;
+
+    li {
+        padding-left: 0.25em;
+    }
+
+    li::marker {
+        color: var(--meta);
+    }
+}
+
+section[id],
+[id].container.blog {
+    scroll-margin-top: var(--s4);
+}
+
+// ======================================================== Video grid
+// <div class="video-grid columns-3"><p class="row-label">...</p><figure class="clip"><video ...></video><figcaption>...</figcaption></figure>...</div>
+.video-grid {
+    display: grid;
+    gap: var(--s4);
+
+    > figure.clip {
+        min-width: 0;
+        margin: 0;
+    }
+
+    video {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: var(--bg-subtle);
+        border-radius: var(--radius);
+    }
+
+    figcaption {
+        margin-top: 6px;
+        text-align: center;
+    }
+
+    figcaption.ours {
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    > p.row-label {
+        grid-column: 1 / -1;
+        margin: var(--s2) 0 calc(-1 * var(--s2));
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--heading);
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+}
+
+// Outcome tags inside a caption: plain text with a short rule, no pills.
+.tag-pass,
+.tag-fail {
+    display: inline-block;
+    margin-left: 6px;
+    padding-left: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--meta);
+    border-left: 2px solid var(--heading);
+}
+
+.tag-fail {
+    border-left-color: var(--accent);
+}
+
+// ======================================================== Comparison slider
+// From img-comparison-slider's styles.css (MIT): hide until the element upgrades.
+img-comparison-slider {
+    visibility: hidden;
+}
+
+img-comparison-slider [slot="second"] {
+    display: none;
+}
+
+img-comparison-slider.rendered {
+    visibility: inherit;
+}
+
+img-comparison-slider.rendered [slot="second"] {
+    display: unset;
+}
+
+// ======================================================== BibTeX
+section#bibtex pre.bibtex {
+    margin-bottom: 0;
+    padding-right: 76px; // room for the copy button
+    // Long titles and author lists wrap instead of scrolling under the button.
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    code {
+        font-size: 0.8125rem;
+        white-space: inherit;
+        overflow-wrap: inherit;
+    }
+}
+
+// ======================================================== Footer
+// <div class="container blog large"><footer class="site-footer">...</footer></div>
+footer.site-footer {
+    margin-top: var(--s7);
+    padding-top: var(--s5);
+    padding-bottom: var(--s6);
+    border-top: 1px solid var(--hairline);
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--meta);
+
+    p {
+        margin: 0;
+    }
+
+    p + p {
+        margin-top: var(--s1);
+    }
+
+    a {
+        color: var(--meta);
+        text-decoration: underline;
+        text-decoration-color: var(--hairline);
+        text-underline-offset: 2px;
+        white-space: nowrap;
+
+        &:hover {
+            color: var(--accent);
+            text-decoration-color: currentColor;
+        }
+    }
+}
+
+// ======================================================== Phones
+@media (max-width: 767.98px) {
+    header.paper-header {
+        padding-top: var(--s5);
+
+        ol.paper-authors {
+            gap: 2px 14px;
+            font-size: 1rem;
+        }
+
+        p.paper-affil {
+            gap: 2px 14px;
+        }
+    }
+
+    a.link-btn {
+        padding: 0 14px;
+    }
+
+    .site-bar-links {
+        gap: var(--s3);
+    }
+
+    footer.site-footer {
+        margin-top: var(--s6);
+    }
+}
