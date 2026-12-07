@@ -232,7 +232,8 @@ assets/
   fonts/Charter/           Charter 字体（4 个 woff2）
   figures/                 图片、favicon.svg、og.png、placeholder-*.svg
 .nojekyll                  让 GitHub Pages 原样发布，不经过 Jekyll
-LICENSE
+LICENSE                    CC BY-SA 4.0 全文
+NOTICE                     来源说明与第三方声明
 ```
 
 ### 致谢与许可
@@ -241,7 +242,7 @@ LICENSE
 - 页头布局参照 [Nerfies](https://nerfies.github.io)（CC BY-SA 4.0）。
 - 正文字体 Charter 由 Matthew Carter 设计，Bitstream 免费发布，见 https://practicaltypography.com/charter.html 。
 - [img-comparison-slider](https://github.com/sneas/img-comparison-slider) 作者 Dmytro Snisarenko，MIT 许可。
-- 本模板以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布，完整条款和第三方声明见 `LICENSE`。
+- 本模板以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布，完整条款见 `LICENSE`，第三方声明见 `NOTICE`。
 - 示例页中 Sky-Drive 的图片与文字归论文作者所有，不在本模板许可范围内；用本模板做自己的页面时请替换掉。
 
 ---
@@ -305,4 +306,4 @@ Commit the compiled `paper.css`. No build is needed for anything else.
 
 ### Credits and licence
 
-Adapted from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. Header layout after [Nerfies](https://nerfies.github.io). Charter typeface designed by Matthew Carter (https://practicaltypography.com/charter.html). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.
+Adapted from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. Header layout after [Nerfies](https://nerfies.github.io). Charter typeface designed by Matthew Carter (https://practicaltypography.com/charter.html). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.
