@@ -6,8 +6,8 @@ https://shikun.io/projects/clarity). Clarity's README licenses it under
 CC BY-SA 4.0 while its LICENSE file states CC0 1.0; this repository follows
 the stricter CC BY-SA 4.0 terms; the full licence text is in the LICENSE file.
 
-The paper header layout (centred title, authors, affiliations and icon link
-buttons) follows the Nerfies project page (https://nerfies.github.io),
+The optional centred header variant (class "is-centered") follows the
+arrangement of the Nerfies project page (https://nerfies.github.io),
 which is licensed under CC BY-SA 4.0.
 
 The demo page (index.html) shows text and figures from the paper

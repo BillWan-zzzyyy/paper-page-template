@@ -131,17 +131,29 @@ html:not([data-theme-setting]) .theme-toggle {
 }
 
 // ======================================================== Paper header
-// Centred title, authors, affiliations, venue and link buttons (after Nerfies).
-// <header class="paper-header container blog large">
+// A journal-article title block on the text column, everything left-aligned:
+// venue line, title, running author line, affiliations, notes, link buttons.
+// <header class="paper-header container blog main">
+// Add class is-centered for a centred header (variant below).
 header.paper-header {
     padding-top: var(--s6);
     padding-bottom: var(--s2);
-    text-align: center;
     overflow-wrap: break-word;
 
+    // Quiet kicker line above the title, e.g. "CVPR 2026 (Oral)".
+    p.paper-venue {
+        margin: 0 0 var(--s2);
+        font-family: var(--font-sans);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--accent);
+    }
+
     h1.title {
-        max-width: 22em;
-        margin: 0 auto;
+        margin: 0;
+        line-height: 1.18;
+        letter-spacing: -0.015em;
         text-wrap: balance;
     }
 
@@ -153,33 +165,36 @@ header.paper-header {
     }
 
     p.paper-subtitle {
-        max-width: 60ch;
-        margin: var(--s2) auto 0;
+        margin: var(--s2) 0 0;
         font-family: var(--font-serif);
         font-style: italic;
         font-size: 1.125rem;
         line-height: 1.45;
         color: var(--meta);
-        text-wrap: balance;
+        text-wrap: pretty;
     }
 
-    // One <li> per author; role="list" keeps list semantics in Safari.
+    // One <li> per author, set as one running line: "A¹, B², C³".
+    // role="list" keeps list semantics in Safari. A line may break between
+    // authors, never inside a name or between a name and its superscript.
     ol.paper-authors {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: var(--s1) 20px;
-        max-width: 52em;
-        margin: var(--s4) auto 0;
+        margin: var(--s4) 0 0;
         padding: 0;
         list-style: none;
         font-family: var(--font-sans);
         font-size: 1.0625rem;
         line-height: 1.5;
+        color: var(--text);
 
         li {
+            display: inline;
             margin: 0;
             padding: 0;
+            white-space: nowrap;
+        }
+
+        li:not(:last-child)::after {
+            content: ",";
         }
 
         a {
@@ -196,9 +211,8 @@ header.paper-header {
     p.paper-affil {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 2px 20px;
-        margin: var(--s2) 0 0;
+        gap: 2px var(--s4);
+        margin: var(--s1) 0 0;
         font-family: var(--font-sans);
         font-size: 0.9375rem;
         line-height: 1.45;
@@ -210,7 +224,7 @@ header.paper-header {
     }
 
     p.paper-notes {
-        margin: var(--s1) 0 0;
+        margin: 2px 0 0;
         font-family: var(--font-sans);
         font-size: 0.875rem;
         line-height: 1.45;
@@ -224,7 +238,6 @@ header.paper-header {
     div.paper-logos {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
         align-items: center;
         gap: var(--s3) var(--s5);
         margin: var(--s4) 0 0;
@@ -237,20 +250,10 @@ header.paper-header {
         }
     }
 
-    p.paper-venue {
-        margin: var(--s4) 0 0;
-        font-family: var(--font-sans);
-        font-size: 1rem;
-        font-weight: 600;
-        line-height: 1.4;
-        color: var(--accent);
-    }
-
     ul.paper-links {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px 8px;
+        gap: var(--s2);
         margin: var(--s4) 0 0;
         padding: 0;
         list-style: none;
@@ -260,63 +263,85 @@ header.paper-header {
             padding: 0;
         }
     }
+}
 
-    // Venue right above the buttons: keep them together.
-    p.paper-venue + ul.paper-links {
-        margin-top: var(--s3);
+// Optional centred variant (the arrangement of the Nerfies project page):
+// <header class="paper-header container blog main is-centered">. Works on
+// "main" or "large"; the buttons keep their squared style.
+header.paper-header.is-centered {
+    text-align: center;
+
+    h1.title {
+        max-width: 22em;
+        margin-inline: auto;
+    }
+
+    p.paper-subtitle {
+        max-width: 60ch;
+        margin-inline: auto;
+        text-wrap: balance;
+    }
+
+    ol.paper-authors {
+        max-width: 52em;
+        margin-inline: auto;
+    }
+
+    p.paper-affil,
+    div.paper-logos,
+    ul.paper-links {
+        justify-content: center;
     }
 }
 
 // ======================================================== Link buttons
+// Quiet, squared, all alike: hairline-ish border, ink label, accent icon.
 // <a class="link-btn" href="..."><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a>
+// The old "is-outline" class still works and looks the same, so it needs no rule.
 a.link-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    min-height: 36px;
-    padding: 0 16px;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 12px;
     box-sizing: border-box;
     font-family: var(--font-sans);
     font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
-    color: var(--btn-text);
-    background: var(--btn-bg);
-    border: 1px solid transparent;
-    border-radius: var(--radius-pill);
+    color: var(--heading);
+    background: transparent;
+    border: 1px solid var(--btn-border);
+    border-radius: var(--radius);
     text-decoration: none;
-    transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease), border-color var(--t1) var(--ease);
+    transition: background-color var(--t1) var(--ease), border-color var(--t1) var(--ease);
+
+    .icon {
+        color: var(--accent);
+    }
 
     &:hover,
     &:focus-visible {
-        color: var(--btn-text-hover);
-        background: var(--btn-bg-hover);
-        text-decoration: none;
-    }
-
-    // Secondary links: hairline outline, ink text.
-    &.is-outline {
         color: var(--heading);
-        background: transparent;
-        border-color: var(--hairline);
-
-        &:hover,
-        &:focus-visible {
-            color: var(--accent);
-            background: transparent;
-            border-color: currentColor;
-        }
+        background: var(--bg-subtle);
+        border-color: var(--heading);
+        text-decoration: none;
     }
 
     // Not available yet: <a class="link-btn" role="link" aria-disabled="true">
     &[aria-disabled="true"] {
         color: var(--meta);
-        background: var(--bg-subtle);
-        border-color: transparent;
+        background: transparent;
+        border-style: dashed;
+        border-color: var(--btn-border);
         cursor: default;
         pointer-events: none;
+
+        .icon {
+            color: var(--meta);
+        }
     }
 }
 
@@ -489,17 +514,22 @@ footer.site-footer {
         padding-top: var(--s5);
 
         ol.paper-authors {
-            gap: 2px 14px;
+            margin-top: var(--s3);
             font-size: 1rem;
         }
 
         p.paper-affil {
-            gap: 2px 14px;
+            gap: 0 var(--s3);
+        }
+
+        ul.paper-links {
+            gap: 6px;
+            margin-top: var(--s3);
         }
     }
 
     a.link-btn {
-        padding: 0 14px;
+        padding: 0 10px;
     }
 
     .site-bar-links {

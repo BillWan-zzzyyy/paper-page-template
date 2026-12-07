@@ -13,11 +13,8 @@
   --accent-hover: #8f1115;
   --on-accent: #ffffff;
   --hairline: rgba(29, 29, 31, 0.12);
-  // Header link buttons (ink navy, turn accent on hover)
-  --btn-bg: #16233f;
-  --btn-text: #ffffff;
-  --btn-bg-hover: #b4161b;
-  --btn-text-hover: #ffffff;
+  // Border of the header link buttons: firmer than a hairline, still soft
+  --btn-border: rgba(22, 35, 63, 0.22);
   // Backing for figures drawn on white / transparent backgrounds
   --figure-bg: transparent;
 }
@@ -34,10 +31,7 @@
   --accent-hover: #ffa198;
   --on-accent: #111113;
   --hairline: rgba(245, 245, 247, 0.14);
-  --btn-bg: #e6ebf5;
-  --btn-text: #111113;
-  --btn-bg-hover: #ff7b72;
-  --btn-text-hover: #111113;
+  --btn-border: rgba(230, 235, 245, 0.26);
   --figure-bg: #ffffff;
 }
 

@@ -90,7 +90,10 @@
   </div>
 
   <main id="main">
-    <header class="paper-header container blog large">
+    <!-- HEADER: Add class is-centered for a centred header. -->
+    <header class="paper-header container blog main">
+      <!-- VENUE: e.g. "CVPR 2026 (Oral)" or "arXiv preprint, 2026". Delete if not needed. -->
+      <p class="paper-venue">Conference 2026</p>
       <h1 class="title">Paper Title: A Short Descriptive Subtitle</h1>
       <!-- Optional one-line summary. Delete if the title says enough. -->
       <p class="paper-subtitle">One sentence that tells a reader what the paper shows.</p>
@@ -120,10 +123,7 @@
       </div>
       -->
 
-      <!-- VENUE: e.g. "CVPR 2026 (Oral)" or "arXiv preprint, 2026". -->
-      <p class="paper-venue">Conference 2026</p>
-
-      <!-- LINKS: add "is-outline" for secondary links. Not ready yet? Use
+      <!-- LINKS: all buttons share one style. Not ready yet? Use
            <a class="link-btn" role="link" aria-disabled="true"> without an href.
            Icons: i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe -->
       <ul class="paper-links" role="list">
@@ -132,9 +132,9 @@
         <li><a class="link-btn" href="https://github.com/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a></li>
         <li><a class="link-btn" href="https://example.com/video"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Video</span></a></li>
         <li><a class="link-btn" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg><span>Data (coming soon)</span></a></li>
-        <li><a class="link-btn is-outline" href="https://example.com/slides.pdf"><svg class="icon" aria-hidden="true"><use href="#i-slides"/></svg><span>Slides</span></a></li>
-        <li><a class="link-btn is-outline" href="https://example.com/poster.pdf"><svg class="icon" aria-hidden="true"><use href="#i-poster"/></svg><span>Poster</span></a></li>
-        <li><a class="link-btn is-outline" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
+        <li><a class="link-btn" href="https://example.com/slides.pdf"><svg class="icon" aria-hidden="true"><use href="#i-slides"/></svg><span>Slides</span></a></li>
+        <li><a class="link-btn" href="https://example.com/poster.pdf"><svg class="icon" aria-hidden="true"><use href="#i-poster"/></svg><span>Poster</span></a></li>
+        <li><a class="link-btn" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
       </ul>
     </header>
 
@@ -299,7 +299,7 @@
   <div class="container blog large">
     <footer class="site-footer">
       <p>© 2026 Authors.</p>
-      <p>Page template: <a href="https://github.com/BillWan-zzzyyy/paper-page-template">paper-page-template</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), adapted from <a href="https://shikun.io/projects/clarity">Clarity</a> by Shikun Liu; header layout after <a href="https://nerfies.github.io">Nerfies</a>.</p>
+      <p>Page template: <a href="https://github.com/BillWan-zzzyyy/paper-page-template">paper-page-template</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), adapted from <a href="https://shikun.io/projects/clarity">Clarity</a> by Shikun Liu.</p>
     </footer>
   </div>
 </body>

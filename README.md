@@ -8,7 +8,7 @@
 
 ## 中文说明
 
-一个用于论文项目主页的静态模板：纯 HTML + CSS + 少量 JavaScript，不需要构建，放进 GitHub 仓库、打开 GitHub Pages 就能用。版式改编自 Shikun Liu 的 [Clarity](https://shikun.io/projects/clarity)，页头（居中标题、作者、单位、带图标的链接按钮）参照 [Nerfies](https://nerfies.github.io)。正文用衬线字体 Charter（已随模板打包），标题用系统无衬线字体；正文栏宽 760px，图表栏宽 1000px；支持浅色/深色模式。在线示例用的是我们的论文 Sky-Drive（arXiv:2504.18010）。
+一个用于论文项目主页的静态模板：纯 HTML + CSS + 少量 JavaScript，不需要构建，放进 GitHub 仓库、打开 GitHub Pages 就能用。版式改编自 Shikun Liu 的 [Clarity](https://shikun.io/projects/clarity)。页头是期刊论文式的标题区（期刊/会议行、标题、作者、单位、带图标的链接按钮），在正文栏内左对齐；另有可选的居中样式 `is-centered`，沿用常见的 [Nerfies](https://nerfies.github.io) 排法。正文用衬线字体 Charter（已随模板打包），标题用系统无衬线字体；正文栏宽 760px，图表栏宽 1000px；支持浅色/深色模式。在线示例用的是我们的论文 Sky-Drive（arXiv:2504.18010）。
 
 ### 快速开始
 
@@ -23,10 +23,10 @@
 
 | 内容 | 位置（`starter.html`） | 说明 |
 |---|---|---|
-| 标题、副标题 | `<header class="paper-header">` 里的 `h1.title`、`p.paper-subtitle` | 副标题可删 |
+| 标题、副标题 | `<header class="paper-header">` 里的 `h1.title`、`p.paper-subtitle` | 副标题可删；页头默认左对齐，给 `header` 加 `is-centered` 改为居中 |
 | 作者 | `ol.paper-authors`，每人一个 `<li>` | 上标数字对应单位；`*` 共同一作，`✉` 通讯作者 |
 | 单位 | `p.paper-affil`，每个单位一个 `<span>` | 编号与作者上标一致；脚注写在 `p.paper-notes` |
-| 会议/期刊 | `p.paper-venue` | 如 "CVPR 2026 (Oral)"、"arXiv preprint, 2026" |
+| 会议/期刊 | `p.paper-venue`（页头第一行，标题上方） | 如 "CVPR 2026 (Oral)"、"arXiv preprint, 2026"；可删 |
 | 链接按钮 | `ul.paper-links` | 见下方“链接按钮” |
 | 预览图（teaser） | `<figure class="container blog large teaser">` | 一张宽图，也可以换成 `<video muted loop playsinline autoplay>` |
 | 摘要 | `<section id="abstract">` | 建议与论文原文一致；`ul.key-points` 可选 |
@@ -47,12 +47,12 @@
 
 以下片段都来自 `starter.html`，可以直接复制。
 
-**链接按钮。** 默认是实心按钮；加 `is-outline` 是描边样式，用于次要链接；还没准备好的链接去掉 `href`，加 `role="link" aria-disabled="true"`，会显示成灰色不可点。
+**链接按钮。** 所有按钮同一种样式：细边框方角按钮，深蓝文字、红色图标；还没准备好的链接去掉 `href`，加 `role="link" aria-disabled="true"`，会显示成灰色虚线框、不可点。
 
 ```html
 <ul class="paper-links" role="list">
   <li><a class="link-btn" href="https://arxiv.org/abs/0000.00000"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a></li>
-  <li><a class="link-btn is-outline" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
+  <li><a class="link-btn" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
   <li><a class="link-btn" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg><span>Data (coming soon)</span></a></li>
 </ul>
 ```
@@ -204,7 +204,7 @@ ffmpeg -ss 1 -i assets/videos/clip.mp4 -frames:v 1 -q:v 3 assets/videos/clip.jpg
 
 ### 修改配色
 
-颜色都定义在 `assets/stylesheets/_tokens.scss`：`light-tokens` 和 `dark-tokens` 两组，例如 `--heading`（标题，默认深蓝 `#16233f`）、`--accent`（强调色，默认深红 `#b4161b`）、`--btn-bg`（链接按钮）。改完后重新编译一次 CSS：
+颜色都定义在 `assets/stylesheets/_tokens.scss`：`light-tokens` 和 `dark-tokens` 两组，例如 `--heading`（标题，默认深蓝 `#16233f`）、`--accent`（强调色，默认深红 `#b4161b`）、`--btn-border`（链接按钮边框）。改完后重新编译一次 CSS：
 
 ```sh
 npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css
@@ -239,7 +239,7 @@ NOTICE                     来源说明与第三方声明
 ### 致谢与许可
 
 - 版式改编自 Shikun Liu 的 [Clarity](https://github.com/lorenmt/clarity-template)（[介绍页](https://shikun.io/projects/clarity)）。请保留页脚里指向 Clarity 的致谢链接，这是 Clarity 作者的要求。
-- 页头布局参照 [Nerfies](https://nerfies.github.io)（CC BY-SA 4.0）。
+- 可选的居中页头（`is-centered`）沿用 [Nerfies](https://nerfies.github.io) 项目主页的排法（CC BY-SA 4.0）。
 - 正文字体 Charter 由 Matthew Carter 设计，Bitstream 免费发布，见 https://practicaltypography.com/charter.html 。
 - [img-comparison-slider](https://github.com/sneas/img-comparison-slider) 作者 Dmytro Snisarenko，MIT 许可。
 - 本模板以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布，完整条款见 `LICENSE`，第三方声明见 `NOTICE`。
@@ -249,7 +249,7 @@ NOTICE                     来源说明与第三方声明
 
 ## English
 
-A static template for paper project pages: plain HTML, CSS and a little JavaScript, no build step. Put it in a GitHub repository, turn on GitHub Pages, and it is live. The layout is adapted from [Clarity](https://shikun.io/projects/clarity) by Shikun Liu; the header (centred title, authors, affiliations, icon link buttons) follows [Nerfies](https://nerfies.github.io). Body text is set in Charter (bundled), headings in the system sans-serif; text column 760px, figure column 1000px; light and dark mode. The live demo shows our paper Sky-Drive (arXiv:2504.18010): https://www.zhengyangwan.com/paper-page-template/
+A static template for paper project pages: plain HTML, CSS and a little JavaScript, no build step. Put it in a GitHub repository, turn on GitHub Pages, and it is live. The layout is adapted from [Clarity](https://shikun.io/projects/clarity) by Shikun Liu. The header is a journal-article style title block (venue line, title, authors, affiliations, icon link buttons), left-aligned on the text column; an optional `is-centered` variant follows the common [Nerfies](https://nerfies.github.io) arrangement. Body text is set in Charter (bundled), headings in the system sans-serif; text column 760px, figure column 1000px; light and dark mode. The live demo shows our paper Sky-Drive (arXiv:2504.18010): https://www.zhengyangwan.com/paper-page-template/
 
 ### Quick start
 
@@ -262,7 +262,7 @@ To preview locally, run `python3 -m http.server 8000` in the repository root and
 
 ### What to edit
 
-The table in the Chinese section above maps each part of the page to its block in `starter.html`. In short: header (`h1.title`, `ol.paper-authors`, `p.paper-affil`, `p.paper-notes`, `p.paper-venue`, `ul.paper-links`), teaser figure, abstract, method and results sections, BibTeX, and the `<head>` metadata.
+The table in the Chinese section above maps each part of the page to its block in `starter.html`. In short: header (`p.paper-venue` above `h1.title`, then `ol.paper-authors`, `p.paper-affil`, `p.paper-notes`, `ul.paper-links`; add `is-centered` to the `header` for a centred layout), teaser figure, abstract, method and results sections, BibTeX, and the `<head>` metadata.
 
 In `<head>`, `canonical`, `og:url`, `og:image` and `twitter:image` must be absolute URLs (starting with `https://`); social sites do not resolve relative paths. Use a 1200×630 `og.png`. Give one `citation_author` per author as "Last, First" and the date as `YYYY/MM/DD` so Google Scholar can index the page. Uncomment the MathJax line if the page has equations.
 
@@ -270,7 +270,7 @@ In `<head>`, `canonical`, `og:url`, `og:image` and `twitter:image` must be absol
 
 The Chinese section has copy-paste snippets for each component, taken from `starter.html`:
 
-- Link buttons: `a.link-btn` (filled), add `is-outline` for secondary links, or drop the `href` and add `role="link" aria-disabled="true"` for links that are not ready. Icons: `i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe`.
+- Link buttons: `a.link-btn`; all buttons share one quiet, squared style (ink label, accent icon). Drop the `href` and add `role="link" aria-disabled="true"` for links that are not ready. Icons: `i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe`.
 - Figure with caption: `<figure class="container blog large">` with `<img width height>` and `<figcaption>`.
 - Results table: `div.table-wrapper > table`; `class="num"` on numeric cells, `tr.ours` for your method, `<b>` for the best value per column. Cells do not wrap (the table scrolls sideways on phones); add `class="wrap"` to a cell that should.
 - Video grid: `div.video-grid.columns-2|3|4`, each clip `<video muted loop playsinline preload="none" poster data-src data-autoplay>`. `data-src` loads the file near the viewport; `data-autoplay` plays it while visible.
@@ -306,4 +306,4 @@ Commit the compiled `paper.css`. No build is needed for anything else.
 
 ### Credits and licence
 
-Adapted from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. Header layout after [Nerfies](https://nerfies.github.io). Charter typeface designed by Matthew Carter (https://practicaltypography.com/charter.html). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.
+Adapted from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. The optional centred header (`is-centered`) follows the arrangement of the [Nerfies](https://nerfies.github.io) project page (CC BY-SA 4.0). Charter typeface designed by Matthew Carter (https://practicaltypography.com/charter.html). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.
