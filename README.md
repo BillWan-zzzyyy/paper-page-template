@@ -47,8 +47,8 @@
 
 | 内容 | 位置（`starter.html`） | 说明 |
 |---|---|---|
-| 顶部细栏 | `nav.site-bar` | 左边实验室/个人主页，右边几个链接和主题按钮 |
-| 会议/期刊 | `p.paper-venue`（标题上方） | 如 "CVPR 2026 (Oral)"、"arXiv preprint, 2026"；可删 |
+| 顶部细栏 | `nav.site-bar` | 左边实验室/个人主页（可删掉 `site-bar-home` 那一行），右边几个链接和主题按钮 |
+| 会议/期刊 | `p.paper-venue`（标题上方） | 只写会议或期刊名，如 "CVPR"、"Journal of Intelligent and Connected Vehicles"；可删 |
 | 标题 | `h1.title` | |
 | 作者 | `ol.paper-authors`，每人一个 `<li>` | 上标数字对应单位；`*` 共同一作，`✉` 通讯作者。名字和上标不会被拆到两行 |
 | 单位、脚注 | `p.paper-affil`（每个单位一个 `<span>`）、`p.paper-notes` | 小字、斜体 |
@@ -73,13 +73,13 @@
 
 以下片段都来自 `starter.html`，可以直接复制。
 
-**链接按钮。** 就是 Clarity 的按钮：小号大写字母、加字距、半透明圆角底，图标在文字后面。还没准备好的链接去掉 `href`，加 `role="link" aria-disabled="true"`，会变灰、不可点。旧的类名 `link-btn` 仍然可用，和 `button` 一样。
+**链接按钮。** 就是 Clarity 的按钮：小号大写字母、加字距、半透明圆角底，图标在前、文字在后。还没准备好的链接去掉 `href`，加 `role="link" aria-disabled="true"`，会变灰、不可点。旧的类名 `link-btn` 仍然可用，和 `button` 一样。
 
 ```html
 <ul class="paper-links" role="list">
-  <li><a class="button" href="https://arxiv.org/abs/0000.00000"><span>arXiv</span><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg></a></li>
-  <li><a class="button" href="#bibtex"><span>BibTeX</span><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg></a></li>
-  <li><a class="button" role="link" aria-disabled="true"><span>Data (coming soon)</span><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg></a></li>
+  <li><a class="button" href="https://arxiv.org/abs/0000.00000"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a></li>
+  <li><a class="button" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
+  <li><a class="button" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg><span>Data (coming soon)</span></a></li>
 </ul>
 ```
 
@@ -327,7 +327,7 @@ In `<head>`, `canonical`, `og:url`, `og:image` and `twitter:image` must be absol
 
 The Chinese section has copy-paste snippets for each component, taken from `starter.html`:
 
-- Link buttons: `a.button` inside `ul.paper-links`, Clarity's small uppercase letter-spaced chip with the icon after the label. `link-btn` still works as an alias. Drop the `href` and add `role="link" aria-disabled="true"` for links that are not ready. Icons: `i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe`.
+- Link buttons: `a.button` inside `ul.paper-links`, Clarity's small uppercase letter-spaced chip with the icon before the label. `link-btn` still works as an alias. Drop the `href` and add `role="link" aria-disabled="true"` for links that are not ready. Icons: `i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe`.
 - Cover image: `div.blog-cover` with the same image twice, `img.foreground` and `img.background` (blurred into the glow). A `video.foreground` works too, with its poster as the background image. Delete the div for a single-column header.
 - Figures, as in Clarity: small figures as a `<figure>` inside the text container; the one or two big overview diagrams as `<figure class="container blog large gray">` (a full-bleed grey band; use `gray-linear` for figures drawn on white). Captions are `<figcaption>`.
 - Results table: `div.table-wrapper > table`, booktabs rules; `class="num"` on numeric cells, `tr.ours` for your method, `<b>` for the best value per column. Cells do not wrap (the table scrolls sideways on phones, its caption stays in place); add `class="wrap"` to a cell that should. Give a wide table its own `container blog large`.

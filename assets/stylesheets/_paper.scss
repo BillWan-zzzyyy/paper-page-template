@@ -153,6 +153,7 @@ nav.site-bar {
     font-size: inherit;
     display: flex;
     flex: none;
+    margin-left: auto; // stays on the right when there is no home link
     align-items: center;
     gap: 1.5em;
 
@@ -325,7 +326,7 @@ html:not([data-theme-setting]) .theme-toggle {
 // ---------------------------------------------------------------- Buttons
 // Clarity's button chip. `link-btn` is kept as an alias for older markup.
 // <a class="button" href="..."><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a>
-// The icon sits after the label, as in Clarity, whatever the order in the markup.
+// Icon first, then the label.
 a.link-btn {
     @extend .button;
 }
@@ -334,10 +335,9 @@ a.link-btn {
     gap: 0;
 
     .icon {
-        order: 2;
         width: 1.2em;
         height: 1.2em;
-        margin-left: 0.5em;
+        margin-right: 0.5em;
         padding: 0;
         stroke-width: 2.2;
     }

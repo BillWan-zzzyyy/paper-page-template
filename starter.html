@@ -77,7 +77,7 @@
   <!-- COVER: tinted band with the paper header on the left and a cover image on the right.
        Band colour: --cover-bg in assets/stylesheets/_tokens.scss. -->
   <header class="container blog" id="first-content">
-    <!-- TOP BAR: your lab or homepage on the left, a few plain links and the theme toggle on the right. -->
+    <!-- TOP BAR: an optional home link on the left (delete the site-bar-home line to drop it), a few plain links and the theme toggle on the right. -->
     <nav class="site-bar" aria-label="Site">
       <a class="site-bar-home" href="https://example.com">Lab or Group Name</a>
       <div class="site-bar-links">
@@ -94,8 +94,8 @@
     <div class="blog-title">
       <div class="blog-intro">
         <div>
-          <!-- VENUE: e.g. "CVPR 2026 (Oral)" or "arXiv preprint, 2026". Delete if not needed. -->
-          <p class="paper-venue">Conference 2026</p>
+          <!-- VENUE: just the conference or journal name, e.g. "CVPR" or "Journal of Machine Learning Research". Delete if not needed. -->
+          <p class="paper-venue">Conference or Journal Name</p>
           <h1 class="title">Paper Title: A Short Descriptive Subtitle</h1>
 
           <!-- AUTHORS: one <li> per author; superscripts map to the affiliations below. -->
@@ -125,12 +125,12 @@
              Icons: i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe -->
         <div class="info">
           <ul class="paper-links" role="list">
-            <li><a class="button" href="https://example.com/paper.pdf"><span>Paper</span><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg></a></li>
-            <li><a class="button" href="https://arxiv.org/abs/0000.00000"><span>arXiv</span><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg></a></li>
-            <li><a class="button" href="https://github.com/"><span>Code</span><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></a></li>
-            <li><a class="button" href="https://example.com/video"><span>Video</span><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></a></li>
-            <li><a class="button" role="link" aria-disabled="true"><span>Data (coming soon)</span><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg></a></li>
-            <li><a class="button" href="#bibtex"><span>BibTeX</span><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg></a></li>
+            <li><a class="button" href="https://example.com/paper.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a></li>
+            <li><a class="button" href="https://arxiv.org/abs/0000.00000"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a></li>
+            <li><a class="button" href="https://github.com/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a></li>
+            <li><a class="button" href="https://example.com/video"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Video</span></a></li>
+            <li><a class="button" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg><span>Data (coming soon)</span></a></li>
+            <li><a class="button" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
           </ul>
         </div>
       </div>
