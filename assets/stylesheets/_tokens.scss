@@ -15,26 +15,29 @@
 // Colour tokens for light and dark mode.
 // Clarity's Sass colour variables ($gray-1 ... $black in _master.scss) point at
 // these custom properties, so the page re-themes without recompiling.
-// Light = Clarity's own greys, plus ink-navy headings and one deep-red accent.
+// Light = Clarity's grey ramp with its palest steps tinted cool blue, a cover
+// that runs from pale blue to warm cream, ink-navy headings and one deep-red
+// accent. Dark keeps a flat cover.
 
 @mixin light-tokens {
   color-scheme: light;
   --bg: #ffffff;
-  --gray-1: #fafafa;
-  --gray-5: #f6f6f6;
-  --gray-10: #ececec;
+  --gray-1: #f8f9fc;
+  --gray-5: #f3f6fa; // figure bands, panels
+  --gray-10: #e5eaf1;
   --gray-30: #c6c6c6;
   --gray-50: #9f9fa0;
   --gray-80: #666667;
   --gray-100: #404041;
   --white: #f4f3ef;
-  --black: #353535; // body text
+  --black: #2e3033; // body text
   --light-black: #858585;
   --heading: #16233f; // title and section headings
   --accent: #b4161b; // used sparingly: link hover, venue, active dot, "ours"
-  --cover-bg: #e0e4e6; // the cover band (Clarity's demo colour)
-  --chip-bg: rgba(255, 255, 255, 0.25); // link buttons on the cover
-  --code-bg: rgba(230, 235, 237, 0.25);
+  --cover-bg: #e8e7e6; // the cover band: flat fallback under the gradient
+  --cover-gradient: linear-gradient(120deg, #d9e3ee 0%, #e8e7e6 50%, #f4ead8 100%); // pale blue to warm cream; "none" for a flat band
+  --chip-bg: rgba(255, 255, 255, 0.55); // link buttons on the cover
+  --code-bg: rgba(229, 234, 241, 0.45);
   --figure-bg: transparent; // backing behind figures
 }
 
@@ -54,6 +57,7 @@
   --heading: #e6ebf5;
   --accent: #ff7b72;
   --cover-bg: #1e2630;
+  --cover-gradient: none;
   --chip-bg: rgba(255, 255, 255, 0.08);
   --code-bg: rgba(255, 255, 255, 0.03);
   --figure-bg: #ffffff; // paper figures are drawn for a white page

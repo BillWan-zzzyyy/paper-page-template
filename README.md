@@ -253,7 +253,7 @@ ffmpeg -ss 1 -i assets/videos/clip.mp4 -frames:v 1 -q:v 3 assets/videos/clip.jpg
 
 ### 修改配色
 
-颜色都定义在 `assets/stylesheets/_tokens.scss`：`light-tokens` 和 `dark-tokens` 两组。浅色就是 Clarity 自己的灰阶（`--gray-1` … `--gray-100`、正文 `--black`），另外加了 `--heading`（标题，默认深蓝 `#16233f`）、`--accent`（强调色，默认深红 `#b4161b`，只用在链接悬停、期刊行、当前圆点和 “ours” 标记）、`--cover-bg`（封面色带，默认 Clarity 的 `#e0e4e6`）。改完后重新编译一次 CSS：
+颜色都定义在 `assets/stylesheets/_tokens.scss`：`light-tokens` 和 `dark-tokens` 两组。浅色是 Clarity 的灰阶（`--gray-1` … `--gray-100`、正文 `--black`），其中最浅的几档带一点冷蓝，另外加了 `--heading`（标题，默认深蓝 `#16233f`）、`--accent`（强调色，默认深红 `#b4161b`，只用在链接悬停、期刊行、当前圆点和 “ours” 标记）、`--cover-gradient`（封面色带的渐变，默认从浅蓝过渡到暖米色；设为 `none` 就用纯色 `--cover-bg`）。改完后重新编译一次 CSS：
 
 ```sh
 npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css
@@ -364,7 +364,7 @@ The toggle cycles system → light → dark and follows the system by default. T
 
 ### Re-theming
 
-Edit the colour tokens in `assets/stylesheets/_tokens.scss`. The light theme is Clarity's own grey ramp (`--gray-1` … `--gray-100`, body text `--black`) plus `--heading` (ink navy `#16233f`), `--accent` (deep red `#b4161b`, used sparingly) and `--cover-bg` (Clarity's `#e0e4e6`). Then rebuild:
+Edit the colour tokens in `assets/stylesheets/_tokens.scss`. The light theme is Clarity's grey ramp (`--gray-1` … `--gray-100`, body text `--black`) with its palest steps tinted cool blue, plus `--heading` (ink navy `#16233f`), `--accent` (deep red `#b4161b`, used sparingly) and `--cover-gradient` (the cover band, pale blue to warm cream; set it to `none` to use the flat `--cover-bg`). Then rebuild:
 
 ```sh
 npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css

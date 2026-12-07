@@ -110,6 +110,12 @@ h1, h2, h3, h4,
 // </header>
 // Same as Clarity's cover, but content-height: the top bar replaces the top
 // padding and the intro / cover keep only a little room above and below.
+// The cover band's gradient (set in _tokens.scss); the flat --cover-bg shows
+// where gradients are off or the token is "none".
+.container.blog#first-content {
+    background-image: var(--cover-gradient);
+}
+
 .container.blog#first-content {
     padding-top: 0;
 
