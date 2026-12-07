@@ -46,13 +46,23 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------
 
-Poppins typeface (assets/fonts/Poppins/)
-https://github.com/itfoundry/Poppins ; woff2 files (latin subset) taken from
-the @fontsource/poppins package (https://fontsource.org/fonts/poppins).
+Marcellus typeface (assets/fonts/Marcellus/)
+Designed by Brian J. Bonislawsky (Astigmatic); woff2 file (latin subset)
+taken from the @fontsource/marcellus package
+(https://fontsource.org/fonts/marcellus).
 
-Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
+(astigma@astigmatic.com), with Reserved Font Name "Marcellus"
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
+EB Garamond typeface (assets/fonts/EBGaramond/)
+https://github.com/octaviopardo/EBGaramond12 ; variable woff2 files, roman
+and italic (latin subset), taken from the @fontsource-variable/eb-garamond
+package (https://fontsource.org/fonts/eb-garamond).
+
+Copyright 2017 The EB Garamond Project Authors
+(https://github.com/octaviopardo/EBGaramond12)
+
+Both typefaces are licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
 
@@ -143,27 +153,6 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
-----------------------------------------------------------------------------
-
-Charter typeface (assets/fonts/Charter/)
-Designed by Matthew Carter; distributed free of charge by Bitstream, see
-https://practicaltypography.com/charter.html . The original notice published
-there reads:
-
-  (c) Copyright 1989-1992, Bitstream Inc., Cambridge, MA.
-
-  You are hereby granted permission under all Bitstream propriety rights
-  to use, copy, modify, sublicense, sell, and redistribute the 4 Bitstream
-  Charter (r) Type 1 outline fonts and the 4 Courier Type 1 outline fonts
-  for any purpose and without restriction; provided, that this notice is
-  left intact on all copies of such fonts and that Bitstream's trademark is
-  acknowledged as shown below on all unmodified copies of the 4 Charter
-  Type 1 fonts.
-
-  BITSTREAM CHARTER is a registered trademark of Bitstream Inc.
-
-The woff2 files bundled here are web-font conversions of that release.
 
 ----------------------------------------------------------------------------
 This template is released under the Creative Commons Attribution-ShareAlike

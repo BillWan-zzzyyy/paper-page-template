@@ -1,8 +1,8 @@
 // Entry point. Build:
 //   npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css
-@import 'tokens';     // colour tokens, light and dark
-@import 'master';     // Clarity's _master.scss: variables, fonts
+@import 'tokens';     // font stacks and colour tokens, light and dark
+@import 'master';     // Clarity's _master.scss: variables, @font-face
 @import 'base';       // Clarity's main.scss
-@import 'base_free';  // Clarity's main_free.scss (Poppins + Charter)
+@import 'base_free';  // Clarity's main_free.scss (sizes for the free fonts)
 @import 'grid';       // Clarity's clarity/clarity.scss
 @import '_paper';     // paper-page parts (explicit partial: 'paper' would be ambiguous with this file)

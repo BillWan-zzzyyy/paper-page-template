@@ -1,6 +1,8 @@
 // Clarity's main_free.scss (Shikun Liu): the overrides for the free fonts
-// (Poppins + Charter), applied on top of _base.scss (main.scss). Same changes
-// as listed at the top of _base.scss; nothing else.
+// (the faces themselves are declared in _master.scss), applied on top of
+// _base.scss (main.scss). Same changes as listed at the top of _base.scss;
+// nothing else. The headings' 600 weight below is pinned back
+// to the display face's single weight in _paper.scss (Type roles).
 
 h1, h2, h3, h4, h5, h6, p, a, code, pre, ol, ul, li {
     line-height: 1.5;

@@ -1,6 +1,7 @@
-// Paper-page parts on top of Clarity: the top bar and the paper header inside
-// the cover, a more compact cover, link buttons with SVG icons, figures and
-// captions, results table, video grid, BibTeX, footer, and small utilities.
+// Paper-page parts on top of Clarity: type roles (display face for the title,
+// headings and chips), the top bar and the paper header inside the cover, a
+// more compact cover, link buttons with SVG icons, figures and captions,
+// results table, video grid, BibTeX, footer, and small utilities.
 // Imported last. Sizes are Clarity's (percentages of the body size, vh, vw).
 
 // ======================================================== Utilities
@@ -63,6 +64,40 @@ video {
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
     }
+}
+
+// ======================================================== Type roles
+// Clarity sets everything in $default-sans / $default-serif, which both point at
+// the text face (EB Garamond). The title, headings and the chip-style labels get
+// the display face (Marcellus) instead. Marcellus has a single weight, so the
+// heading hierarchy comes from Clarity's sizes alone: the weight is pinned to
+// 400 (over Clarity's 500-700) and font-synthesis is off, so the browser never
+// draws a faux bold. The second selector outranks `.container.blog h2` and
+// `h1.title` in _base.scss / _base_free.scss.
+h1, h2, h3, h4,
+.container.blog :is(h1, h2, h3, h4) {
+    font-family: $default-display;
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: 0.01em;
+}
+
+// Section and sub-section headings lose Clarity's 600 weight, so they are set
+// a touch larger instead (about 8%: Marcellus's x-height is 0.5 em, this asks
+// for 0.54 em). The line box still follows Clarity's font-size.
+.container.blog :is(h2, h3, h4) {
+    font-size-adjust: 0.54;
+}
+
+// Link chips, the copy button and outcome tags keep Clarity's uppercase,
+// letter-spaced label, now as small inscriptional capitals.
+.button,
+.code-copy-btn,
+.tag-pass,
+.tag-fail {
+    font-family: $default-display;
+    font-weight: 400;
+    font-synthesis: none;
 }
 
 // ======================================================== Cover
@@ -217,10 +252,11 @@ html:not([data-theme-setting]) .theme-toggle {
         font-size: 0.65em;
     }
 
-    // Optional, e.g. "CVPR 2026 (Oral)".
+    // Optional, e.g. "CVPR 2026 (Oral)". Italic, as journal names are set.
     p.paper-venue {
         padding: 0 0 1vh;
         font-family: $default-sans, sans-serif;
+        font-style: italic;
         font-size: 85%;
         font-weight: 500;
         line-height: 1.4;
@@ -381,10 +417,11 @@ a.link-btn {
     font-family: $default-sans, sans-serif;
     font-weight: 400;
     // Paper captions run to several lines, so they get a little more size and
-    // leading than Clarity's one-line labels (70% / 1.2).
+    // leading than Clarity's one-line labels (70% / 1.2); 80% rather than 75%
+    // because EB Garamond's small x-height reads smaller than upstream's sans.
     line-height: 1.5;
     letter-spacing: 0px;
-    font-size: 75%;
+    font-size: 80%;
     color: $black;
 
     b {
@@ -421,11 +458,12 @@ figure.container.blog:is(.gray, .gray-linear) {
 
 // ======================================================== Results table
 // <div class="table-wrapper"><table><caption>...</caption>...</table></div>
-// Booktabs rules in Clarity's type: Poppins cells, caption like p.caption.
+// Booktabs rules in Clarity's type: text-face cells with lining, tabular
+// figures; caption like p.caption.
 // Numeric cells: class="num"; your method's row: tr.ours.
 .table-wrapper > table {
     border-collapse: collapse;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
     border-top: 1.5px solid $black;
     border-bottom: 1.5px solid $black;
 
@@ -435,7 +473,7 @@ figure.container.blog:is(.gray, .gray-linear) {
         font-family: $default-sans, sans-serif;
         font-weight: 400;
         line-height: 1.2;
-        font-size: 70%;
+        font-size: 75%; // Clarity: 70%; EB Garamond reads smaller
         color: $black;
         text-align: left;
 
@@ -552,7 +590,7 @@ figure.container.blog:is(.gray, .gray-linear) {
         grid-column: 1 / -1;
         padding: 1.5vh 0 0;
         font-family: $default-sans, sans-serif;
-        font-size: 70%;
+        font-size: 75%; // Clarity: 70%; EB Garamond reads smaller
         font-weight: 600;
         line-height: 1.2;
 
@@ -562,7 +600,7 @@ figure.container.blog:is(.gray, .gray-linear) {
     }
 }
 
-// Outcome tags in a caption, in the button chip's type.
+// Outcome tags in a caption, in the button chip's type (face set in Type roles).
 .tag-pass,
 .tag-fail {
     display: inline-block;
@@ -571,7 +609,6 @@ figure.container.blog:is(.gray, .gray-linear) {
     border-radius: 6px;
     background-color: $gray-10;
     font-size: 0.85em;
-    font-weight: 500;
     letter-spacing: 0.075em;
     text-transform: uppercase;
     color: $gray-80;

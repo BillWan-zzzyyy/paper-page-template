@@ -8,7 +8,7 @@
 
 ## 中文说明
 
-一个用于论文项目主页的静态模板：纯 HTML + CSS + 少量 JavaScript，不需要构建，放进 GitHub 仓库、打开 GitHub Pages 就能用。版式就是 Shikun Liu 的 [Clarity](https://shikun.io/projects/clarity)：样式表基本原样保留（字号、行距、间距、断点、栏宽都是 Clarity 的），只做了做论文主页需要的少量改动——封面里放论文页头（期刊/会议行、标题、作者、单位、带图标的链接按钮）、结果表格、视频网格、BibTeX 复制按钮、浅色/深色模式。标题、图注和按钮用 Poppins，正文用 Charter，两种字体都随模板打包，页面不向任何第三方服务器发请求。在线示例用的是我们的论文 Sky-Drive（arXiv:2504.18010）。
+一个用于论文项目主页的静态模板：纯 HTML + CSS + 少量 JavaScript，不需要构建，放进 GitHub 仓库、打开 GitHub Pages 就能用。版式就是 Shikun Liu 的 [Clarity](https://shikun.io/projects/clarity)：样式表基本原样保留（字号、行距、间距、断点、栏宽都是 Clarity 的），只做了做论文主页需要的少量改动——封面里放论文页头（期刊/会议行、标题、作者、单位、带图标的链接按钮）、结果表格、视频网格、BibTeX 复制按钮、浅色/深色模式。标题、章节标题和链接按钮用 Marcellus，正文、作者、图注和表格用 EB Garamond，两种字体都随模板打包，页面不向任何第三方服务器发请求。在线示例用的是我们的论文 Sky-Drive（arXiv:2504.18010）。
 
 ### 快速开始
 
@@ -261,6 +261,16 @@ npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import as
 
 编译好的 `paper.css` 要一起提交，GitHub Pages 不会替你编译。除了改 Sass 之外，平时编辑页面不需要任何构建步骤。
 
+### 字体
+
+两种字体，分三个用途，都在 `_tokens.scss` 开头的三个变量里：
+
+- `--font-display`：Marcellus，只有一个字重。用在论文标题、章节标题（`h2`、`h3`）和链接按钮、标签（大写字母加字距）。标题之间的层级靠字号区分，不加粗。
+- `--font-text`：EB Garamond（可变字重 400–800，正体和斜体）。正文、列表、作者、单位、期刊行（斜体）、一句话概述、图注、表格（数字用等宽的齐线数字）、顶部细栏和页脚都用它。它的 x 高度偏小，所以 `_master.scss` 里的 `@font-face` 加了 `size-adjust: 115%`，让它在 Clarity 原来的字号下看起来和原来的正文一样大。
+- `--font-mono`：代码和 BibTeX，用系统自带的等宽字体。
+
+换字体：把字体文件放进 `assets/fonts/`，在 `_master.scss` 里写对应的 `@font-face`，再改 `_tokens.scss` 里的变量，然后重新编译 CSS。只想用系统字体的话，直接改变量即可。别忘了把两个 HTML 文件 `<head>` 里的字体 `preload` 链接改成新文件。
+
 ### 文件结构
 
 ```
@@ -270,17 +280,17 @@ assets/
   stylesheets/
     paper.css              编译好的样式（页面引用的就是它）
     paper.scss             Sass 入口
-    _tokens.scss           浅色/深色两套颜色
-    _master.scss           Clarity 的 _master.scss：字号、断点、字体声明
+    _tokens.scss           三个字体变量，浅色/深色两套颜色
+    _master.scss           Clarity 的 _master.scss：字号、断点、@font-face
     _base.scss             Clarity 的 main.scss（改动写在文件开头）
-    _base_free.scss        Clarity 的 main_free.scss（Poppins + Charter 的字号覆盖）
+    _base_free.scss        Clarity 的 main_free.scss（免费字体版的字号覆盖）
     _grid.scss             Clarity 的多列网格（columns-2/3/4 等）
     _paper.scss            论文主页用的部分：顶部细栏、页头、按钮图标、图、表格、视频网格、BibTeX、页脚
   scripts/
     paper.js               主题切换、复制按钮、视频懒加载、圆点切换
     img-comparison-slider.js  前后对比滑块（只在用到时需要）
-  fonts/Charter/           Charter 字体（4 个 woff2）
-  fonts/Poppins/           Poppins 字体（400、400 斜体、500、600，拉丁字符子集）
+  fonts/Marcellus/         Marcellus 字体（400，拉丁字符子集）
+  fonts/EBGaramond/        EB Garamond 可变字体（正体、斜体，拉丁字符子集）
   figures/                 图片、favicon.svg、og.png、placeholder-*.svg
 .nojekyll                  让 GitHub Pages 原样发布，不经过 Jekyll
 LICENSE                    CC BY-SA 4.0 全文
@@ -292,8 +302,8 @@ NOTICE                     来源说明与第三方声明
 ### 致谢与许可
 
 - 版式和样式表来自 Shikun Liu 的 [Clarity](https://github.com/lorenmt/clarity-template)（[介绍页](https://shikun.io/projects/clarity)）。请保留页脚里指向 Clarity 的致谢链接，这是 Clarity 作者的要求。
-- 无衬线字体 [Poppins](https://github.com/itfoundry/Poppins)（Indian Type Foundry），SIL Open Font License 1.1；字体文件取自 [@fontsource/poppins](https://fontsource.org/fonts/poppins)。
-- 正文字体 Charter 由 Matthew Carter 设计，Bitstream 免费发布，见 https://practicaltypography.com/charter.html 。
+- 标题字体 Marcellus 由 Brian J. Bonislawsky（Astigmatic）设计，SIL Open Font License 1.1；字体文件取自 [@fontsource/marcellus](https://fontsource.org/fonts/marcellus)。
+- 正文字体 [EB Garamond](https://github.com/octaviopardo/EBGaramond12)（Georg Duffner、Octavio Pardo），SIL Open Font License 1.1；字体文件取自 [@fontsource-variable/eb-garamond](https://fontsource.org/fonts/eb-garamond)。
 - [img-comparison-slider](https://github.com/sneas/img-comparison-slider) 作者 Dmytro Snisarenko，MIT 许可。
 - 本模板以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布，完整条款见 `LICENSE`，第三方声明见 `NOTICE`。
 - 示例页中 Sky-Drive 的图片与文字归论文作者所有，不在本模板许可范围内；用本模板做自己的页面时请替换掉。
@@ -302,7 +312,7 @@ NOTICE                     来源说明与第三方声明
 
 ## English
 
-A static template for paper project pages: plain HTML, CSS and a little JavaScript, no build step. Put it in a GitHub repository, turn on GitHub Pages, and it is live. The layout is [Clarity](https://shikun.io/projects/clarity) by Shikun Liu, with its stylesheet kept almost as it is (Clarity's type sizes, line heights, spacing, breakpoints and column widths). The changes are the few a paper page needs: a paper header inside Clarity's cover (venue, title, authors, affiliations, icon link buttons), a results table, video grids, a BibTeX copy button, and light/dark mode. Titles, captions and buttons are set in Poppins and body text in Charter; both are bundled, so the page makes no third-party requests. The live demo shows our paper Sky-Drive (arXiv:2504.18010): https://www.zhengyangwan.com/paper-page-template/
+A static template for paper project pages: plain HTML, CSS and a little JavaScript, no build step. Put it in a GitHub repository, turn on GitHub Pages, and it is live. The layout is [Clarity](https://shikun.io/projects/clarity) by Shikun Liu, with its stylesheet kept almost as it is (Clarity's type sizes, line heights, spacing, breakpoints and column widths). The changes are the few a paper page needs: a paper header inside Clarity's cover (venue, title, authors, affiliations, icon link buttons), a results table, video grids, a BibTeX copy button, and light/dark mode. The title, headings and link buttons are set in Marcellus, and body text, authors, captions and tables in EB Garamond; both are bundled, so the page makes no third-party requests. The live demo shows our paper Sky-Drive (arXiv:2504.18010): https://www.zhengyangwan.com/paper-page-template/
 
 ### Quick start
 
@@ -362,10 +372,20 @@ npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import as
 
 Commit the compiled `paper.css`. No build is needed for anything else.
 
+### Fonts
+
+Two typefaces in three roles, set by three custom properties at the top of `_tokens.scss`:
+
+- `--font-display`: Marcellus, a single weight. The paper title, section headings (`h2`, `h3`), and the link buttons and tags (capitals with letter-spacing). Headings differ by size, not weight.
+- `--font-text`: EB Garamond (variable weight 400–800, roman and italic). Body text, lists, authors, affiliations, the venue line (italic), the TL;DR, captions, tables (lining, tabular figures), the top bar and the footer. Its x-height is small, so its `@font-face` rules in `_master.scss` carry `size-adjust: 115%` to keep the apparent size of Clarity's body text.
+- `--font-mono`: code and BibTeX, the system monospace font.
+
+To change a typeface, put the files in `assets/fonts/`, declare them with `@font-face` in `_master.scss`, point the property in `_tokens.scss` at the new family and rebuild. For a system font, just change the property. Update the font `preload` links in the `<head>` of both HTML files to match.
+
 ### Files
 
-`_master.scss`, `_base.scss`, `_base_free.scss` and `_grid.scss` are Clarity's `_master.scss`, `main.scss`, `main_free.scss` and `clarity/clarity.scss` with short, listed changes at the top of each file, so a diff against upstream is easy to review. `_tokens.scss` holds the light/dark colours and `_paper.scss` the paper-page parts. Fonts live in `assets/fonts/Charter/` and `assets/fonts/Poppins/`.
+`_master.scss`, `_base.scss`, `_base_free.scss` and `_grid.scss` are Clarity's `_master.scss`, `main.scss`, `main_free.scss` and `clarity/clarity.scss` with short, listed changes at the top of each file, so a diff against upstream is easy to review. `_tokens.scss` holds the font stacks and the light/dark colours, and `_paper.scss` the paper-page parts (including which elements use the display face). Fonts live in `assets/fonts/Marcellus/` and `assets/fonts/EBGaramond/`.
 
 ### Credits and licence
 
-Layout and stylesheet from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. [Poppins](https://github.com/itfoundry/Poppins) by Indian Type Foundry, SIL Open Font License 1.1 (files from @fontsource/poppins). Charter typeface designed by Matthew Carter (https://practicaltypography.com/charter.html). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.
+Layout and stylesheet from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. Marcellus by Brian J. Bonislawsky (Astigmatic), SIL Open Font License 1.1 (file from @fontsource/marcellus). [EB Garamond](https://github.com/octaviopardo/EBGaramond12) by Georg Duffner and Octavio Pardo, SIL Open Font License 1.1 (files from @fontsource-variable/eb-garamond). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.

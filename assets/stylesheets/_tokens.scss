@@ -1,3 +1,17 @@
+// Font and colour tokens.
+//
+// Three type roles; change a family here and rebuild. Marcellus and EB Garamond
+// are declared (@font-face) in _master.scss; the rest of each stack is the
+// fallback used while they load or if they fail.
+//   --font-display  paper title, section headings, link chips and small tags
+//   --font-text     everything else: body, authors, captions, table, top bar
+//   --font-mono     code and BibTeX
+:root {
+  --font-display: "Marcellus", Optima, Candara, "Palatino Linotype", Palatino, serif;
+  --font-text: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 // Colour tokens for light and dark mode.
 // Clarity's Sass colour variables ($gray-1 ... $black in _master.scss) point at
 // these custom properties, so the page re-themes without recompiling.
