@@ -1,6 +1,7 @@
-// Paper-page components: top bar, paper header and link buttons, teaser,
-// video grid, comparison slider, BibTeX, footer. Imported last, so these
-// rules sit on top of the base styles. Every rule is scoped to its own class.
+// Paper-page parts on top of Clarity: the top bar and the paper header inside
+// the cover, a more compact cover, link buttons with SVG icons, figures and
+// captions, results table, video grid, BibTeX, footer, and small utilities.
+// Imported last. Sizes are Clarity's (percentages of the body size, vh, vw).
 
 // ======================================================== Utilities
 .visually-hidden {
@@ -16,17 +17,13 @@
     border: 0;
 }
 
-.center {
-    text-align: center;
-}
-
 // Sprite icons: <svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>
-// Drawn as 2px strokes on a 24px grid; 16px by default.
+// 2px strokes on a 24px grid.
 .icon {
     display: inline-block;
     flex: none;
-    width: 16px;
-    height: 16px;
+    width: 1em;
+    height: 1em;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -35,50 +32,132 @@
     vertical-align: -0.125em;
 }
 
-// ======================================================== Top bar
-// <div class="container blog large"><nav class="site-bar">...</nav></div>
-.site-bar {
+// Clarity's demo images carry no width/height attributes; ours do (so the
+// browser can reserve space), so keep the aspect ratio when CSS sets the width.
+img,
+video {
+    height: auto;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+// Added by paper.js for 250ms during a manual theme switch.
+@media (prefers-reduced-motion: no-preference) {
+    html.theme-transition,
+    html.theme-transition *,
+    html.theme-transition *::before,
+    html.theme-transition *::after {
+        transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+// ======================================================== Cover
+// <header class="container blog" id="first-content">
+//   <nav class="site-bar">...</nav>
+//   <div class="blog-title">
+//     <div class="blog-intro"><div>venue, title, authors, ...</div><div class="info">links</div></div>
+//     <div class="blog-cover"><img class="foreground" ...><img class="background" ...></div>
+//   </div>
+// </header>
+// Same as Clarity's cover, but content-height: the top bar replaces the top
+// padding and the intro / cover keep only a little room above and below.
+.container.blog#first-content {
+    padding-top: 0;
+
+    div.blog-title {
+        .blog-intro {
+            padding: 1vh 0 4vh;
+        }
+
+        .blog-cover {
+            padding: 1vh 0 4vh;
+        }
+
+        &:is(.no-cover, :not(:has(.blog-cover))) .blog-intro {
+            padding-top: 2vh;
+            padding-bottom: 5vh;
+        }
+
+        .blog-cover video.foreground {
+            position: relative;
+            z-index: 2;
+        }
+    }
+}
+
+@media screen and (min-width: $small-device) {
+    .container.blog#first-content div.blog-title {
+        // A paper title and author list need a little more room than the image.
+        grid-template-columns: 1.3fr 1fr;
+
+        .blog-intro,
+        .blog-cover {
+            padding: 2vh 0 6vh;
+        }
+
+        &:is(.no-cover, :not(:has(.blog-cover))) .blog-intro {
+            padding-top: 2vh;
+            padding-bottom: 6vh;
+        }
+    }
+}
+
+// ---------------------------------------------------------------- Top bar
+// Sits at the top of the cover, transparent: home link left, a few text links
+// and the theme toggle right.
+nav.site-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--s4);
-    min-height: 52px;
-    border-bottom: 1px solid var(--hairline);
-    font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    line-height: 1.2;
+    gap: 1.5em;
+    padding: 2.5vh 0 1vh;
+    font-family: $default-sans, sans-serif;
+    font-size: 80%;
+    line-height: 1.5;
+
+    a {
+        font-size: inherit;
+        color: $gray-80;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--accent);
+        }
+    }
 
     a.site-bar-home {
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        color: var(--heading);
-        font-weight: 600;
-        text-decoration: none;
-
-        &:hover {
-            color: var(--accent);
-            text-decoration: none;
-        }
+        color: $black;
+        font-weight: 500;
     }
 }
 
 .site-bar-links {
+    font-size: inherit;
     display: flex;
     flex: none;
     align-items: center;
-    gap: var(--s4);
+    gap: 1.5em;
 
     a {
-        color: var(--meta);
         white-space: nowrap;
-        text-decoration: none;
-
-        &:hover {
-            color: var(--heading);
-            text-decoration: none;
-        }
     }
 }
 
@@ -86,26 +165,28 @@
 button.theme-toggle {
     display: inline-grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
-    margin-right: -9px; // optical: line the icon up with the column edge
+    width: 2.25em;
+    height: 2.25em;
+    margin: 0 -0.6em 0 0;
     padding: 0;
-    color: var(--meta);
+    font-size: inherit;
+    color: $gray-80;
     background: transparent;
     border: 0;
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: color var(--t1) var(--ease), background-color var(--t1) var(--ease);
+    border-radius: 50%;
+    opacity: 1;
 
-    &:hover {
-        color: var(--heading);
-        background: var(--bg-subtle);
+    &:hover,
+    &:active {
+        color: var(--accent);
+        background: transparent;
+        opacity: 1;
     }
 
     .icon {
         display: none;
-        width: 18px;
-        height: 18px;
+        width: 1.2em;
+        height: 1.2em;
     }
 }
 
@@ -120,270 +201,331 @@ html:not([data-theme-setting]) .theme-toggle {
     display: none;
 }
 
-// Added by paper.js for 250ms during a manual theme switch.
-@media (prefers-reduced-motion: no-preference) {
-    html.theme-transition,
-    html.theme-transition *,
-    html.theme-transition *::before,
-    html.theme-transition *::after {
-        transition: background-color var(--t2) var(--ease), color var(--t2) var(--ease), border-color var(--t2) var(--ease) !important;
-    }
-}
-
-// ======================================================== Paper header
-// A journal-article title block on the text column, everything left-aligned:
-// venue line, title, running author line, affiliations, notes, link buttons.
-// <header class="paper-header container blog main">
-// Add class is-centered for a centred header (variant below).
-header.paper-header {
-    padding-top: var(--s6);
-    padding-bottom: var(--s2);
+// ---------------------------------------------------------------- Paper header
+// In the intro column, in Clarity's idiom: venue, title, authors where Clarity
+// has its byline, affiliations and notes, an optional TL;DR where Clarity has
+// its intro paragraph, and the link buttons at the bottom.
+.container.blog#first-content div.blog-title .blog-intro {
     overflow-wrap: break-word;
 
-    // Quiet kicker line above the title, e.g. "CVPR 2026 (Oral)".
+    h1.title {
+        color: var(--heading);
+    }
+
+    sup {
+        font-size: 0.65em;
+    }
+
+    // Optional, e.g. "CVPR 2026 (Oral)".
     p.paper-venue {
-        margin: 0 0 var(--s2);
-        font-family: var(--font-sans);
-        font-size: 0.9375rem;
-        font-weight: 600;
+        padding: 0 0 1vh;
+        font-family: $default-sans, sans-serif;
+        font-size: 85%;
+        font-weight: 500;
         line-height: 1.4;
         color: var(--accent);
     }
 
-    h1.title {
-        margin: 0;
-        line-height: 1.18;
-        letter-spacing: -0.015em;
-        text-wrap: balance;
-    }
-
-    sup {
-        top: -0.5em;
-        margin-left: 1px;
-        font-size: 0.7em;
-        color: var(--meta);
-    }
-
-    p.paper-subtitle {
-        margin: var(--s2) 0 0;
-        font-family: var(--font-serif);
-        font-style: italic;
-        font-size: 1.125rem;
-        line-height: 1.45;
-        color: var(--meta);
-        text-wrap: pretty;
-    }
-
-    // One <li> per author, set as one running line: "A¹, B², C³".
-    // role="list" keeps list semantics in Safari. A line may break between
-    // authors, never inside a name or between a name and its superscript.
+    // One <li> per author, set as running text: "A¹, B², C³". A line may break
+    // between authors, never inside a name or between a name and its superscript.
     ol.paper-authors {
-        margin: var(--s4) 0 0;
-        padding: 0;
+        padding: 4px 0 6px;
         list-style: none;
-        font-family: var(--font-sans);
-        font-size: 1.0625rem;
-        line-height: 1.5;
-        color: var(--text);
+        font-family: $default-sans, sans-serif;
+        font-size: 90%;
+        font-weight: 400;
+        line-height: 1.6;
 
         li {
             display: inline;
-            margin: 0;
-            padding: 0;
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: inherit;
             white-space: nowrap;
         }
 
         li:not(:last-child)::after {
-            content: ",";
+            content: ", ";
+            white-space: normal;
         }
 
         a {
-            color: var(--text);
+            font-size: inherit;
+            color: inherit;
             text-decoration: none;
 
             &:hover {
                 color: var(--accent);
-                text-decoration: none;
+                text-decoration: underline;
             }
         }
     }
 
-    p.paper-affil {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2px var(--s4);
-        margin: var(--s1) 0 0;
-        font-family: var(--font-sans);
-        font-size: 0.9375rem;
-        line-height: 1.45;
-        color: var(--meta);
+    // Affiliations and notes: small, quiet, italic like Clarity's byline.
+    p.paper-affil,
+    p.paper-notes {
+        font-family: $default-sans, sans-serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 78%;
+        line-height: 1.5;
+        color: $gray-80;
+    }
 
-        sup {
-            margin: 0 2px 0 0;
+    p.paper-affil {
+        padding: 0;
+
+        span {
+            display: inline-block;
+            margin-right: 1em;
         }
     }
 
     p.paper-notes {
-        margin: 2px 0 0;
-        font-family: var(--font-sans);
-        font-size: 0.875rem;
-        line-height: 1.45;
-        color: var(--meta);
-
-        sup {
-            margin: 0 1px 0 0;
-        }
+        padding: 2px 0 0;
     }
 
-    div.paper-logos {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--s3) var(--s5);
-        margin: var(--s4) 0 0;
+    // Optional TL;DR, styled like Clarity's cover paragraph (p.abstract).
+    p.paper-summary {
+        font-family: $default-sans, sans-serif;
+        font-weight: 400;
+        padding: 1.5vh 0 0;
+        font-size: 85%;
+        line-height: 1.6;
+    }
 
-        img {
-            display: block;
-            width: auto;
-            height: 32px;
-            max-width: 100%;
-        }
+    .info {
+        padding-top: 2vh;
     }
 
     ul.paper-links {
         display: flex;
         flex-wrap: wrap;
-        gap: var(--s2);
-        margin: var(--s4) 0 0;
+        column-gap: 0.9em;
         padding: 0;
         list-style: none;
 
         li {
-            margin: 0;
-            padding: 0;
+            line-height: 1;
         }
     }
 }
 
-// Optional centred variant (the arrangement of the Nerfies project page):
-// <header class="paper-header container blog main is-centered">. Works on
-// "main" or "large"; the buttons keep their squared style.
-header.paper-header.is-centered {
-    text-align: center;
-
-    h1.title {
-        max-width: 22em;
-        margin-inline: auto;
+// No cover image: Clarity centres the title block.
+.container.blog#first-content div.blog-title:is(.no-cover, :not(:has(.blog-cover))) {
+    .blog-intro {
+        text-align: center;
     }
 
-    p.paper-subtitle {
-        max-width: 60ch;
-        margin-inline: auto;
-        text-wrap: balance;
-    }
-
-    ol.paper-authors {
-        max-width: 52em;
-        margin-inline: auto;
-    }
-
-    p.paper-affil,
-    div.paper-logos,
     ul.paper-links {
         justify-content: center;
     }
 }
 
-// ======================================================== Link buttons
-// Quiet, squared, all alike: hairline-ish border, ink label, accent icon.
-// <a class="link-btn" href="..."><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a>
-// The old "is-outline" class still works and looks the same, so it needs no rule.
+// ---------------------------------------------------------------- Buttons
+// Clarity's button chip. `link-btn` is kept as an alias for older markup.
+// <a class="button" href="..."><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a>
+// The icon sits after the label, as in Clarity, whatever the order in the markup.
 a.link-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-height: 34px;
-    padding: 0 12px;
-    box-sizing: border-box;
-    font-family: var(--font-sans);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-    color: var(--heading);
-    background: transparent;
-    border: 1px solid var(--btn-border);
-    border-radius: var(--radius);
-    text-decoration: none;
-    transition: background-color var(--t1) var(--ease), border-color var(--t1) var(--ease);
+    @extend .button;
+}
+
+:is(a.button, a.link-btn) {
+    gap: 0;
 
     .icon {
-        color: var(--accent);
+        order: 2;
+        width: 1.2em;
+        height: 1.2em;
+        margin-left: 0.5em;
+        padding: 0;
+        stroke-width: 2.2;
     }
 
-    &:hover,
-    &:focus-visible {
-        color: var(--heading);
-        background: var(--bg-subtle);
-        border-color: var(--heading);
-        text-decoration: none;
-    }
-
-    // Not available yet: <a class="link-btn" role="link" aria-disabled="true">
+    // Not available yet: <a class="button" role="link" aria-disabled="true">
     &[aria-disabled="true"] {
-        color: var(--meta);
-        background: transparent;
-        border-style: dashed;
-        border-color: var(--btn-border);
+        opacity: 0.45;
         cursor: default;
         pointer-events: none;
+    }
+}
 
-        .icon {
-            color: var(--meta);
+// On the cover the chip is translucent, as in Clarity's demo.
+#first-content ul.paper-links :is(a.button, a.link-btn) {
+    background-color: var(--chip-bg);
+
+    &:hover,
+    &:active {
+        background-color: var(--chip-bg);
+    }
+}
+
+// ======================================================== Figures
+// In the text column: <figure> inside a .container.blog (usually "main").
+// In a full-bleed grey band: <figure class="container blog main gray"> (or
+// large / extra-large for the content width). Captions look like p.caption.
+// A figure gets clear air on both sides so it never crowds the paragraph
+// before it or the heading after it.
+:where(.container.blog) > figure:not(.container) {
+    padding: 2.5vh 0;
+}
+
+:where(.container.blog) figure img,
+:where(.container.blog) figure video {
+    background: var(--figure-bg);
+    background-clip: content-box;
+}
+
+:where(.container.blog) figcaption {
+    padding: 1vh 0;
+    font-family: $default-sans, sans-serif;
+    font-weight: 400;
+    // Paper captions run to several lines, so they get a little more size and
+    // leading than Clarity's one-line labels (70% / 1.2).
+    line-height: 1.5;
+    letter-spacing: 0px;
+    font-size: 75%;
+    color: $black;
+
+    b {
+        font-weight: 600;
+    }
+
+    a {
+        font-size: inherit;
+    }
+}
+
+// A figure band gets a little more room above and below than a text block.
+figure.container.blog:is(.gray, .gray-linear) {
+    margin-top: 3vh;
+    padding-top: 3vh;
+    padding-bottom: 3vh;
+
+    > figcaption {
+        padding-bottom: 0;
+    }
+}
+
+// Two figures side by side: <div class="columns-2"><figure>...</figure><figure>...</figure></div>
+.container.blog .columns-2 > figure figcaption {
+    padding-bottom: 0;
+}
+
+// ======================================================== Lists
+// A plain list (or ul.key-points) reads like Clarity's `li > p.text`.
+.container.blog :is(ul, ol):is(.key-points, :not([class])) > li {
+    font-family: $default-serif, sans-serif;
+    padding: 0 0 1vh;
+}
+
+// ======================================================== Results table
+// <div class="table-wrapper"><table><caption>...</caption>...</table></div>
+// Booktabs rules in Clarity's type: Poppins cells, caption like p.caption.
+// Numeric cells: class="num"; your method's row: tr.ours.
+.table-wrapper > table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    border-top: 1.5px solid $black;
+    border-bottom: 1.5px solid $black;
+
+    caption {
+        caption-side: top;
+        padding: 0 0 1vh;
+        font-family: $default-sans, sans-serif;
+        font-weight: 400;
+        line-height: 1.2;
+        font-size: 70%;
+        color: $black;
+        text-align: left;
+
+        b {
+            font-weight: 600;
+        }
+    }
+
+    thead {
+        border-bottom: 1px solid $black;
+    }
+
+    th,
+    td {
+        padding: 0.5em 0.75em;
+        white-space: nowrap;
+        vertical-align: baseline;
+    }
+
+    th {
+        padding-top: 0.6em;
+        padding-bottom: 0.5em;
+        font-weight: 500;
+    }
+
+    td b,
+    td strong {
+        font-weight: 600;
+    }
+
+    th.wrap,
+    td.wrap {
+        white-space: normal;
+    }
+
+    th.num,
+    td.num {
+        text-align: right;
+    }
+
+    tbody tr {
+        border: 0;
+
+        &:nth-child(2n + 1) {
+            background-color: transparent;
+        }
+
+        &:first-child td {
+            padding-top: 0.75em;
+        }
+
+        &:last-child td {
+            padding-bottom: 0.75em;
+        }
+    }
+
+    tbody tr.ours {
+        background-color: $gray-10;
+
+        td:first-child {
+            color: var(--accent);
+            font-weight: 500;
         }
     }
 }
 
-// ======================================================== Teaser
-figure.teaser {
-    margin-top: var(--s5);
-
-    > :where(img, video) {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
+// When a wide table scrolls sideways on a phone, its caption keeps the
+// wrapper's width and stays put instead of stretching to the table's width.
+.table-wrapper {
+    container-type: inline-size;
 }
 
-// ======================================================== Text blocks
-ul.key-points {
-    margin: 0 0 var(--s4);
-    padding-left: 1.25em;
-    list-style: disc;
-
-    li {
-        padding-left: 0.25em;
-    }
-
-    li::marker {
-        color: var(--meta);
-    }
-}
-
-section[id],
-[id].container.blog {
-    scroll-margin-top: var(--s4);
+.table-wrapper > table > caption {
+    box-sizing: border-box;
+    width: 100cqw;
+    max-width: 100%;
+    position: sticky;
+    left: 0;
+    white-space: normal;
 }
 
 // ======================================================== Video grid
-// <div class="video-grid columns-3"><p class="row-label">...</p><figure class="clip"><video ...></video><figcaption>...</figcaption></figure>...</div>
+// <div class="video-grid columns-3">
+//   <p class="row-label">...</p>
+//   <figure class="clip"><video ...></video><figcaption>...</figcaption></figure> ...
+// </div>
 .video-grid {
-    display: grid;
-    gap: var(--s4);
+    row-gap: 1vh;
 
     > figure.clip {
-        min-width: 0;
         margin: 0;
     }
 
@@ -393,12 +535,10 @@ section[id],
         height: auto;
         aspect-ratio: 16 / 9;
         object-fit: cover;
-        background: var(--bg-subtle);
-        border-radius: var(--radius);
+        background: $gray-10;
     }
 
     figcaption {
-        margin-top: 6px;
         text-align: center;
     }
 
@@ -407,37 +547,38 @@ section[id],
         font-weight: 600;
     }
 
+    // A label above a row, like Clarity's `p.caption.inline` with <b>.
     > p.row-label {
         grid-column: 1 / -1;
-        margin: var(--s2) 0 calc(-1 * var(--s2));
-        font-family: var(--font-sans);
-        font-size: 0.9375rem;
+        padding: 1.5vh 0 0;
+        font-family: $default-sans, sans-serif;
+        font-size: 70%;
         font-weight: 600;
-        line-height: 1.3;
-        color: var(--heading);
+        line-height: 1.2;
 
         &:first-child {
-            margin-top: 0;
+            padding-top: 0;
         }
     }
 }
 
-// Outcome tags inside a caption: plain text with a short rule, no pills.
+// Outcome tags in a caption, in the button chip's type.
 .tag-pass,
 .tag-fail {
     display: inline-block;
-    margin-left: 6px;
-    padding-left: 6px;
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--meta);
-    border-left: 2px solid var(--heading);
+    margin-left: 0.5em;
+    padding: 0.2em 0.6em;
+    border-radius: 6px;
+    background-color: $gray-10;
+    font-size: 0.85em;
+    font-weight: 500;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+    color: $gray-80;
 }
 
 .tag-fail {
-    border-left-color: var(--accent);
+    color: var(--accent);
 }
 
 // ======================================================== Comparison slider
@@ -458,85 +599,50 @@ img-comparison-slider.rendered [slot="second"] {
     display: unset;
 }
 
-// ======================================================== BibTeX
-section#bibtex pre.bibtex {
-    margin-bottom: 0;
-    padding-right: 76px; // room for the copy button
-    // Long titles and author lists wrap instead of scrolling under the button.
+.slider-container {
+    display: block;
+}
+
+// ======================================================== Code / BibTeX
+// Long BibTeX lines wrap instead of running under the copy button.
+pre.bibtex code {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+    padding-right: 4em !important;
+}
 
-    code {
-        font-size: 0.8125rem;
-        white-space: inherit;
-        overflow-wrap: inherit;
+.code-copy-btn {
+    .icon {
+        width: 1.3em;
+        height: 1.3em;
+        stroke-width: 2;
+    }
+
+    &.copied .copy-text {
+        max-width: 10em;
     }
 }
 
 // ======================================================== Footer
-// <div class="container blog large"><footer class="site-footer">...</footer></div>
+// <footer class="site-footer"><div class="container"><p>...</p></div></footer>
 footer.site-footer {
-    margin-top: var(--s7);
-    padding-top: var(--s5);
-    padding-bottom: var(--s6);
-    border-top: 1px solid var(--hairline);
-    text-align: center;
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: var(--meta);
-
     p {
-        margin: 0;
+        color: $gray-80;
     }
 
     p + p {
-        margin-top: var(--s1);
-    }
-
-    a {
-        color: var(--meta);
-        text-decoration: underline;
-        text-decoration-color: var(--hairline);
-        text-underline-offset: 2px;
-        white-space: nowrap;
-
-        &:hover {
-            color: var(--accent);
-            text-decoration-color: currentColor;
-        }
+        padding-top: 0.5vh;
     }
 }
 
 // ======================================================== Phones
-@media (max-width: 767.98px) {
-    header.paper-header {
-        padding-top: var(--s5);
-
-        ol.paper-authors {
-            margin-top: var(--s3);
-            font-size: 1rem;
-        }
-
-        p.paper-affil {
-            gap: 0 var(--s3);
-        }
-
-        ul.paper-links {
-            gap: 6px;
-            margin-top: var(--s3);
-        }
-    }
-
-    a.link-btn {
-        padding: 0 10px;
+@media screen and (max-width: $small-device) {
+    nav.site-bar {
+        gap: 1em;
+        padding-top: 2vh;
     }
 
     .site-bar-links {
-        gap: var(--s3);
-    }
-
-    footer.site-footer {
-        margin-top: var(--s6);
+        gap: 1em;
     }
 }

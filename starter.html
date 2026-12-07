@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e0e4e6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e2630" media="(prefers-color-scheme: dark)">
 
   <!-- Apply the saved theme before first paint (no flash). Keep this above the stylesheet. -->
   <script>
@@ -47,6 +47,7 @@
 
   <link rel="icon" href="assets/figures/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Charter/charter_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Poppins/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/stylesheets/paper.css">
 
   <script defer src="assets/scripts/paper.js"></script>
@@ -73,8 +74,10 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 1 1 11 3.5a7 7 0 0 0 9.5 9.5z"/></symbol>
   </svg>
 
-  <!-- TOP BAR: your lab or homepage on the left, a few plain links on the right. -->
-  <div class="container blog large">
+  <!-- COVER: tinted band with the paper header on the left and a cover image on the right.
+       Band colour: --cover-bg in assets/stylesheets/_tokens.scss. -->
+  <header class="container blog" id="first-content">
+    <!-- TOP BAR: your lab or homepage on the left, a few plain links and the theme toggle on the right. -->
     <nav class="site-bar" aria-label="Site">
       <a class="site-bar-home" href="https://example.com">Lab or Group Name</a>
       <div class="site-bar-links">
@@ -87,65 +90,66 @@
         </button>
       </div>
     </nav>
-  </div>
+
+    <div class="blog-title">
+      <div class="blog-intro">
+        <div>
+          <!-- VENUE: e.g. "CVPR 2026 (Oral)" or "arXiv preprint, 2026". Delete if not needed. -->
+          <p class="paper-venue">Conference 2026</p>
+          <h1 class="title">Paper Title: A Short Descriptive Subtitle</h1>
+
+          <!-- AUTHORS: one <li> per author; superscripts map to the affiliations below. -->
+          <ol class="paper-authors" role="list">
+            <li><a href="https://example.com">First Author</a><sup>1,*</sup></li>
+            <li><a href="https://example.com">Second Author</a><sup>1,*</sup></li>
+            <li><a href="https://example.com">Third Author</a><sup>2</sup></li>
+            <li><a href="https://example.com">Fourth Author</a><sup>1,2</sup></li>
+            <li><a href="https://example.com">Fifth Author</a><sup>3</sup></li>
+            <li><a href="https://example.com">Last Author</a><sup>1,✉</sup></li>
+          </ol>
+
+          <!-- AFFILIATIONS: one <span> each, numbered to match the superscripts. -->
+          <p class="paper-affil">
+            <span><sup>1</sup>University Name</span>
+            <span><sup>2</sup>Second University Name</span>
+            <span><sup>3</sup>Company or Institute</span>
+          </p>
+          <p class="paper-notes"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>✉</sup>Corresponding author</p>
+
+          <!-- TL;DR: one short paragraph on what the paper shows. Delete if not needed. -->
+          <p class="paper-summary">One or two sentences that tell a reader what the paper shows and why it matters.</p>
+        </div>
+
+        <!-- LINKS: Clarity's button chips. Not ready yet? Use
+             <a class="button" role="link" aria-disabled="true"> without an href.
+             Icons: i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe -->
+        <div class="info">
+          <ul class="paper-links" role="list">
+            <li><a class="button" href="https://example.com/paper.pdf"><span>Paper</span><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg></a></li>
+            <li><a class="button" href="https://arxiv.org/abs/0000.00000"><span>arXiv</span><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg></a></li>
+            <li><a class="button" href="https://github.com/"><span>Code</span><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></a></li>
+            <li><a class="button" href="https://example.com/video"><span>Video</span><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></a></li>
+            <li><a class="button" role="link" aria-disabled="true"><span>Data (coming soon)</span><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg></a></li>
+            <li><a class="button" href="#bibtex"><span>BibTeX</span><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- COVER IMAGE (optional): the same file twice; the second one, blurred, makes the soft glow.
+           A video works too: <video class="foreground" muted loop playsinline autoplay poster="cover.jpg" src="cover.mp4"></video>
+           followed by <img class="background" src="cover.jpg" alt="" aria-hidden="true">.
+           No cover image? Delete this whole div: the header becomes one centred column. -->
+      <div class="blog-cover">
+        <img class="foreground" src="assets/figures/placeholder-cover.svg" width="1600" height="1100" fetchpriority="high" alt="Describe the cover image.">
+        <img class="background" src="assets/figures/placeholder-cover.svg" width="1600" height="1100" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </header>
 
   <main id="main">
-    <!-- HEADER: Add class is-centered for a centred header. -->
-    <header class="paper-header container blog main">
-      <!-- VENUE: e.g. "CVPR 2026 (Oral)" or "arXiv preprint, 2026". Delete if not needed. -->
-      <p class="paper-venue">Conference 2026</p>
-      <h1 class="title">Paper Title: A Short Descriptive Subtitle</h1>
-      <!-- Optional one-line summary. Delete if the title says enough. -->
-      <p class="paper-subtitle">One sentence that tells a reader what the paper shows.</p>
-
-      <!-- AUTHORS: one <li> per author; superscripts map to the affiliations below. -->
-      <ol class="paper-authors" role="list">
-        <li><a href="https://example.com">First Author</a><sup>1,*</sup></li>
-        <li><a href="https://example.com">Second Author</a><sup>1,*</sup></li>
-        <li><a href="https://example.com">Third Author</a><sup>2</sup></li>
-        <li><a href="https://example.com">Fourth Author</a><sup>1,2</sup></li>
-        <li><a href="https://example.com">Fifth Author</a><sup>3</sup></li>
-        <li><a href="https://example.com">Last Author</a><sup>1,✉</sup></li>
-      </ol>
-
-      <!-- AFFILIATIONS: one <span> each, numbered to match the superscripts. -->
-      <p class="paper-affil">
-        <span><sup>1</sup>University Name</span>
-        <span><sup>2</sup>Second University Name</span>
-        <span><sup>3</sup>Company or Institute</span>
-      </p>
-      <p class="paper-notes"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>✉</sup>Corresponding author</p>
-
-      <!-- Optional institution logos (32px tall). Uncomment and point at your own files.
-      <div class="paper-logos">
-        <img src="assets/figures/logo-university.svg" alt="University Name">
-        <img src="assets/figures/logo-lab.svg" alt="Lab Name">
-      </div>
-      -->
-
-      <!-- LINKS: all buttons share one style. Not ready yet? Use
-           <a class="link-btn" role="link" aria-disabled="true"> without an href.
-           Icons: i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe -->
-      <ul class="paper-links" role="list">
-        <li><a class="link-btn" href="https://example.com/paper.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a></li>
-        <li><a class="link-btn" href="https://arxiv.org/abs/0000.00000"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a></li>
-        <li><a class="link-btn" href="https://github.com/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a></li>
-        <li><a class="link-btn" href="https://example.com/video"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Video</span></a></li>
-        <li><a class="link-btn" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg><span>Data (coming soon)</span></a></li>
-        <li><a class="link-btn" href="https://example.com/slides.pdf"><svg class="icon" aria-hidden="true"><use href="#i-slides"/></svg><span>Slides</span></a></li>
-        <li><a class="link-btn" href="https://example.com/poster.pdf"><svg class="icon" aria-hidden="true"><use href="#i-poster"/></svg><span>Poster</span></a></li>
-        <li><a class="link-btn" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
-      </ul>
-    </header>
-
-    <!-- TEASER: one wide image (or a <video muted loop playsinline autoplay>) that sums up the paper. -->
-    <figure class="container blog large teaser">
-      <img src="assets/figures/placeholder-wide.svg" width="2000" height="760" alt="Describe what the teaser figure shows.">
-      <figcaption><b>Figure 1.</b> One or two sentences on what the reader should notice in this figure.</figcaption>
-    </figure>
-
-    <!-- ABSTRACT: paste the abstract as one or more paragraphs. -->
-    <section class="container blog main" id="abstract">
+    <!-- TEXT: <section class="container blog main"> is the text column. Headings are <h2> (sections)
+         and <h3> (sub-sections); plain <p> paragraphs need no class. "first" adds Clarity's gap under the cover. -->
+    <section class="container blog main first" id="abstract">
       <h2>Abstract</h2>
       <p>Replace this with the paper's abstract. Keep the published wording; the page is easier to cite and search when the abstract matches the PDF. A paragraph of 150 to 250 words reads comfortably at this width.</p>
       <!-- Optional: the main contributions as a plain list. Delete if not needed. -->
@@ -156,30 +160,39 @@
       </ul>
     </section>
 
-    <!-- METHOD: text columns are 760px; wrap wide figures in their own "container blog large". -->
     <section id="method">
       <div class="container blog main">
         <h2>Method</h2>
         <p>Describe the approach in a few short paragraphs. Point to the overview figure below and explain each stage in the order the figure shows it.</p>
       </div>
-      <figure class="container blog large">
-        <img src="assets/figures/placeholder-16x9.svg" width="1600" height="900" alt="Describe the method overview figure.">
-        <figcaption><b>Figure 2.</b> Method overview. Name the inputs, the main components and the output.</figcaption>
+
+      <!-- BIG FIGURE IN A GREY BAND: full-bleed band, figure at the width of main / large / extra-large.
+           Use "gray" for figures with a transparent background, "gray-linear" for figures on white. -->
+      <figure class="container blog large gray">
+        <img src="assets/figures/placeholder-wide.svg" width="2000" height="760" loading="lazy" decoding="async" alt="Describe the method overview figure.">
+        <figcaption><b>Figure 1.</b> Method overview. Name the inputs, the main components and the output.</figcaption>
       </figure>
+
       <div class="container blog main">
         <h3>A design choice worth explaining</h3>
         <p>Use sub-sections for details that need their own heading. Inline links look <a href="https://example.com">like this</a>.</p>
+        <!-- SMALL FIGURE IN THE TEXT COLUMN: a <figure> inside the text container. -->
+        <figure>
+          <img src="assets/figures/placeholder-16x9.svg" width="1600" height="900" loading="lazy" decoding="async" alt="Describe the figure.">
+          <figcaption><b>Figure 2.</b> A smaller diagram that sits with the text.</figcaption>
+        </figure>
+        <p>Continue the text after the figure.</p>
       </div>
     </section>
 
-    <!-- RESULTS -->
     <section id="results">
       <div class="container blog main">
         <h2>Results</h2>
         <p>Summarise the main finding first, then the evidence: one table for the numbers, then clips or figures that show what the numbers mean.</p>
 
         <!-- TABLE: numeric cells get class="num" so they line up on the right.
-             Mark your method's row with class="ours" and the best value in each column with <b>. -->
+             Mark your method's row with class="ours" and the best value in each column with <b>.
+             Many columns? Put the table in its own "container blog large". -->
         <div class="table-wrapper">
           <table>
             <caption><b>Table 1.</b> Main results on the benchmark. ↑ higher is better, ↓ lower is better. Best in bold.</caption>
@@ -241,7 +254,7 @@
 
       <!-- BEFORE / AFTER SLIDER: needs assets/scripts/img-comparison-slider.js (see <head>).
            Add class "white" to the slider for light divider and labels on dark images. -->
-      <figure class="container blog large">
+      <figure class="container blog main gray">
         <img-comparison-slider class="slider-container">
           <figure slot="first" class="before">
             <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201600%20900'%3E%3Crect%20width='1600'%20height='900'%20fill='%23e8e8ed'/%3E%3C/svg%3E" width="1600" height="900" alt="Input image.">
@@ -256,7 +269,7 @@
       </figure>
 
       <!-- Optional slide dots: several image sets in one place, one shown at a time.
-      <div class="container blog large" data-slides>
+      <div class="container blog main gray" data-slides>
         <div class="slide-menu">
           <ul class="dots">
             <li class="dot active"></li>
@@ -296,11 +309,11 @@
   </main>
 
   <!-- FOOTER: first line is yours; please keep the template credit line (the licence applies to the template, not to your content). -->
-  <div class="container blog large">
-    <footer class="site-footer">
+  <footer class="site-footer">
+    <div class="container">
       <p>© 2026 Authors.</p>
       <p>Page template: <a href="https://github.com/BillWan-zzzyyy/paper-page-template">paper-page-template</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), adapted from <a href="https://shikun.io/projects/clarity">Clarity</a> by Shikun Liu.</p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>

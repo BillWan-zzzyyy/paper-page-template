@@ -1,50 +1,129 @@
-// Simple column grid, adapted from Clarity's clarity/clarity.scss.
+// Clarity's grid (clarity/clarity.scss, Shikun Liu), unchanged except for the
+// small additions at the end: .columns-1, figures as grid cells, and a phone
+// collapse for 3/4/8/10 columns.
 // <div class="columns-3"> ... </div> lays its children out in 3 equal columns.
-// Variables come from _master.scss (imported first by paper.scss).
 
-$grid-columns: 1, 2, 3, 4, 5, 6, 8, 10, 12;
+.columns-12 {
+    display: grid;
+    column-gap: 2vw;
+    grid-template-columns: repeat(12, 1fr);
+}
 
-@each $n in $grid-columns {
-    .columns-#{$n} {
+.columns-10 {
+    display: grid;
+    column-gap: 2vw;
+    grid-template-columns: repeat(10, 1fr);
+}
+
+.columns-8 {
+    display: grid;
+    column-gap: 2vw;
+    grid-template-columns: repeat(8, 1fr);
+}
+
+.columns-6 {
+    display: grid;
+    column-gap: 2vw;
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.columns-5 {
+    display: grid;
+    column-gap: 2vw;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.columns-4 {
+    display: grid;
+    column-gap: 2vw;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.columns-3 {
+    display: grid;
+    column-gap: 2vw;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.columns-2 {
+    display: grid;
+    column-gap: 2vw;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+
+
+@media screen and (max-width: $medium-device) {
+    .columns-12 {
         display: grid;
-        gap: var(--s4);
-        grid-template-columns: repeat($n, minmax(0, 1fr));
-        align-items: start;
+        column-gap: 2vw;
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .columns-10 {
+        display: grid;
+        column-gap: 2vw;
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .columns-8 {
+        display: grid;
+        column-gap: 2vw;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .columns-6 {
+        display: grid;
+        column-gap: 2vw;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .columns-5 {
+        display: grid;
+        column-gap: 2vw;
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
-// Media dropped straight into a grid cell fills it.
-:where(.columns-1, .columns-2, .columns-3, .columns-4, .columns-5, .columns-6, .columns-8, .columns-10, .columns-12) > :where(img, video) {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-    background: var(--figure-bg);
+@media screen and (max-width: $small-device) {
+    .columns-12 {
+        display: grid;
+        column-gap: 2vw;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .columns-2 {
+        display: grid;
+        column-gap: 2vw;
+        grid-template-columns: repeat(1, 1fr);
+    }
 }
 
-// Figures as grid cells: the grid gap does the spacing.
-:where(.columns-1, .columns-2, .columns-3, .columns-4, .columns-5, .columns-6, .columns-8, .columns-10, .columns-12) > figure {
+// ---------------------------------------------------------------- Additions
+.columns-1 {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+// Grid cells may shrink below their content's width (long captions, videos).
+:where(.columns-1, .columns-2, .columns-3, .columns-4, .columns-5, .columns-6, .columns-8, .columns-10, .columns-12) > * {
     min-width: 0;
+}
+
+// Figures as grid cells: the grid does the spacing.
+:where(.columns-1, .columns-2, .columns-3, .columns-4, .columns-5, .columns-6, .columns-8, .columns-10, .columns-12) > figure {
     margin: 0;
 }
 
-// Tablets: the dense grids halve.
-@media screen and (max-width: $tablet) {
-    .columns-12 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .columns-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    .columns-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .columns-6,
-    .columns-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-// Phones.
+// Phones: three or more columns get too small to read.
 @media screen and (max-width: $extra-small-device) {
-    .columns-2,
-    .columns-3 { grid-template-columns: minmax(0, 1fr); }
+    .columns-3 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
     .columns-4,
     .columns-8,
-    .columns-10 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .columns-5,
-    .columns-6,
-    .columns-12 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .columns-10 {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }

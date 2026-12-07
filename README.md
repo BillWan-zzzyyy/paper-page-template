@@ -8,7 +8,7 @@
 
 ## 中文说明
 
-一个用于论文项目主页的静态模板：纯 HTML + CSS + 少量 JavaScript，不需要构建，放进 GitHub 仓库、打开 GitHub Pages 就能用。版式改编自 Shikun Liu 的 [Clarity](https://shikun.io/projects/clarity)。页头是期刊论文式的标题区（期刊/会议行、标题、作者、单位、带图标的链接按钮），在正文栏内左对齐；另有可选的居中样式 `is-centered`，沿用常见的 [Nerfies](https://nerfies.github.io) 排法。正文用衬线字体 Charter（已随模板打包），标题用系统无衬线字体；正文栏宽 760px，图表栏宽 1000px；支持浅色/深色模式。在线示例用的是我们的论文 Sky-Drive（arXiv:2504.18010）。
+一个用于论文项目主页的静态模板：纯 HTML + CSS + 少量 JavaScript，不需要构建，放进 GitHub 仓库、打开 GitHub Pages 就能用。版式就是 Shikun Liu 的 [Clarity](https://shikun.io/projects/clarity)：样式表基本原样保留（字号、行距、间距、断点、栏宽都是 Clarity 的），只做了做论文主页需要的少量改动——封面里放论文页头（期刊/会议行、标题、作者、单位、带图标的链接按钮）、结果表格、视频网格、BibTeX 复制按钮、浅色/深色模式。标题、图注和按钮用 Poppins，正文用 Charter，两种字体都随模板打包，页面不向任何第三方服务器发请求。在线示例用的是我们的论文 Sky-Drive（arXiv:2504.18010）。
 
 ### 快速开始
 
@@ -19,18 +19,44 @@
 
 本地预览：在仓库根目录运行 `python3 -m http.server 8000`，然后打开 http://localhost:8000/ 。直接双击打开 HTML 文件也能看，但前后对比滑块是 ES module，`file://` 下浏览器不会加载它。
 
+### 页面结构
+
+```
+<header class="container blog" id="first-content">   封面（浅灰蓝色色带）
+  <nav class="site-bar">                             顶部细栏：左边主页链接，右边几个文字链接和主题按钮
+  <div class="blog-title">
+    <div class="blog-intro">                         左栏：论文页头
+      <div> 期刊行、标题、作者、单位、脚注、TL;DR </div>
+      <div class="info"> 链接按钮 </div>
+    </div>
+    <div class="blog-cover"> 封面图（可选） </div>   右栏：封面图，带柔和的光晕
+  </div>
+</header>
+<main>
+  <section class="container blog main first"> 摘要 </section>
+  <figure class="container blog large gray"> 大图 + 图注（通栏灰色色带） </figure>
+  <section class="container blog main"> 正文、栏内小图 </section>
+  ...
+</main>
+<footer class="site-footer"> 页脚 </footer>
+```
+
+正文里章节标题用 `<h2>`，小节用 `<h3>`（全页只有标题一个 `<h1>`）；它们的样子分别对应 Clarity 的章节 `h1` 和 `h2`。普通 `<p>` 不用加类名，就是 Clarity 的 `p.text` 正文样式。
+
 ### 在哪里改什么
 
 | 内容 | 位置（`starter.html`） | 说明 |
 |---|---|---|
-| 标题、副标题 | `<header class="paper-header">` 里的 `h1.title`、`p.paper-subtitle` | 副标题可删；页头默认左对齐，给 `header` 加 `is-centered` 改为居中 |
-| 作者 | `ol.paper-authors`，每人一个 `<li>` | 上标数字对应单位；`*` 共同一作，`✉` 通讯作者 |
-| 单位 | `p.paper-affil`，每个单位一个 `<span>` | 编号与作者上标一致；脚注写在 `p.paper-notes` |
-| 会议/期刊 | `p.paper-venue`（页头第一行，标题上方） | 如 "CVPR 2026 (Oral)"、"arXiv preprint, 2026"；可删 |
+| 顶部细栏 | `nav.site-bar` | 左边实验室/个人主页，右边几个链接和主题按钮 |
+| 会议/期刊 | `p.paper-venue`（标题上方） | 如 "CVPR 2026 (Oral)"、"arXiv preprint, 2026"；可删 |
+| 标题 | `h1.title` | |
+| 作者 | `ol.paper-authors`，每人一个 `<li>` | 上标数字对应单位；`*` 共同一作，`✉` 通讯作者。名字和上标不会被拆到两行 |
+| 单位、脚注 | `p.paper-affil`（每个单位一个 `<span>`）、`p.paper-notes` | 小字、斜体 |
+| 一句话概述 | `p.paper-summary` | 可删 |
 | 链接按钮 | `ul.paper-links` | 见下方“链接按钮” |
-| 预览图（teaser） | `<figure class="container blog large teaser">` | 一张宽图，也可以换成 `<video muted loop playsinline autoplay>` |
+| 封面图 | `div.blog-cover` | 可选；删掉整个 div，页头就变成居中的单栏 |
 | 摘要 | `<section id="abstract">` | 建议与论文原文一致；`ul.key-points` 可选 |
-| 图 | `<figure class="container blog large">` + `<figcaption>` | 图片放 `assets/figures/` |
+| 图 | 栏内小图：正文容器里的 `<figure>`；大图：`<figure class="container blog large gray">` | 见下方“图” |
 | 表格 | `<div class="table-wrapper"><table>` | 见下方“结果表格” |
 | 视频 | `div.video-grid` | 视频放 `assets/videos/`（自己新建目录） |
 | BibTeX | `<section id="bibtex">` 里的 `pre.bibtex > code` | 复制按钮由脚本自动加上 |
@@ -47,30 +73,53 @@
 
 以下片段都来自 `starter.html`，可以直接复制。
 
-**链接按钮。** 所有按钮同一种样式：细边框方角按钮，深蓝文字、红色图标；还没准备好的链接去掉 `href`，加 `role="link" aria-disabled="true"`，会显示成灰色虚线框、不可点。
+**链接按钮。** 就是 Clarity 的按钮：小号大写字母、加字距、半透明圆角底，图标在文字后面。还没准备好的链接去掉 `href`，加 `role="link" aria-disabled="true"`，会变灰、不可点。旧的类名 `link-btn` 仍然可用，和 `button` 一样。
 
 ```html
 <ul class="paper-links" role="list">
-  <li><a class="link-btn" href="https://arxiv.org/abs/0000.00000"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a></li>
-  <li><a class="link-btn" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
-  <li><a class="link-btn" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg><span>Data (coming soon)</span></a></li>
+  <li><a class="button" href="https://arxiv.org/abs/0000.00000"><span>arXiv</span><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg></a></li>
+  <li><a class="button" href="#bibtex"><span>BibTeX</span><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg></a></li>
+  <li><a class="button" role="link" aria-disabled="true"><span>Data (coming soon)</span><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg></a></li>
 </ul>
 ```
 
-可用图标：`i-paper` `i-arxiv` `i-code` `i-video` `i-data` `i-poster` `i-slides` `i-cite` `i-globe`。图标定义在 `<body>` 开头的 SVG sprite 里，要加新图标就在那里加一个 `<symbol>`。
+可用图标：`i-paper` `i-arxiv` `i-code` `i-video` `i-data` `i-poster` `i-slides` `i-cite` `i-globe`。图标定义在 `<body>` 开头的 SVG sprite 里，要加新图标就在那里加一个 `<symbol>`（24×24 网格、2px 线条）。
 
-**带图注的图。**
+**封面图。** 同一张图写两次，第二张（`background`）被模糊成光晕。实验室照片、效果图、示意图都可以。也可以放视频：`<video class="foreground" muted loop playsinline autoplay poster="cover.jpg" src="cover.mp4"></video>`，光晕用海报图 `<img class="background" src="cover.jpg" alt="" aria-hidden="true">`。
 
 ```html
-<figure class="container blog large">
-  <img src="assets/figures/overview.webp" width="1600" height="900" alt="Describe the method overview figure.">
-  <figcaption><b>Figure 2.</b> Method overview. Name the inputs, the main components and the output.</figcaption>
-</figure>
+<div class="blog-cover">
+  <img class="foreground" src="assets/figures/cover.webp" width="1600" height="1100" alt="Describe the cover image.">
+  <img class="background" src="assets/figures/cover.webp" width="1600" height="1100" alt="" aria-hidden="true">
+</div>
 ```
 
-写上图片真实的 `width` 和 `height`，浏览器可以提前留出位置，加载时页面不会跳动。
+**图。** 按 Clarity 的做法分两种：
 
-**结果表格。** 数字列加 `class="num"`（右对齐）；自己方法的那一行加 `class="ours"`；每列最好的值用 `<b>`。 单元格默认不换行，窄屏时表格在容器内横向滚动；需要换行的单元格加 `class="wrap"`。
+- 普通的小图放在正文栏里，和文字在同一个容器中：
+
+  ```html
+  <div class="container blog main">
+    <p>...</p>
+    <figure>
+      <img src="assets/figures/detail.webp" width="1200" height="800" alt="Describe the figure.">
+      <figcaption><b>Figure 2.</b> A smaller diagram that sits with the text.</figcaption>
+    </figure>
+  </div>
+  ```
+
+- 一两张总览大图单独放进一条通栏的灰色色带。`gray` 适合透明背景的图；白底的图用 `gray-linear`（只在色带上下边缘渐变成灰色，中间是白色，白底图会融进去）。色带里的图宽由 `main` / `large` / `extra-large` 决定。
+
+  ```html
+  <figure class="container blog large gray">
+    <img src="assets/figures/overview.webp" width="1600" height="900" alt="Describe the method overview figure.">
+    <figcaption><b>Figure 1.</b> Method overview. Name the inputs, the main components and the output.</figcaption>
+  </figure>
+  ```
+
+写上图片真实的 `width` 和 `height`，浏览器可以提前留出位置，加载时页面不会跳动。两张图并排：`<div class="columns-2"><figure>…</figure><figure>…</figure></div>`（手机上自动变成上下排）。
+
+**结果表格。** 三线表，数字列加 `class="num"`（右对齐）；自己方法的那一行加 `class="ours"`（浅灰底，方法名为强调色）；每列最好的值用 `<b>`。单元格默认不换行，窄屏时表格在容器内横向滚动，表题保持在原位；需要换行的单元格加 `class="wrap"`。列多的表格单独放进一个 `container blog large`。
 
 ```html
 <div class="table-wrapper">
@@ -119,7 +168,7 @@
 **前后对比滑块。** 依赖 `assets/scripts/img-comparison-slider.js`。图片偏暗时给滑块加 `white` 类，分隔线和标签会变成浅色。页面没有用到滑块时，删掉 `<head>` 里那行 `<script defer type="module" src="assets/scripts/img-comparison-slider.js">`（文件本身也可以删）。
 
 ```html
-<figure class="container blog large">
+<figure class="container blog main gray">
   <img-comparison-slider class="slider-container">
     <figure slot="first" class="before">
       <img src="assets/figures/input.webp" width="1600" height="900" alt="Input image.">
@@ -137,7 +186,7 @@
 **圆点切换（slide dots）。** 同一位置放几组图，一次显示一组。每个 `[data-slides]` 互相独立，一页可以有多个。
 
 ```html
-<div class="container blog large" data-slides>
+<div class="container blog main gray" data-slides>
   <div class="slide-menu">
     <ul class="dots">
       <li class="dot active"></li>
@@ -153,7 +202,7 @@
 </div>
 ```
 
-**BibTeX。** 把条目粘进 `code`，脚本会在右上角加一个 Copy 按钮（页面上所有 `pre > code` 都会加）。
+**BibTeX。** 把条目粘进 `code`，脚本会在右上角加一个 Clarity 式的复制按钮（页面上所有 `pre > code` 都会加），长行会自动换行。
 
 ```html
 <section class="container blog main" id="bibtex">
@@ -169,16 +218,16 @@
 
 ### 容器宽度
 
-内容都放在 `container blog <宽度>` 里，宽度类决定栏宽（两侧另有 24px 边距，手机上 16px）：
+和 Clarity 一样，内容都放在 `container blog <宽度>` 里，宽度类决定左右留白（按窗口宽度的百分比，随屏幕大小分档变化）。以 1440px 宽的窗口为例：
 
-| 类 | 最大宽度 | 用途 |
-|---|---|---|
-| `main` | 760px | 正文、摘要、BibTeX |
-| `large` | 1000px | 图、表、视频网格 |
-| `extra-large` | 1200px | 特别宽的图 |
-| `max` | 全宽，无边距 | 通栏图片或视频 |
+| 类 | 左右留白 | 内容宽度（约） | 用途 |
+|---|---|---|---|
+| `main` | 24vw | 750px | 正文、摘要、栏内小图、BibTeX |
+| `large` | 16vw | 980px | 大图、列多的表格、视频网格 |
+| `extra-large` | 12vw | 1095px | 特别宽的图 |
+| `max` | 0 | 全宽 | 通栏图片或视频 |
 
-正文和宽图交替时，把文字放在 `container blog main` 里，图单独放一个 `container blog large`（见 `starter.html` 的 Method 一节）。
+再加 `gray` 或 `gray-linear` 就是一条通栏的灰色色带（色带铺满整个页面宽度，内容宽度不变）。摘要等第一个正文块加 `first`，在封面下面留出 Clarity 原来的间距。
 
 ### 视频准备
 
@@ -199,12 +248,12 @@ ffmpeg -ss 1 -i assets/videos/clip.mp4 -frames:v 1 -q:v 3 assets/videos/clip.jpg
 - 右上角按钮在三种状态间循环：跟随系统 → 浅色 → 深色。默认跟随系统。
 - 选择保存在浏览器的 `localStorage`（键名 `theme`），选回“跟随系统”时清除；多个标签页会同步。
 - `<head>` 里有一小段内联脚本，在样式加载前就设好主题，避免刷新时闪一下白屏。它必须留在样式表之前。
-- 深色模式下，图片背后会垫一层白色底（`--figure-bg`），这样透明背景或为白底设计的论文插图仍然看得清。
+- 深色模式下封面色带变成深蓝灰色；图片背后会垫一层白色底（`--figure-bg`），这样透明背景或为白底设计的论文插图仍然看得清。
 - 系统开启“减少动态效果”时，视频不自动播放，改为显示播放控件。
 
 ### 修改配色
 
-颜色都定义在 `assets/stylesheets/_tokens.scss`：`light-tokens` 和 `dark-tokens` 两组，例如 `--heading`（标题，默认深蓝 `#16233f`）、`--accent`（强调色，默认深红 `#b4161b`）、`--btn-border`（链接按钮边框）。改完后重新编译一次 CSS：
+颜色都定义在 `assets/stylesheets/_tokens.scss`：`light-tokens` 和 `dark-tokens` 两组。浅色就是 Clarity 自己的灰阶（`--gray-1` … `--gray-100`、正文 `--black`），另外加了 `--heading`（标题，默认深蓝 `#16233f`）、`--accent`（强调色，默认深红 `#b4161b`，只用在链接悬停、期刊行、当前圆点和 “ours” 标记）、`--cover-bg`（封面色带，默认 Clarity 的 `#e0e4e6`）。改完后重新编译一次 CSS：
 
 ```sh
 npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css
@@ -221,25 +270,29 @@ assets/
   stylesheets/
     paper.css              编译好的样式（页面引用的就是它）
     paper.scss             Sass 入口
-    _tokens.scss           颜色、字体、栏宽等设计变量
-    _master.scss           Sass 变量和 Charter 字体声明
-    _base.scss             基础排版、容器、图注、表格
-    _grid.scss             多列网格（columns-2/3/4 等）
-    _paper.scss            页头、链接按钮、视频网格、BibTeX 等组件
+    _tokens.scss           浅色/深色两套颜色
+    _master.scss           Clarity 的 _master.scss：字号、断点、字体声明
+    _base.scss             Clarity 的 main.scss（改动写在文件开头）
+    _base_free.scss        Clarity 的 main_free.scss（Poppins + Charter 的字号覆盖）
+    _grid.scss             Clarity 的多列网格（columns-2/3/4 等）
+    _paper.scss            论文主页用的部分：顶部细栏、页头、按钮图标、图、表格、视频网格、BibTeX、页脚
   scripts/
     paper.js               主题切换、复制按钮、视频懒加载、圆点切换
     img-comparison-slider.js  前后对比滑块（只在用到时需要）
   fonts/Charter/           Charter 字体（4 个 woff2）
+  fonts/Poppins/           Poppins 字体（400、400 斜体、500、600，拉丁字符子集）
   figures/                 图片、favicon.svg、og.png、placeholder-*.svg
 .nojekyll                  让 GitHub Pages 原样发布，不经过 Jekyll
 LICENSE                    CC BY-SA 4.0 全文
 NOTICE                     来源说明与第三方声明
 ```
 
+想看和 Clarity 原版差在哪里：把 `_master.scss`、`_base.scss`、`_base_free.scss`、`_grid.scss` 分别和 Clarity 仓库里的 `assets/stylesheets/_master.scss`、`main.scss`、`main_free.scss`、`clarity/clarity.scss` 做 diff 即可，改动很少，每个文件开头也有说明。
+
 ### 致谢与许可
 
-- 版式改编自 Shikun Liu 的 [Clarity](https://github.com/lorenmt/clarity-template)（[介绍页](https://shikun.io/projects/clarity)）。请保留页脚里指向 Clarity 的致谢链接，这是 Clarity 作者的要求。
-- 可选的居中页头（`is-centered`）沿用 [Nerfies](https://nerfies.github.io) 项目主页的排法（CC BY-SA 4.0）。
+- 版式和样式表来自 Shikun Liu 的 [Clarity](https://github.com/lorenmt/clarity-template)（[介绍页](https://shikun.io/projects/clarity)）。请保留页脚里指向 Clarity 的致谢链接，这是 Clarity 作者的要求。
+- 无衬线字体 [Poppins](https://github.com/itfoundry/Poppins)（Indian Type Foundry），SIL Open Font License 1.1；字体文件取自 [@fontsource/poppins](https://fontsource.org/fonts/poppins)。
 - 正文字体 Charter 由 Matthew Carter 设计，Bitstream 免费发布，见 https://practicaltypography.com/charter.html 。
 - [img-comparison-slider](https://github.com/sneas/img-comparison-slider) 作者 Dmytro Snisarenko，MIT 许可。
 - 本模板以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布，完整条款见 `LICENSE`，第三方声明见 `NOTICE`。
@@ -249,7 +302,7 @@ NOTICE                     来源说明与第三方声明
 
 ## English
 
-A static template for paper project pages: plain HTML, CSS and a little JavaScript, no build step. Put it in a GitHub repository, turn on GitHub Pages, and it is live. The layout is adapted from [Clarity](https://shikun.io/projects/clarity) by Shikun Liu. The header is a journal-article style title block (venue line, title, authors, affiliations, icon link buttons), left-aligned on the text column; an optional `is-centered` variant follows the common [Nerfies](https://nerfies.github.io) arrangement. Body text is set in Charter (bundled), headings in the system sans-serif; text column 760px, figure column 1000px; light and dark mode. The live demo shows our paper Sky-Drive (arXiv:2504.18010): https://www.zhengyangwan.com/paper-page-template/
+A static template for paper project pages: plain HTML, CSS and a little JavaScript, no build step. Put it in a GitHub repository, turn on GitHub Pages, and it is live. The layout is [Clarity](https://shikun.io/projects/clarity) by Shikun Liu, with its stylesheet kept almost as it is (Clarity's type sizes, line heights, spacing, breakpoints and column widths). The changes are the few a paper page needs: a paper header inside Clarity's cover (venue, title, authors, affiliations, icon link buttons), a results table, video grids, a BibTeX copy button, and light/dark mode. Titles, captions and buttons are set in Poppins and body text in Charter; both are bundled, so the page makes no third-party requests. The live demo shows our paper Sky-Drive (arXiv:2504.18010): https://www.zhengyangwan.com/paper-page-template/
 
 ### Quick start
 
@@ -260,9 +313,13 @@ A static template for paper project pages: plain HTML, CSS and a little JavaScri
 
 To preview locally, run `python3 -m http.server 8000` in the repository root and open http://localhost:8000/. Opening the HTML file directly mostly works, but browsers do not load the comparison slider (an ES module) from `file://`.
 
+### Page structure
+
+The cover is `<header class="container blog" id="first-content">`: a tinted band with the top bar (`nav.site-bar`) at the top, the paper header on the left (`div.blog-intro`) and an optional cover image with a soft glow on the right (`div.blog-cover`). Without a cover image the header becomes one centred column. Below it, text goes in `<section class="container blog main">` blocks; the first one gets `first`. Section headings are `<h2>` and sub-sections `<h3>` (the title is the page's only `<h1>`); they look like Clarity's section `h1` and `h2`. A plain `<p>` looks like Clarity's `p.text`, no class needed.
+
 ### What to edit
 
-The table in the Chinese section above maps each part of the page to its block in `starter.html`. In short: header (`p.paper-venue` above `h1.title`, then `ol.paper-authors`, `p.paper-affil`, `p.paper-notes`, `ul.paper-links`; add `is-centered` to the `header` for a centred layout), teaser figure, abstract, method and results sections, BibTeX, and the `<head>` metadata.
+The table in the Chinese section maps each part of the page to its block in `starter.html`. In short: the top bar; the header (`p.paper-venue`, `h1.title`, `ol.paper-authors`, `p.paper-affil`, `p.paper-notes`, optional `p.paper-summary`, `ul.paper-links`); the cover image; abstract, method and results sections; BibTeX; and the `<head>` metadata.
 
 In `<head>`, `canonical`, `og:url`, `og:image` and `twitter:image` must be absolute URLs (starting with `https://`); social sites do not resolve relative paths. Use a 1200×630 `og.png`. Give one `citation_author` per author as "Last, First" and the date as `YYYY/MM/DD` so Google Scholar can index the page. Uncomment the MathJax line if the page has equations.
 
@@ -270,16 +327,17 @@ In `<head>`, `canonical`, `og:url`, `og:image` and `twitter:image` must be absol
 
 The Chinese section has copy-paste snippets for each component, taken from `starter.html`:
 
-- Link buttons: `a.link-btn`; all buttons share one quiet, squared style (ink label, accent icon). Drop the `href` and add `role="link" aria-disabled="true"` for links that are not ready. Icons: `i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe`.
-- Figure with caption: `<figure class="container blog large">` with `<img width height>` and `<figcaption>`.
-- Results table: `div.table-wrapper > table`; `class="num"` on numeric cells, `tr.ours` for your method, `<b>` for the best value per column. Cells do not wrap (the table scrolls sideways on phones); add `class="wrap"` to a cell that should.
-- Video grid: `div.video-grid.columns-2|3|4`, each clip `<video muted loop playsinline preload="none" poster data-src data-autoplay>`. `data-src` loads the file near the viewport; `data-autoplay` plays it while visible.
+- Link buttons: `a.button` inside `ul.paper-links`, Clarity's small uppercase letter-spaced chip with the icon after the label. `link-btn` still works as an alias. Drop the `href` and add `role="link" aria-disabled="true"` for links that are not ready. Icons: `i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe`.
+- Cover image: `div.blog-cover` with the same image twice, `img.foreground` and `img.background` (blurred into the glow). A `video.foreground` works too, with its poster as the background image. Delete the div for a single-column header.
+- Figures, as in Clarity: small figures as a `<figure>` inside the text container; the one or two big overview diagrams as `<figure class="container blog large gray">` (a full-bleed grey band; use `gray-linear` for figures drawn on white). Captions are `<figcaption>`.
+- Results table: `div.table-wrapper > table`, booktabs rules; `class="num"` on numeric cells, `tr.ours` for your method, `<b>` for the best value per column. Cells do not wrap (the table scrolls sideways on phones, its caption stays in place); add `class="wrap"` to a cell that should. Give a wide table its own `container blog large`.
+- Video grid: `div.video-grid.columns-2|3|4`, each clip `<video muted loop playsinline preload="none" poster data-src data-autoplay>`; `p.row-label` above a row. `data-src` loads the file near the viewport; `data-autoplay` plays it while visible.
 - Comparison row: one clip per method, `figcaption.ours` for yours, `.tag-pass` / `.tag-fail` labels.
 - Before/after slider: `<img-comparison-slider class="slider-container">` with `slot="first"` / `slot="second"` figures; add class `white` for dark images. Delete the `img-comparison-slider.js` script tag in `<head>` if the page has no slider.
 - Slide dots: a `[data-slides]` box with `ul.dots` and several `div.slide-content`.
-- BibTeX: `pre.bibtex > code`; a Copy button is added automatically.
+- BibTeX: `pre.bibtex > code`; Clarity's copy button is added automatically and long lines wrap.
 
-Container widths: `main` 760px, `large` 1000px, `extra-large` 1200px, `max` full width (plus a 24px gutter, 16px on phones).
+Container widths are Clarity's: the width class sets the side padding as a share of the window width, in steps by screen size. At a 1440px window: `main` 24vw each side (about 750px of text), `large` 16vw (about 980px), `extra-large` 12vw (about 1095px), `max` none. Add `gray` or `gray-linear` for a full-bleed grey band.
 
 ### Videos
 
@@ -292,11 +350,11 @@ ffmpeg -ss 1 -i assets/videos/clip.mp4 -frames:v 1 -q:v 3 assets/videos/clip.jpg
 
 ### Dark mode
 
-The toggle cycles system → light → dark and follows the system by default. The choice is stored in `localStorage` (`theme`) and applied by a small inline script in `<head>` before the stylesheet loads, so there is no flash. In dark mode images get a white backing so figures drawn for a white page stay readable. With reduced motion enabled, videos do not autoplay and show controls instead.
+The toggle cycles system → light → dark and follows the system by default. The choice is stored in `localStorage` (`theme`) and applied by a small inline script in `<head>` before the stylesheet loads, so there is no flash. In dark mode the cover band turns dark blue-grey and images get a white backing so figures drawn for a white page stay readable. With reduced motion enabled, videos do not autoplay and show controls instead.
 
 ### Re-theming
 
-Edit the colour tokens in `assets/stylesheets/_tokens.scss`, then rebuild:
+Edit the colour tokens in `assets/stylesheets/_tokens.scss`. The light theme is Clarity's own grey ramp (`--gray-1` … `--gray-100`, body text `--black`) plus `--heading` (ink navy `#16233f`), `--accent` (deep red `#b4161b`, used sparingly) and `--cover-bg` (Clarity's `#e0e4e6`). Then rebuild:
 
 ```sh
 npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css
@@ -304,6 +362,10 @@ npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import as
 
 Commit the compiled `paper.css`. No build is needed for anything else.
 
+### Files
+
+`_master.scss`, `_base.scss`, `_base_free.scss` and `_grid.scss` are Clarity's `_master.scss`, `main.scss`, `main_free.scss` and `clarity/clarity.scss` with short, listed changes at the top of each file, so a diff against upstream is easy to review. `_tokens.scss` holds the light/dark colours and `_paper.scss` the paper-page parts. Fonts live in `assets/fonts/Charter/` and `assets/fonts/Poppins/`.
+
 ### Credits and licence
 
-Adapted from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. The optional centred header (`is-centered`) follows the arrangement of the [Nerfies](https://nerfies.github.io) project page (CC BY-SA 4.0). Charter typeface designed by Matthew Carter (https://practicaltypography.com/charter.html). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.
+Layout and stylesheet from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. [Poppins](https://github.com/itfoundry/Poppins) by Indian Type Foundry, SIL Open Font License 1.1 (files from @fontsource/poppins). Charter typeface designed by Matthew Carter (https://practicaltypography.com/charter.html). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.

@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#e0e4e6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e2630" media="(prefers-color-scheme: dark)">
 
   <script>
     (function () {
@@ -58,6 +58,7 @@
 
   <link rel="icon" href="assets/figures/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Charter/charter_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Poppins/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/stylesheets/paper.css">
 
   <script defer src="assets/scripts/paper.js"></script>
@@ -78,8 +79,7 @@
     <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 1 1 11 3.5a7 7 0 0 0 9.5 9.5z"/></symbol>
   </svg>
-
-  <div class="container blog large">
+  <header class="container blog" id="first-content">
     <nav class="site-bar" aria-label="Site">
       <a class="site-bar-home" href="https://sky-lab-uw.github.io/">Sky-Lab @ UW–Madison</a>
       <div class="site-bar-links">
@@ -92,55 +92,66 @@
         </button>
       </div>
     </nav>
-  </div>
+
+    <div class="blog-title">
+      <div class="blog-intro">
+        <div>
+          <p class="paper-venue">Journal of Intelligent and Connected Vehicles, 2025</p>
+          <h1 class="title">Sky-Drive: A Distributed Multi-Agent Simulation Platform for Human-AI Collaborative and Socially-Aware Future Transportation</h1>
+
+          <ol class="paper-authors" role="list">
+            <li><a href="https://scholar.google.com/citations?user=RgO7ppoAAAAJ&amp;hl=en">Zilin Huang</a><sup>1,*</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=3T-SILsAAAAJ&amp;hl=en">Zihao Sheng</a><sup>1,*</sup></li>
+            <li><a href="https://www.zhengyangwan.com">Zhengyang Wan</a><sup>1,*</sup></li>
+            <li><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=zh-CN&amp;user=hIt7KnUAAAAJ">Yansong Qu</a><sup>2</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=CNdSjWAAAAAJ&amp;hl=en">Yuhao Luo</a><sup>1</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=CR7HWjcAAAAJ&amp;hl=en">Boyue Wang</a><sup>1</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=0QzhzL0AAAAJ&amp;hl=en">Pei Li</a><sup>1</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=RZiRdWYAAAAJ&amp;hl=en">Yen-Jung Chen</a><sup>2</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=qa_mJTUAAAAJ&amp;hl=en">Jiancong Chen</a><sup>2</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=zcTxZZ8AAAAJ&amp;hl=en">Keke Long</a><sup>1</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=IlZs8_oAAAAJ&amp;hl=en">Jiayi Meng</a><sup>3</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=kEpj_AsAAAAJ&amp;hl=en">Yue Leng</a><sup>4</sup></li>
+            <li><a href="https://scholar.google.com/citations?user=DPN2wc4AAAAJ&amp;hl=en">Sikai Chen</a><sup>1,✉</sup></li>
+          </ol>
+
+          <p class="paper-affil">
+            <span><sup>1</sup>University of Wisconsin–Madison</span>
+            <span><sup>2</sup>Purdue University</span>
+            <span><sup>3</sup>The University of Texas at Arlington</span>
+            <span><sup>4</sup>Google</span>
+          </p>
+          <p class="paper-notes"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>✉</sup>Corresponding author</p>
+        </div>
+
+        <div class="info">
+          <ul class="paper-links" role="list">
+            <li><a class="button" href="https://www.sciopen.com/article/10.26599/JICV.2026.9210070"><span>Paper</span><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg></a></li>
+            <li><a class="button" href="https://arxiv.org/abs/2504.18010"><span>arXiv</span><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg></a></li>
+            <li><a class="button" href="https://github.com/BillWan-zzzyyy/Sky-Drive"><span>Code</span><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></a></li>
+            <li><a class="button" href="https://github.com/BillWan-zzzyyy/Sky-Drive#four-minutes-summary"><span>Video</span><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></a></li>
+            <li><a class="button" href="#bibtex"><span>BibTeX</span><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="blog-cover">
+        <img class="foreground" src="assets/figures/skydrive-lab.webp" width="1600" height="1075" fetchpriority="high" alt="Photo of a lab where a person in a VR headset stands on the left while two people sit at steering-wheel driving stations facing monitors that show the same street scene.">
+        <img class="background" src="assets/figures/skydrive-lab.webp" width="1600" height="1075" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </header>
 
   <main id="main">
-    <header class="paper-header container blog main">
-      <p class="paper-venue">Journal of Intelligent and Connected Vehicles, 2025</p>
-      <h1 class="title">Sky-Drive: A Distributed Multi-Agent Simulation Platform for Human-AI Collaborative and Socially-Aware Future Transportation</h1>
-
-      <ol class="paper-authors" role="list">
-        <li><a href="https://scholar.google.com/citations?user=RgO7ppoAAAAJ&amp;hl=en">Zilin Huang</a><sup>1,*</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=3T-SILsAAAAJ&amp;hl=en">Zihao Sheng</a><sup>1,*</sup></li>
-        <li><a href="https://www.zhengyangwan.com">Zhengyang Wan</a><sup>1,*</sup></li>
-        <li><a href="https://scholar.google.com/citations?view_op=list_works&amp;hl=zh-CN&amp;user=hIt7KnUAAAAJ">Yansong Qu</a><sup>2</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=CNdSjWAAAAAJ&amp;hl=en">Yuhao Luo</a><sup>1</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=CR7HWjcAAAAJ&amp;hl=en">Boyue Wang</a><sup>1</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=0QzhzL0AAAAJ&amp;hl=en">Pei Li</a><sup>1</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=RZiRdWYAAAAJ&amp;hl=en">Yen-Jung Chen</a><sup>2</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=qa_mJTUAAAAJ&amp;hl=en">Jiancong Chen</a><sup>2</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=zcTxZZ8AAAAJ&amp;hl=en">Keke Long</a><sup>1</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=IlZs8_oAAAAJ&amp;hl=en">Jiayi Meng</a><sup>3</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=kEpj_AsAAAAJ&amp;hl=en">Yue Leng</a><sup>4</sup></li>
-        <li><a href="https://scholar.google.com/citations?user=DPN2wc4AAAAJ&amp;hl=en">Sikai Chen</a><sup>1,✉</sup></li>
-      </ol>
-
-      <p class="paper-affil">
-        <span><sup>1</sup>University of Wisconsin–Madison</span>
-        <span><sup>2</sup>Purdue University</span>
-        <span><sup>3</sup>The University of Texas at Arlington</span>
-        <span><sup>4</sup>Google</span>
-      </p>
-      <p class="paper-notes"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>✉</sup>Corresponding author</p>
-
-      <ul class="paper-links" role="list">
-        <li><a class="link-btn" href="https://www.sciopen.com/article/10.26599/JICV.2026.9210070"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a></li>
-        <li><a class="link-btn" href="https://arxiv.org/abs/2504.18010"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a></li>
-        <li><a class="link-btn" href="https://github.com/BillWan-zzzyyy/Sky-Drive"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a></li>
-        <li><a class="link-btn" href="https://github.com/BillWan-zzzyyy/Sky-Drive#four-minutes-summary"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Video</span></a></li>
-        <li><a class="link-btn" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
-      </ul>
-    </header>
-
-    <figure class="container blog large teaser">
-      <img src="assets/figures/skydrive-fig1.webp" width="1600" height="1047" alt="Diagram with the Sky-Drive logo in the centre linked to six panels: lab photos of networked driving terminals and a pedestrian in VR, a sensor kit with steering wheels, VR headsets, cameras and a smartwatch, a CARLA and Unreal Engine digital twin loop, human-AI mentor modules, a large language model pipeline, and an instrumented Ford E-Transit van.">
-      <figcaption><b>Figure 1.</b> Overview of Sky-Drive’s key components and functionalities: a distributed multi-agent architecture, a multi-modal human-in-the-loop framework, a digital twin framework, a human-AI collaboration mechanism, and two planned additions, foundation model integration and a hardware-in-the-loop framework.</figcaption>
-    </figure>
-
-    <section class="container blog main" id="abstract">
+    <section class="container blog main first" id="abstract">
       <h2>Abstract</h2>
       <p>Recent advances in autonomous system simulation platforms have significantly enhanced the safe and scalable testing of driving policies. However, existing simulators do not yet fully meet the needs of future transportation research—particularly in enabling effective human-AI collaboration and modeling socially-aware driving agents. This paper introduces Sky-Drive, a novel distributed multi-agent simulation platform that addresses these limitations through four key innovations: (a) a distributed architecture for synchronized simulation across multiple terminals; (b) a multi-modal human-in-the-loop framework integrating diverse sensors to collect rich behavioral data; (c) a human-AI collaboration mechanism supporting continuous and adaptive knowledge exchange; and (d) a digital twin framework for constructing high-fidelity virtual replicas of real-world transportation environments. Sky-Drive supports diverse applications such as autonomous vehicle–human road users interaction modeling, human-in-the-loop training, socially-aware reinforcement learning, personalized driving development, and customized scenario generation. Future extensions will incorporate foundation models for context-aware decision support and hardware-in-the-loop testing for real-world validation. By bridging scenario generation, data collection, algorithm training, and hardware integration, Sky-Drive has the potential to become a foundational platform for the next generation of human-centered and socially-aware autonomous transportation systems research.</p>
     </section>
+
+    <figure class="container blog large gray-linear">
+      <img src="assets/figures/skydrive-fig1.webp" width="1600" height="1047" alt="Diagram with the Sky-Drive logo in the centre linked to six panels: lab photos of networked driving terminals and a pedestrian in VR, a sensor kit with steering wheels, VR headsets, cameras and a smartwatch, a CARLA and Unreal Engine digital twin loop, human-AI mentor modules, a large language model pipeline, and an instrumented Ford E-Transit van.">
+      <figcaption><b>Figure 1.</b> Overview of Sky-Drive’s key components and functionalities: a distributed multi-agent architecture, a multi-modal human-in-the-loop framework, a digital twin framework, a human-AI collaboration mechanism, and two planned additions, foundation model integration and a hardware-in-the-loop framework.</figcaption>
+    </figure>
 
     <section id="platform">
       <div class="container blog main">
@@ -153,17 +164,17 @@
           <li>Real transportation systems are rebuilt as digital twins from lab AV data, roadside sensors, traffic cameras and historical records.</li>
         </ul>
       </div>
-      <figure class="container blog large">
+      <figure class="container blog large gray-linear">
         <img src="assets/figures/skydrive-fig2.webp" width="1600" height="915" loading="lazy" decoding="async" alt="Closed-loop workflow diagram: scene generation with CARLA and Unreal Engine plus real-world map data feeds simulation with driving terminals, VR pedestrians, foundation models and SUMO traffic flow, whose trained models pass to ROS-based hardware tests on an instrumented van at outdoor test sites.">
         <figcaption><b>Figure 2.</b> Workflow of Sky-Drive. (a) scenario generation &amp; data collection through CARLA-based synthetic environments and digital twin integration of real-world traffic data; (b) simulation &amp; algorithm training enabled by distributed multi-agent architecture and human-AI collaboration mechanism; (c) hardware integration &amp; testing utilizing ROS compatibility for direct validation of autonomous driving algorithms on physical platforms.</figcaption>
       </figure>
       <div class="container blog main">
         <p>In the distributed architecture, each agent runs on its own terminal, and the terminals are synchronized through RPC while sharing one environmental state. Autonomous vehicles, human drivers and pedestrians can therefore interact in the same scene, which better reflects future mixed traffic.</p>
+        <figure>
+          <img src="assets/figures/skydrive-fig3.webp" width="1247" height="967" loading="lazy" decoding="async" alt="System diagram: a host terminal running an AI-controlled car and three client terminals for a human driver, a VR pedestrian and a rule-controlled car are linked by RPC through a switch, with a web monitoring dashboard above and two lab locations at UW–Madison and Purdue connected over VLAN below.">
+          <figcaption><b>Figure 3.</b> Illustration of Sky-Drive’s distributed multi-agent architecture. Sky-Drive enables synchronized simulation across multiple terminals while maintaining precise real-time interactions between AVs, HVs, and pedestrians through RPC and Socket.IO-based communication platform, supporting comprehensive data collection and real-time analysis of multi-agent behaviors.</figcaption>
+        </figure>
       </div>
-      <figure class="container blog large">
-        <img src="assets/figures/skydrive-fig3.webp" width="1247" height="967" loading="lazy" decoding="async" alt="System diagram: a host terminal running an AI-controlled car and three client terminals for a human driver, a VR pedestrian and a rule-controlled car are linked by RPC through a switch, with a web monitoring dashboard above and two lab locations at UW–Madison and Purdue connected over VLAN below.">
-        <figcaption><b>Figure 3.</b> Illustration of Sky-Drive’s distributed multi-agent architecture. Sky-Drive enables synchronized simulation across multiple terminals while maintaining precise real-time interactions between AVs, HVs, and pedestrians through RPC and Socket.IO-based communication platform, supporting comprehensive data collection and real-time analysis of multi-agent behaviors.</figcaption>
-      </figure>
     </section>
 
     <section id="use-cases">
@@ -173,21 +184,11 @@
 
         <h3>VR-based AV–HRU interaction</h3>
         <p>A driver and a pedestrian wearing a VR headset share one simulated scene, so that safety-critical situations for human road users (HRUs), such as a truck blind-spot accident, can be recreated in the lab.</p>
-      </div>
-      <div class="container blog large">
-        <div class="columns-2">
-          <figure>
-            <img src="assets/figures/skydrive-fig4.webp" width="914" height="597" loading="lazy" decoding="async" alt="Panel showing intersection conflict sketches and a photo of a pedestrian beside a red truck, next to a lab photo of a seated driver and a standing person in a VR headset, with insets of the driver's and pedestrian's simulated views.">
-            <figcaption><b>Figure 4.</b> VR-based experimental setup for studying AV-HRU interactions at unsignalized intersections.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/figures/skydrive-lab.webp" width="1600" height="1075" loading="lazy" decoding="async" alt="Photo of a lab where a person in a VR headset stands on the left while two people sit at steering-wheel driving stations facing monitors that show the same street scene.">
-            <figcaption>Lab setup: one pedestrian in a VR headset and two drivers on separate terminals share the same simulated scene.</figcaption>
-          </figure>
-        </div>
-      </div>
+        <figure>
+          <img src="assets/figures/skydrive-fig4.webp" width="914" height="597" loading="lazy" decoding="async" alt="Panel showing intersection conflict sketches and a photo of a pedestrian beside a red truck, next to a lab photo of a seated driver and a standing person in a VR headset, with insets of the driver's and pedestrian's simulated views.">
+          <figcaption><b>Figure 4.</b> VR-based experimental setup for studying AV-HRU interactions at unsignalized intersections.</figcaption>
+        </figure>
 
-      <div class="container blog main">
         <h3>Vision-language-model-enabled reinforcement learning</h3>
         <p>Table 1 reports the comparison from this use case.</p>
       </div>
@@ -220,27 +221,21 @@
       <div class="container blog main">
         <h3>Scenario generation and accident replay</h3>
         <p>Sky-Drive is also used to generate traffic scenarios from text, speech or sketch descriptions (Figure 5) and to turn recorded accident videos into simulated accident scenarios (Figure 6).</p>
-      </div>
-      <div class="container blog large">
-        <div class="columns-2">
-          <figure>
-            <img src="assets/figures/skydrive-fig5.webp" width="924" height="603" loading="lazy" decoding="async" alt="Text, speech and sketch prompts on the left, each paired with four driver-view and top-down simulator frames of the scenario generated from it.">
-            <figcaption><b>Figure 5.</b> Qualitative examples. Each scenario is downsampled to four frames for visualisation.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/figures/skydrive-fig6.webp" width="912" height="615" loading="lazy" decoding="async" alt="A pipeline of detection and tracking, spawn and replay, and filter and select on the left, and on the right rows of dashcam frames above matching simulator frames for pedestrian, lateral and rear-end collisions.">
-            <figcaption><b>Figure 6.</b> Accident data replay framework for systematic traffic incident analysis.</figcaption>
-          </figure>
-        </div>
+        <figure>
+          <img src="assets/figures/skydrive-fig5.webp" width="924" height="603" loading="lazy" decoding="async" alt="Text, speech and sketch prompts on the left, each paired with four driver-view and top-down simulator frames of the scenario generated from it.">
+          <figcaption><b>Figure 5.</b> Qualitative examples. Each scenario is downsampled to four frames for visualisation.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/figures/skydrive-fig6.webp" width="912" height="615" loading="lazy" decoding="async" alt="A pipeline of detection and tracking, spawn and replay, and filter and select on the left, and on the right rows of dashcam frames above matching simulator frames for pedestrian, lateral and rear-end collisions.">
+          <figcaption><b>Figure 6.</b> Accident data replay framework for systematic traffic incident analysis.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="future">
-      <div class="container blog main">
-        <h2>Planned extensions</h2>
-        <p>Sky-Drive will integrate foundation models, namely large language models and vision-language models, at both the system and the agent level. It will also add a hardware-in-the-loop framework through the Robot Operating System (ROS), so that driving algorithms can be validated directly on physical vehicles without exposing users to real-world risks.</p>
-      </div>
-      <figure class="container blog main">
+    <section class="container blog main" id="future">
+      <h2>Planned extensions</h2>
+      <p>Sky-Drive will integrate foundation models, namely large language models and vision-language models, at both the system and the agent level. It will also add a hardware-in-the-loop framework through the Robot Operating System (ROS), so that driving algorithms can be validated directly on physical vehicles without exposing users to real-world risks.</p>
+      <figure>
         <img src="assets/figures/skydrive-fig7.webp" width="921" height="597" loading="lazy" decoding="async" alt="Block diagram in which perception, dialogue history and guidance feed text and video tokenizers into LLMs that output route plans, physical actions and dialogue responses to a CARLA simulator, beside an example navigation dialogue between a passenger and the car.">
         <figcaption><b>Figure 7.</b> LLM-based system enabling personalized autonomous driving.</figcaption>
       </figure>
@@ -261,11 +256,11 @@
     </section>
   </main>
 
-  <div class="container blog large">
-    <footer class="site-footer">
+  <footer class="site-footer">
+    <div class="container">
       <p>© 2025 The authors of Sky-Drive. Figures and text from the paper are the authors' own and are shown here as a demo.</p>
       <p>Page template: <a href="https://github.com/BillWan-zzzyyy/paper-page-template">paper-page-template</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), adapted from <a href="https://shikun.io/projects/clarity">Clarity</a> by Shikun Liu.</p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>

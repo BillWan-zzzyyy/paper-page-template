@@ -106,6 +106,13 @@
     return legacyCopy(text);
   }
 
+  // Clarity's copy button: an icon that widens to show "Copied" for 2 s.
+  var svg = function (d) {
+    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
+  };
+  var ICON_COPY = svg("M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3");
+  var ICON_CHECK = svg("M5 12.5l4.5 4.5L19 7.5");
+
   each(document.querySelectorAll("pre"), function (pre) {
     var code = pre.querySelector("code");
     if (!code || pre.querySelector(".code-copy-btn")) return;
@@ -113,20 +120,28 @@
     var timer;
     btn.type = "button";
     btn.className = "code-copy-btn";
-    btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy");
+    btn.title = "Copy";
+    btn.innerHTML = ICON_COPY + '<span class="copy-text"></span>';
+    var label = btn.querySelector(".copy-text");
+    var setState = function (icon, text) {
+      btn.querySelector("svg").outerHTML = icon; // swap the icon, keep the label (it animates)
+      label.textContent = text;
+    };
     btn.addEventListener("click", function () {
       copyText(code.textContent).then(function () {
-        btn.textContent = "Copied";
+        setState(ICON_CHECK, "Copied");
         btn.classList.add("copied");
         announce("Copied to clipboard");
       }, function () {
-        btn.textContent = "Select and copy";
+        setState(ICON_COPY, "Select and copy");
+        btn.classList.add("copied");
         announce("Copy failed. Select the text and copy it manually.");
       }).then(function () {
         btn.focus();
         clearTimeout(timer);
         timer = setTimeout(function () {
-          btn.textContent = "Copy";
+          setState(ICON_COPY, "");
           btn.classList.remove("copied");
         }, 2000);
       });
