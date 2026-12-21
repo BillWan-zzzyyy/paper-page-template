@@ -1,4 +1,4 @@
-/* Paper page: theme toggle, copy buttons, lazy videos, slide dots.
+/* Paper page: theme toggle, copy buttons, lazy videos.
  * Plain script, no dependencies. Load with <script defer src="assets/scripts/paper.js">. */
 (function () {
   "use strict";
@@ -106,7 +106,8 @@
     return legacyCopy(text);
   }
 
-  // Clarity's copy button: an icon that widens to show "Copied" for 2 s.
+  // A small "Copy" label with an icon in the top-right corner of each code
+  // block; it reads "Copied" for 2 s after a click.
   var svg = function (d) {
     return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>';
   };
@@ -120,14 +121,10 @@
     var timer;
     btn.type = "button";
     btn.className = "code-copy-btn";
-    btn.setAttribute("aria-label", "Copy");
-    btn.title = "Copy";
-    btn.innerHTML = ICON_COPY + '<span class="copy-text"></span>';
-    var label = btn.querySelector(".copy-text");
     var setState = function (icon, text) {
-      btn.querySelector("svg").outerHTML = icon; // swap the icon, keep the label (it animates)
-      label.textContent = text;
+      btn.innerHTML = icon + '<span class="copy-text">' + text + "</span>";
     };
+    setState(ICON_COPY, "Copy");
     btn.addEventListener("click", function () {
       copyText(code.textContent).then(function () {
         setState(ICON_CHECK, "Copied");
@@ -135,13 +132,11 @@
         announce("Copied to clipboard");
       }, function () {
         setState(ICON_COPY, "Select and copy");
-        btn.classList.add("copied");
         announce("Copy failed. Select the text and copy it manually.");
       }).then(function () {
-        btn.focus();
         clearTimeout(timer);
         timer = setTimeout(function () {
-          setState(ICON_COPY, "");
+          setState(ICON_COPY, "Copy");
           btn.classList.remove("copied");
         }, 2000);
       });
@@ -203,54 +198,4 @@
       if (!reduceMotion && v.hasAttribute("data-autoplay")) player.observe(v);
     });
   }
-
-  /* ---------------------------------------------------------------- Slide dots
-   * <div data-slides>
-   *   <div class="slide-menu"><ul class="dots"><li class="dot active"></li><li class="dot"></li></ul></div>
-   *   <div class="slide-content">...</div><div class="slide-content" style="display:none">...</div>
-   * </div>
-   * Each [data-slides] box is independent, so a page can have several. */
-  each(document.querySelectorAll("[data-slides]"), function (box) {
-    var own = function (sel) {
-      return Array.prototype.filter.call(box.querySelectorAll(sel), function (el) {
-        return el.closest("[data-slides]") === box;
-      });
-    };
-    var dots = own(".dot");
-    var slides = own(".slide-content");
-    if (!dots.length || !slides.length) return;
-
-    function show(idx) {
-      dots.forEach(function (d, i) {
-        d.classList.toggle("active", i === idx);
-        d.setAttribute("aria-pressed", i === idx ? "true" : "false");
-      });
-      slides.forEach(function (s, i) { s.style.display = i === idx ? "" : "none"; });
-    }
-
-    var list = dots[0].parentElement;
-    if (list && /^(UL|OL)$/.test(list.tagName) && dots[0].tagName === "LI") {
-      list.setAttribute("role", "group");
-      if (!list.hasAttribute("aria-label")) list.setAttribute("aria-label", "Slides");
-    }
-
-    dots.forEach(function (d, i) {
-      if (d.tagName !== "BUTTON") { d.setAttribute("role", "button"); d.tabIndex = 0; }
-      if (!d.hasAttribute("aria-label")) d.setAttribute("aria-label", "Slide " + (i + 1) + " of " + dots.length);
-      d.addEventListener("click", function () { show(i); });
-      d.addEventListener("keydown", function (e) {
-        var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i); }
-        else if (step) {
-          e.preventDefault();
-          var j = (i + step + dots.length) % dots.length;
-          show(j);
-          dots[j].focus();
-        }
-      });
-    });
-
-    var start = dots.findIndex(function (d) { return d.classList.contains("active"); });
-    show(start < 0 ? 0 : Math.min(start, slides.length - 1));
-  });
 })();
