@@ -1,13 +1,12 @@
 // Clarity's _master.scss (Shikun Liu), kept as close to upstream as possible.
 // Changes: colours point at the custom properties in _tokens.scss (light/dark);
-// the typefaces are self-hosted Marcellus (display) and EB Garamond (text)
-// instead of upstream's Google Fonts sans and bundled serif; the font variables
-// point at font custom properties in _tokens.scss, and a third one,
-// $default-display, is added; EB Garamond's faces carry size-adjust so
-// Clarity's size ladder keeps its apparent sizes; Fira Code is no longer
-// downloaded (code falls back to the system monospace font); font-display:
-// swap on every face; the commented-out trial-font faces (Tiempos Text,
-// Athletics) are left out.
+// the typeface is Century Gothic where the visitor has it installed, otherwise
+// the bundled look-alike Didact Gothic (self-hosted), instead of upstream's
+// Google Fonts sans and bundled serif; the font variables point at font custom
+// properties in _tokens.scss, and a third one, $default-display, is added;
+// Fira Code is no longer downloaded (code falls back to the system monospace
+// font); font-display: swap on every face; the commented-out trial-font faces
+// (Tiempos Text, Athletics) are left out.
 
 // define variables
 $extra-small-device: 600px;
@@ -29,7 +28,7 @@ $large-medium-font-size: 20px;
 $extra-large-medium-font-size: 22px;
 $large-font-size: 24px;
 
-// Clarity's display sizes (drawn for upstream's free fonts, kept as they are)
+// Clarity's display sizes (kept as they are)
 $extra-large-font-size: 26px;
 $extra-extra-large-font-size: 30px;
 $super-large-font-size: 36px;
@@ -48,42 +47,81 @@ $white: var(--white);
 $black: var(--black);
 $light-black: var(--light-black);
 
-// Fonts (self-hosted, latin subset; URLs are relative to paper.css).
-// Marcellus: display face (title, headings, link chips). One weight only.
+// Fonts. One family for the whole page (code excepted): Century Gothic, a
+// commercial Monotype face that is NOT included. Two families are declared:
+//  - "Page Gothic Local" uses the visitor's own copy of Century Gothic
+//    (common on Windows with Microsoft Office); nothing is downloaded.
+//  - "Page Gothic" is the bundled, free look-alike, Didact Gothic (SIL OFL 1.1,
+//    latin + latin-ext subsets, regular only). size-adjust scales it to
+//    Century Gothic's apparent size and width, and the overrides give it
+//    Century Gothic's line metrics (ascent 1.006 em, descent 0.220 em, divided
+//    by the size-adjust because the overrides are scaled with it), so text
+//    sets and wraps the same in both cases. Bold and italic are synthesized by
+//    the browser for this face.
+// URLs are relative to paper.css.
 @font-face {
-    font-family: 'Marcellus';
+    font-family: 'Page Gothic Local';
     font-style: normal;
     font-weight: 400;
     font-display: swap;
-    src: url('../fonts/Marcellus/marcellus-latin-400-normal.woff2') format('woff2');
+    src: local('Century Gothic'), local('CenturyGothic'), local('Century Gothic Regular');
 }
 
-// EB Garamond: text face (body, authors, captions, table, top bar, footer).
-// Variable weight 400-800. Its x-height is small, so size-adjust scales it to
-// the apparent size of the text face Clarity's size ladder was drawn for.
 @font-face {
-    font-family: 'EB Garamond';
+    font-family: 'Page Gothic Local';
     font-style: normal;
-    font-weight: 400 800;
+    font-weight: 700;
     font-display: swap;
-    size-adjust: 115%;
-    src: url('../fonts/EBGaramond/eb-garamond-latin-wght-normal.woff2') format('woff2');
+    src: local('Century Gothic Bold'), local('CenturyGothic-Bold');
 }
 
 @font-face {
-    font-family: 'EB Garamond';
+    font-family: 'Page Gothic Local';
     font-style: italic;
-    font-weight: 400 800;
+    font-weight: 400;
+    font-display: swap;
+    src: local('Century Gothic Italic'), local('CenturyGothic-Italic');
+}
+
+@font-face {
+    font-family: 'Page Gothic Local';
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: local('Century Gothic Bold Italic'), local('CenturyGothic-BoldItalic');
+}
+
+@font-face {
+    font-family: 'Page Gothic';
+    font-style: normal;
+    font-weight: 400;
     font-display: swap;
     size-adjust: 115%;
-    src: url('../fonts/EBGaramond/eb-garamond-latin-wght-italic.woff2') format('woff2');
+    ascent-override: 87.5%;
+    descent-override: 19.1%;
+    line-gap-override: 0%;
+    src: url('../fonts/DidactGothic/didact-gothic-latin-400-normal.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Page Gothic';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    size-adjust: 115%;
+    ascent-override: 87.5%;
+    descent-override: 19.1%;
+    line-gap-override: 0%;
+    src: url('../fonts/DidactGothic/didact-gothic-latin-ext-400-normal.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 // The stacks themselves are custom properties in _tokens.scss (--font-display,
 // --font-text, --font-mono), so a page can re-point them in one place.
 // Clarity's two roles (sans: headings, captions, UI; serif: body) both use the
-// text face; the title, headings and link chips get the display face in
-// _paper.scss.
+// text face; the title, headings and link chips use the display face
+// (_paper.scss). Both point at the same family by default.
 $default-display: var(--font-display);
 $default-sans: var(--font-text);
 $default-serif: var(--font-text);

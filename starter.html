@@ -46,8 +46,7 @@
   <meta name="citation_arxiv_id" content="0000.00000">
 
   <link rel="icon" href="assets/figures/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/EBGaramond/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Marcellus/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/DidactGothic/didact-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/stylesheets/paper.css">
 
   <script defer src="assets/scripts/paper.js"></script>
@@ -74,8 +73,8 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 1 1 11 3.5a7 7 0 0 0 9.5 9.5z"/></symbol>
   </svg>
 
-  <!-- COVER: tinted band with the paper header on the left and a cover image on the right.
-       Band colours: --cover-gradient (and the flat fallback --cover-bg) in assets/stylesheets/_tokens.scss. -->
+  <!-- COVER: band with the paper header on the left and a cover image on the right.
+       Band colours: --cover-bg and --cover-gradient (white, no gradient in light mode) in assets/stylesheets/_tokens.scss. -->
   <header class="container blog" id="first-content">
     <!-- TOP BAR: an optional home link on the left (delete the site-bar-home line to drop it), a few plain links and the theme toggle on the right. -->
     <nav class="site-bar" aria-label="Site">
@@ -166,8 +165,8 @@
         <p>Describe the approach in a few short paragraphs. Point to the overview figure below and explain each stage in the order the figure shows it.</p>
       </div>
 
-      <!-- BIG FIGURE IN A GREY BAND: full-bleed band, figure at the width of main / large / extra-large.
-           Use "gray" for figures with a transparent background, "gray-linear" for figures on white. -->
+      <!-- BIG FIGURE IN A BAND: full-bleed band (white in light mode, grey in dark mode), figure at the width of
+           main / large / extra-large. Use "gray" for figures with a transparent background, "gray-linear" for figures on white. -->
       <figure class="container blog large gray">
         <img src="assets/figures/placeholder-wide.svg" width="2000" height="760" loading="lazy" decoding="async" alt="Describe the method overview figure.">
         <figcaption><b>Figure 1.</b> Method overview. Name the inputs, the main components and the output.</figcaption>

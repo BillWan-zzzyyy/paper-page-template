@@ -1,30 +1,34 @@
 // Font and colour tokens.
 //
-// Three type roles; change a family here and rebuild. Marcellus and EB Garamond
-// are declared (@font-face) in _master.scss; the rest of each stack is the
-// fallback used while they load or if they fail.
+// Three type roles; change a family here and rebuild. By default the display
+// and text roles share one family: Century Gothic if the visitor has it
+// ("Page Gothic Local"), else the bundled look-alike Didact Gothic ("Page
+// Gothic"); both are declared (@font-face) in _master.scss. The rest of each
+// stack is the fallback used while they load or if they fail.
 //   --font-display  paper title, section headings, link chips and small tags
 //   --font-text     everything else: body, authors, captions, table, top bar
 //   --font-mono     code and BibTeX
 :root {
-  --font-display: "Marcellus", Optima, Candara, "Palatino Linotype", Palatino, serif;
-  --font-text: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-display: "Page Gothic Local", "Page Gothic", "Century Gothic", CenturyGothic, "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Page Gothic Local", "Page Gothic", "Century Gothic", CenturyGothic, "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 // Colour tokens for light and dark mode.
 // Clarity's Sass colour variables ($gray-1 ... $black in _master.scss) point at
 // these custom properties, so the page re-themes without recompiling.
-// Light = Clarity's grey ramp with its palest steps tinted cool blue, a cover
-// that runs from pale blue to warm cream, ink-navy headings and one deep-red
-// accent. Dark keeps a flat cover.
+// Light = a plain white page: the cover, the figure bands, the footer and the
+// code blocks are all white; hairlines (--rule, --band-rule) separate the cover
+// and footer and outline code; only the link chips and the "ours" table row
+// keep a pale fill. Ink-navy headings and one deep-red accent.
+// Dark keeps Clarity's tinted bands and a flat cover.
 
 @mixin light-tokens {
   color-scheme: light;
   --bg: #ffffff;
-  --gray-1: #f8f9fc;
-  --gray-5: #f3f6fa; // figure bands, panels
-  --gray-10: #e5eaf1;
+  --gray-1: #ffffff; // footer, code blocks
+  --gray-5: #ffffff; // figure bands, panels
+  --gray-10: #e5eaf1; // default buttons, tags, copy button
   --gray-30: #c6c6c6;
   --gray-50: #9f9fa0;
   --gray-80: #666667;
@@ -34,10 +38,14 @@
   --light-black: #858585;
   --heading: #16233f; // title and section headings
   --accent: #b4161b; // used sparingly: link hover, venue, active dot, "ours"
-  --cover-bg: #e8e7e6; // the cover band: flat fallback under the gradient
-  --cover-gradient: linear-gradient(120deg, #d9e3ee 0%, #e8e7e6 50%, #f4ead8 100%); // pale blue to warm cream; "none" for a flat band
-  --chip-bg: rgba(255, 255, 255, 0.55); // link buttons on the cover
-  --code-bg: rgba(229, 234, 241, 0.45);
+  --cover-bg: #ffffff; // the cover band
+  --cover-gradient: none; // or a gradient over --cover-bg, e.g. linear-gradient(120deg, #d9e3ee, #f4ead8)
+  --cover-glow: 0.55; // opacity of the blurred copy behind the cover image
+  --band-rule: #e1e6ed; // hairline under the cover and above the footer
+  --rule: #e1e6ed; // code and BibTeX outline
+  --chip-bg: #ecf0f4; // link buttons on the cover
+  --code-bg: #ffffff;
+  --ours-bg: #f3f5f9; // tr.ours in the results table
   --figure-bg: transparent; // backing behind figures
 }
 
@@ -58,8 +66,12 @@
   --accent: #ff7b72;
   --cover-bg: #1e2630;
   --cover-gradient: none;
+  --cover-glow: 1;
+  --band-rule: transparent; // the tinted bands need no rule
+  --rule: #3a3a3d;
   --chip-bg: rgba(255, 255, 255, 0.08);
   --code-bg: rgba(255, 255, 255, 0.03);
+  --ours-bg: #242426;
   --figure-bg: #ffffff; // paper figures are drawn for a white page
 }
 

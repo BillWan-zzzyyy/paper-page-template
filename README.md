@@ -8,7 +8,7 @@
 
 ## 中文说明
 
-一个用于论文项目主页的静态模板：纯 HTML + CSS + 少量 JavaScript，不需要构建，放进 GitHub 仓库、打开 GitHub Pages 就能用。版式就是 Shikun Liu 的 [Clarity](https://shikun.io/projects/clarity)：样式表基本原样保留（字号、行距、间距、断点、栏宽都是 Clarity 的），只做了做论文主页需要的少量改动——封面里放论文页头（期刊/会议行、标题、作者、单位、带图标的链接按钮）、结果表格、视频网格、BibTeX 复制按钮、浅色/深色模式。标题、章节标题和链接按钮用 Marcellus，正文、作者、图注和表格用 EB Garamond，两种字体都随模板打包，页面不向任何第三方服务器发请求。在线示例用的是我们的论文 Sky-Drive（arXiv:2504.18010）。
+一个用于论文项目主页的静态模板：纯 HTML + CSS + 少量 JavaScript，不需要构建，放进 GitHub 仓库、打开 GitHub Pages 就能用。版式就是 Shikun Liu 的 [Clarity](https://shikun.io/projects/clarity)：样式表基本原样保留（字号、行距、间距、断点、栏宽都是 Clarity 的），只做了做论文主页需要的少量改动——封面里放论文页头（期刊/会议行、标题、作者、单位、带图标的链接按钮）、结果表格、视频网格、BibTeX 复制按钮、浅色/深色模式。全页（代码除外）只用一种字体 Century Gothic；没有安装它的访客看到的是随模板打包的免费近似字体 Didact Gothic，页面不向任何第三方服务器发请求。浅色模式下整页是纯白底。在线示例用的是我们的论文 Sky-Drive（arXiv:2504.18010）。
 
 ### 快速开始
 
@@ -22,7 +22,7 @@
 ### 页面结构
 
 ```
-<header class="container blog" id="first-content">   封面（浅灰蓝色色带）
+<header class="container blog" id="first-content">   封面（白底，下方一条细线）
   <nav class="site-bar">                             顶部细栏：左边主页链接，右边几个文字链接和主题按钮
   <div class="blog-title">
     <div class="blog-intro">                         左栏：论文页头
@@ -34,7 +34,7 @@
 </header>
 <main>
   <section class="container blog main first"> 摘要 </section>
-  <figure class="container blog large gray"> 大图 + 图注（通栏灰色色带） </figure>
+  <figure class="container blog large gray"> 大图 + 图注（通栏色带，浅色模式下为白色） </figure>
   <section class="container blog main"> 正文、栏内小图 </section>
   ...
 </main>
@@ -73,7 +73,7 @@
 
 以下片段都来自 `starter.html`，可以直接复制。
 
-**链接按钮。** 就是 Clarity 的按钮：小号大写字母、加字距、半透明圆角底，图标在前、文字在后。还没准备好的链接去掉 `href`，加 `role="link" aria-disabled="true"`，会变灰、不可点。旧的类名 `link-btn` 仍然可用，和 `button` 一样。
+**链接按钮。** 就是 Clarity 的按钮：小号大写字母、加字距、浅色圆角底，图标在前、文字在后。还没准备好的链接去掉 `href`，加 `role="link" aria-disabled="true"`，会变灰、不可点。旧的类名 `link-btn` 仍然可用，和 `button` 一样。
 
 ```html
 <ul class="paper-links" role="list">
@@ -108,7 +108,7 @@
   </div>
   ```
 
-- 一两张总览大图单独放进一条通栏的灰色色带。`gray` 适合透明背景的图；白底的图用 `gray-linear`（只在色带上下边缘渐变成灰色，中间是白色，白底图会融进去）。色带里的图宽由 `main` / `large` / `extra-large` 决定。
+- 一两张总览大图单独放进一条通栏色带，上下留出比正文块更多的空间。浅色模式下色带是白色，只起留白和定宽的作用；深色模式下 `gray` 是一条灰色色带，`gray-linear` 只在上下边缘渐变成灰色（适合白底的图）。色带里的图宽由 `main` / `large` / `extra-large` 决定。
 
   ```html
   <figure class="container blog large gray">
@@ -119,7 +119,7 @@
 
 写上图片真实的 `width` 和 `height`，浏览器可以提前留出位置，加载时页面不会跳动。两张图并排：`<div class="columns-2"><figure>…</figure><figure>…</figure></div>`（手机上自动变成上下排）。
 
-**结果表格。** 三线表，数字列加 `class="num"`（右对齐）；自己方法的那一行加 `class="ours"`（浅灰底，方法名为强调色）；每列最好的值用 `<b>`。单元格默认不换行，窄屏时表格在容器内横向滚动，表题保持在原位；需要换行的单元格加 `class="wrap"`。列多的表格单独放进一个 `container blog large`。
+**结果表格。** 三线表，数字列加 `class="num"`（右对齐）；自己方法的那一行加 `class="ours"`（很浅的底色，方法名为强调色）；每列最好的值用 `<b>`。单元格默认不换行，窄屏时表格在容器内横向滚动，表题保持在原位；需要换行的单元格加 `class="wrap"`。列多的表格单独放进一个 `container blog large`。
 
 ```html
 <div class="table-wrapper">
@@ -227,7 +227,7 @@
 | `extra-large` | 12vw | 1095px | 特别宽的图 |
 | `max` | 0 | 全宽 | 通栏图片或视频 |
 
-再加 `gray` 或 `gray-linear` 就是一条通栏的灰色色带（色带铺满整个页面宽度，内容宽度不变）。摘要等第一个正文块加 `first`，在封面下面留出 Clarity 原来的间距。
+再加 `gray` 或 `gray-linear` 就是一条通栏色带（铺满整个页面宽度，内容宽度不变；浅色模式下为白色，深色模式下为灰色）。摘要等第一个正文块加 `first`，在封面下面留出 Clarity 原来的间距。
 
 ### 视频准备
 
@@ -248,12 +248,12 @@ ffmpeg -ss 1 -i assets/videos/clip.mp4 -frames:v 1 -q:v 3 assets/videos/clip.jpg
 - 右上角按钮在三种状态间循环：跟随系统 → 浅色 → 深色。默认跟随系统。
 - 选择保存在浏览器的 `localStorage`（键名 `theme`），选回“跟随系统”时清除；多个标签页会同步。
 - `<head>` 里有一小段内联脚本，在样式加载前就设好主题，避免刷新时闪一下白屏。它必须留在样式表之前。
-- 深色模式下封面色带变成深蓝灰色；图片背后会垫一层白色底（`--figure-bg`），这样透明背景或为白底设计的论文插图仍然看得清。
+- 深色模式下封面色带变成深蓝灰色，图片色带和页脚是深灰色；图片背后会垫一层白色底（`--figure-bg`），这样透明背景或为白底设计的论文插图仍然看得清。
 - 系统开启“减少动态效果”时，视频不自动播放，改为显示播放控件。
 
 ### 修改配色
 
-颜色都定义在 `assets/stylesheets/_tokens.scss`：`light-tokens` 和 `dark-tokens` 两组。浅色是 Clarity 的灰阶（`--gray-1` … `--gray-100`、正文 `--black`），其中最浅的几档带一点冷蓝，另外加了 `--heading`（标题，默认深蓝 `#16233f`）、`--accent`（强调色，默认深红 `#b4161b`，只用在链接悬停、期刊行、当前圆点和 “ours” 标记）、`--cover-gradient`（封面色带的渐变，默认从浅蓝过渡到暖米色；设为 `none` 就用纯色 `--cover-bg`）。改完后重新编译一次 CSS：
+颜色都定义在 `assets/stylesheets/_tokens.scss`：`light-tokens` 和 `dark-tokens` 两组。浅色模式是纯白页面：页面底色 `--bg`、封面 `--cover-bg`、图片色带和面板 `--gray-5`、页脚和代码块 `--gray-1` 都是 `#ffffff`，封面没有渐变（`--cover-gradient: none`）。封面下方和页脚上方各有一条细线 `--band-rule`，代码和 BibTeX 用细线框 `--rule`；只有封面上的链接按钮（`--chip-bg`）和结果表里 “ours” 那一行（`--ours-bg`）保留很浅的底色。封面图背后的模糊光晕在白底上调淡了（`--cover-glow`，不透明度 0.55）。其余是 Clarity 的灰阶（`--gray-10` … `--gray-100`、正文 `--black`），加上 `--heading`（标题，默认深蓝 `#16233f`）和 `--accent`（强调色，默认深红 `#b4161b`，只用在链接悬停、期刊行、当前圆点和 “ours” 标记）。想让封面重新带颜色，给 `--cover-bg` 换个浅色，或把 `--cover-gradient` 设成一个渐变（例如 `linear-gradient(120deg, #d9e3ee, #f4ead8)`），再把 `--band-rule` 设为 `transparent`。深色模式没有变。改完后重新编译一次 CSS：
 
 ```sh
 npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css
@@ -263,13 +263,21 @@ npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import as
 
 ### 字体
 
-两种字体，分三个用途，都在 `_tokens.scss` 开头的三个变量里：
+全页（代码除外）只用一种字体：Century Gothic。三个用途的变量都在 `_tokens.scss` 开头，默认前两个指向同一套字体：
 
-- `--font-display`：Marcellus，只有一个字重。用在论文标题、章节标题（`h2`、`h3`）和链接按钮、标签（大写字母加字距）。标题之间的层级靠字号区分，不加粗。
-- `--font-text`：EB Garamond（可变字重 400–800，正体和斜体）。正文、列表、作者、单位、期刊行（斜体）、一句话概述、图注、表格（数字用等宽的齐线数字）、顶部细栏和页脚都用它。它的 x 高度偏小，所以 `_master.scss` 里的 `@font-face` 加了 `size-adjust: 115%`，让它在 Clarity 原来的字号下看起来和原来的正文一样大。
+- `--font-display`：论文标题、章节标题（`h2`、`h3`）、链接按钮和标签（大写字母加字距）。标题一律用常规字重，层级靠字号和颜色区分。
+- `--font-text`：正文、列表、作者、单位、期刊行（斜体）、一句话概述、图注、表格（数字用等宽的齐线数字）、顶部细栏和页脚。
 - `--font-mono`：代码和 BibTeX，用系统自带的等宽字体。
 
-换字体：把字体文件放进 `assets/fonts/`，在 `_master.scss` 里写对应的 `@font-face`，再改 `_tokens.scss` 里的变量，然后重新编译 CSS。只想用系统字体的话，直接改变量即可。别忘了把两个 HTML 文件 `<head>` 里的字体 `preload` 链接改成新文件。
+Century Gothic 是 Monotype 的商业字体，**模板里没有附带它**，也不能附带。页面的处理方式：
+
+- 访客电脑上装有 Century Gothic（装了 Microsoft Office 的 Windows 电脑通常都有），页面直接用本机的这份字体（`@font-face` 里的 `"Page Gothic Local"`，用 `local()` 引用，不下载任何文件）。
+- 没有装的访客看到的是随模板打包的免费近似字体 [Didact Gothic](https://github.com/ossobuffo/didact-gothic)（SIL Open Font License 1.1，`"Page Gothic"`）。它只有常规体，粗体和斜体由浏览器合成。它的 `@font-face` 加了 `size-adjust: 115%` 和 `ascent-override` / `descent-override`，字号、字宽和行高都对齐 Century Gothic，所以两种情况下排版和换行基本一样。
+- 注意：Mac 版 Office 随附的字体只给 Office 自己用，Safari 也可能不让网页使用用户自己安装的字体，所以在 Mac 上一般看到的是 Didact Gothic。
+
+字号沿用 Clarity 的阶梯（按屏幕宽度 16–22px）；正文行距加大到 1.7，因为几何无衬线字体 x 高度大、字形宽。在 1440px 宽的窗口里，约 750px 的正文栏每行约 85 个字符。
+
+换字体：把字体文件放进 `assets/fonts/`，在 `_master.scss` 里写对应的 `@font-face`，再改 `_tokens.scss` 里的 `--font-display` / `--font-text`（可以让标题和正文用不同字体），然后重新编译 CSS。只想用系统字体的话，直接改变量即可。别忘了把两个 HTML 文件 `<head>` 里的字体 `preload` 链接改成新文件。
 
 ### 文件结构
 
@@ -289,8 +297,7 @@ assets/
   scripts/
     paper.js               主题切换、复制按钮、视频懒加载、圆点切换
     img-comparison-slider.js  前后对比滑块（只在用到时需要）
-  fonts/Marcellus/         Marcellus 字体（400，拉丁字符子集）
-  fonts/EBGaramond/        EB Garamond 可变字体（正体、斜体，拉丁字符子集）
+  fonts/DidactGothic/      Didact Gothic（Century Gothic 的免费近似字体；400，拉丁字符和拉丁扩展子集）
   figures/                 图片、favicon.svg、og.png、placeholder-*.svg
 .nojekyll                  让 GitHub Pages 原样发布，不经过 Jekyll
 LICENSE                    CC BY-SA 4.0 全文
@@ -302,8 +309,7 @@ NOTICE                     来源说明与第三方声明
 ### 致谢与许可
 
 - 版式和样式表来自 Shikun Liu 的 [Clarity](https://github.com/lorenmt/clarity-template)（[介绍页](https://shikun.io/projects/clarity)）。请保留页脚里指向 Clarity 的致谢链接，这是 Clarity 作者的要求。
-- 标题字体 Marcellus 由 Brian J. Bonislawsky（Astigmatic）设计，SIL Open Font License 1.1；字体文件取自 [@fontsource/marcellus](https://fontsource.org/fonts/marcellus)。
-- 正文字体 [EB Garamond](https://github.com/octaviopardo/EBGaramond12)（Georg Duffner、Octavio Pardo），SIL Open Font License 1.1；字体文件取自 [@fontsource-variable/eb-garamond](https://fontsource.org/fonts/eb-garamond)。
+- 打包的字体 [Didact Gothic](https://github.com/ossobuffo/didact-gothic)（Daniel Johnson），SIL Open Font License 1.1；字体文件取自 [@fontsource/didact-gothic](https://fontsource.org/fonts/didact-gothic)。Century Gothic 是 Monotype 的商业字体，不随模板分发。
 - [img-comparison-slider](https://github.com/sneas/img-comparison-slider) 作者 Dmytro Snisarenko，MIT 许可。
 - 本模板以 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 发布，完整条款见 `LICENSE`，第三方声明见 `NOTICE`。
 - 示例页中 Sky-Drive 的图片与文字归论文作者所有，不在本模板许可范围内；用本模板做自己的页面时请替换掉。
@@ -312,7 +318,7 @@ NOTICE                     来源说明与第三方声明
 
 ## English
 
-A static template for paper project pages: plain HTML, CSS and a little JavaScript, no build step. Put it in a GitHub repository, turn on GitHub Pages, and it is live. The layout is [Clarity](https://shikun.io/projects/clarity) by Shikun Liu, with its stylesheet kept almost as it is (Clarity's type sizes, line heights, spacing, breakpoints and column widths). The changes are the few a paper page needs: a paper header inside Clarity's cover (venue, title, authors, affiliations, icon link buttons), a results table, video grids, a BibTeX copy button, and light/dark mode. The title, headings and link buttons are set in Marcellus, and body text, authors, captions and tables in EB Garamond; both are bundled, so the page makes no third-party requests. The live demo shows our paper Sky-Drive (arXiv:2504.18010): https://www.zhengyangwan.com/paper-page-template/
+A static template for paper project pages: plain HTML, CSS and a little JavaScript, no build step. Put it in a GitHub repository, turn on GitHub Pages, and it is live. The layout is [Clarity](https://shikun.io/projects/clarity) by Shikun Liu, with its stylesheet kept almost as it is (Clarity's type sizes, line heights, spacing, breakpoints and column widths). The changes are the few a paper page needs: a paper header inside Clarity's cover (venue, title, authors, affiliations, icon link buttons), a results table, video grids, a BibTeX copy button, and light/dark mode. The whole page (code aside) is set in one typeface, Century Gothic; visitors who do not have it installed see a bundled free look-alike, Didact Gothic, so the page makes no third-party requests. In light mode the page is plain white. The live demo shows our paper Sky-Drive (arXiv:2504.18010): https://www.zhengyangwan.com/paper-page-template/
 
 ### Quick start
 
@@ -325,7 +331,7 @@ To preview locally, run `python3 -m http.server 8000` in the repository root and
 
 ### Page structure
 
-The cover is `<header class="container blog" id="first-content">`: a tinted band with the top bar (`nav.site-bar`) at the top, the paper header on the left (`div.blog-intro`) and an optional cover image with a soft glow on the right (`div.blog-cover`). Without a cover image the header becomes one centred column. Below it, text goes in `<section class="container blog main">` blocks; the first one gets `first`. Section headings are `<h2>` and sub-sections `<h3>` (the title is the page's only `<h1>`); they look like Clarity's section `h1` and `h2`. A plain `<p>` looks like Clarity's `p.text`, no class needed.
+The cover is `<header class="container blog" id="first-content">`: a white band (a hairline below it) with the top bar (`nav.site-bar`) at the top, the paper header on the left (`div.blog-intro`) and an optional cover image with a soft glow on the right (`div.blog-cover`). Without a cover image the header becomes one centred column. Below it, text goes in `<section class="container blog main">` blocks; the first one gets `first`. Section headings are `<h2>` and sub-sections `<h3>` (the title is the page's only `<h1>`); they look like Clarity's section `h1` and `h2`. A plain `<p>` looks like Clarity's `p.text`, no class needed.
 
 ### What to edit
 
@@ -339,7 +345,7 @@ The Chinese section has copy-paste snippets for each component, taken from `star
 
 - Link buttons: `a.button` inside `ul.paper-links`, Clarity's small uppercase letter-spaced chip with the icon before the label. `link-btn` still works as an alias. Drop the `href` and add `role="link" aria-disabled="true"` for links that are not ready. Icons: `i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe`.
 - Cover image: `div.blog-cover` with the same image twice, `img.foreground` and `img.background` (blurred into the glow). A `video.foreground` works too, with its poster as the background image. Delete the div for a single-column header.
-- Figures, as in Clarity: small figures as a `<figure>` inside the text container; the one or two big overview diagrams as `<figure class="container blog large gray">` (a full-bleed grey band; use `gray-linear` for figures drawn on white). Captions are `<figcaption>`.
+- Figures, as in Clarity: small figures as a `<figure>` inside the text container; the one or two big overview diagrams as `<figure class="container blog large gray">` (a full-bleed band with extra room above and below: white in light mode; in dark mode `gray` is a grey band and `gray-linear` fades to grey only at its edges, for figures drawn on white). Captions are `<figcaption>`.
 - Results table: `div.table-wrapper > table`, booktabs rules; `class="num"` on numeric cells, `tr.ours` for your method, `<b>` for the best value per column. Cells do not wrap (the table scrolls sideways on phones, its caption stays in place); add `class="wrap"` to a cell that should. Give a wide table its own `container blog large`.
 - Video grid: `div.video-grid.columns-2|3|4`, each clip `<video muted loop playsinline preload="none" poster data-src data-autoplay>`; `p.row-label` above a row. `data-src` loads the file near the viewport; `data-autoplay` plays it while visible.
 - Comparison row: one clip per method, `figcaption.ours` for yours, `.tag-pass` / `.tag-fail` labels.
@@ -347,7 +353,7 @@ The Chinese section has copy-paste snippets for each component, taken from `star
 - Slide dots: a `[data-slides]` box with `ul.dots` and several `div.slide-content`.
 - BibTeX: `pre.bibtex > code`; Clarity's copy button is added automatically and long lines wrap.
 
-Container widths are Clarity's: the width class sets the side padding as a share of the window width, in steps by screen size. At a 1440px window: `main` 24vw each side (about 750px of text), `large` 16vw (about 980px), `extra-large` 12vw (about 1095px), `max` none. Add `gray` or `gray-linear` for a full-bleed grey band.
+Container widths are Clarity's: the width class sets the side padding as a share of the window width, in steps by screen size. At a 1440px window: `main` 24vw each side (about 750px of text), `large` 16vw (about 980px), `extra-large` 12vw (about 1095px), `max` none. Add `gray` or `gray-linear` for a full-bleed band (white in light mode, grey in dark mode).
 
 ### Videos
 
@@ -360,11 +366,11 @@ ffmpeg -ss 1 -i assets/videos/clip.mp4 -frames:v 1 -q:v 3 assets/videos/clip.jpg
 
 ### Dark mode
 
-The toggle cycles system → light → dark and follows the system by default. The choice is stored in `localStorage` (`theme`) and applied by a small inline script in `<head>` before the stylesheet loads, so there is no flash. In dark mode the cover band turns dark blue-grey and images get a white backing so figures drawn for a white page stay readable. With reduced motion enabled, videos do not autoplay and show controls instead.
+The toggle cycles system → light → dark and follows the system by default. The choice is stored in `localStorage` (`theme`) and applied by a small inline script in `<head>` before the stylesheet loads, so there is no flash. In dark mode the cover band turns dark blue-grey, the figure bands and footer dark grey, and images get a white backing so figures drawn for a white page stay readable. With reduced motion enabled, videos do not autoplay and show controls instead.
 
 ### Re-theming
 
-Edit the colour tokens in `assets/stylesheets/_tokens.scss`. The light theme is Clarity's grey ramp (`--gray-1` … `--gray-100`, body text `--black`) with its palest steps tinted cool blue, plus `--heading` (ink navy `#16233f`), `--accent` (deep red `#b4161b`, used sparingly) and `--cover-gradient` (the cover band, pale blue to warm cream; set it to `none` to use the flat `--cover-bg`). Then rebuild:
+Edit the colour tokens in `assets/stylesheets/_tokens.scss`. The light theme is a plain white page: `--bg`, the cover (`--cover-bg`, with `--cover-gradient: none`), the figure bands and panels (`--gray-5`), and the footer and code blocks (`--gray-1`) are all `#ffffff`. A hairline (`--band-rule`) runs under the cover and above the footer, and code and BibTeX get a hairline outline (`--rule`); only the link buttons on the cover (`--chip-bg`) and the `tr.ours` table row (`--ours-bg`) keep a pale fill. The blurred glow behind the cover image is toned down on white (`--cover-glow`, opacity 0.55). The rest is Clarity's grey ramp (`--gray-10` … `--gray-100`, body text `--black`), plus `--heading` (ink navy `#16233f`) and `--accent` (deep red `#b4161b`, used sparingly). For a tinted cover, give `--cover-bg` a pale colour or set `--cover-gradient` to a gradient (e.g. `linear-gradient(120deg, #d9e3ee, #f4ead8)`), and set `--band-rule` to `transparent`. Dark mode is unchanged. Then rebuild:
 
 ```sh
 npx -y sass@1 --style=compressed --no-source-map --silence-deprecation=import assets/stylesheets/paper.scss assets/stylesheets/paper.css
@@ -374,18 +380,26 @@ Commit the compiled `paper.css`. No build is needed for anything else.
 
 ### Fonts
 
-Two typefaces in three roles, set by three custom properties at the top of `_tokens.scss`:
+The whole page, code aside, uses one typeface: Century Gothic. Three custom properties at the top of `_tokens.scss` set the roles; the first two point at the same family by default:
 
-- `--font-display`: Marcellus, a single weight. The paper title, section headings (`h2`, `h3`), and the link buttons and tags (capitals with letter-spacing). Headings differ by size, not weight.
-- `--font-text`: EB Garamond (variable weight 400–800, roman and italic). Body text, lists, authors, affiliations, the venue line (italic), the TL;DR, captions, tables (lining, tabular figures), the top bar and the footer. Its x-height is small, so its `@font-face` rules in `_master.scss` carry `size-adjust: 115%` to keep the apparent size of Clarity's body text.
+- `--font-display`: the paper title, section headings (`h2`, `h3`), and the link buttons and tags (capitals with letter-spacing). Headings are all regular weight and differ by size and colour.
+- `--font-text`: body text, lists, authors, affiliations, the venue line (italic), the TL;DR, captions, tables (lining, tabular figures), the top bar and the footer.
 - `--font-mono`: code and BibTeX, the system monospace font.
 
-To change a typeface, put the files in `assets/fonts/`, declare them with `@font-face` in `_master.scss`, point the property in `_tokens.scss` at the new family and rebuild. For a system font, just change the property. Update the font `preload` links in the `<head>` of both HTML files to match.
+Century Gothic is a commercial Monotype font, so **it is not included** and cannot be. Instead:
+
+- Visitors who have Century Gothic installed (common on Windows with Microsoft Office) see their own copy: the `"Page Gothic Local"` family in `_master.scss` refers to it with `local()`, and nothing is downloaded.
+- Everyone else sees the bundled free look-alike [Didact Gothic](https://github.com/ossobuffo/didact-gothic) (SIL Open Font License 1.1, the `"Page Gothic"` family). It has a regular weight only; the browser synthesizes bold and italic. Its `@font-face` rules carry `size-adjust: 115%` and `ascent-override` / `descent-override` so its size, width and line metrics match Century Gothic, and text sets and wraps almost the same either way.
+- On a Mac, the fonts that come with Office are private to Office, and Safari may not expose user-installed fonts to web pages, so Mac visitors usually see Didact Gothic.
+
+Type sizes are Clarity's (16–22px by screen width). Body text gets a line height of 1.7, since a geometric sans with a large x-height and wide letters needs more leading; a 750px text column (a 1440px window) holds about 85 characters per line.
+
+To change the typeface, put the files in `assets/fonts/`, declare them with `@font-face` in `_master.scss`, point `--font-display` and/or `--font-text` in `_tokens.scss` at the new family (they can differ) and rebuild. For a system font, just change the properties. Update the font `preload` links in the `<head>` of both HTML files to match.
 
 ### Files
 
-`_master.scss`, `_base.scss`, `_base_free.scss` and `_grid.scss` are Clarity's `_master.scss`, `main.scss`, `main_free.scss` and `clarity/clarity.scss` with short, listed changes at the top of each file, so a diff against upstream is easy to review. `_tokens.scss` holds the font stacks and the light/dark colours, and `_paper.scss` the paper-page parts (including which elements use the display face). Fonts live in `assets/fonts/Marcellus/` and `assets/fonts/EBGaramond/`.
+`_master.scss`, `_base.scss`, `_base_free.scss` and `_grid.scss` are Clarity's `_master.scss`, `main.scss`, `main_free.scss` and `clarity/clarity.scss` with short, listed changes at the top of each file, so a diff against upstream is easy to review. `_tokens.scss` holds the font stacks and the light/dark colours, and `_paper.scss` the paper-page parts (including which elements use the display face). The bundled font lives in `assets/fonts/DidactGothic/`.
 
 ### Credits and licence
 
-Layout and stylesheet from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. Marcellus by Brian J. Bonislawsky (Astigmatic), SIL Open Font License 1.1 (file from @fontsource/marcellus). [EB Garamond](https://github.com/octaviopardo/EBGaramond12) by Georg Duffner and Octavio Pardo, SIL Open Font License 1.1 (files from @fontsource-variable/eb-garamond). [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.
+Layout and stylesheet from [Clarity](https://github.com/lorenmt/clarity-template) by Shikun Liu; please keep the footer credit link. [Didact Gothic](https://github.com/ossobuffo/didact-gothic) by Daniel Johnson, SIL Open Font License 1.1 (files from @fontsource/didact-gothic). Century Gothic is a commercial Monotype font and is not distributed with the template. [img-comparison-slider](https://github.com/sneas/img-comparison-slider) by Dmytro Snisarenko, MIT licence. This template is released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE` for the full text and `NOTICE` for third-party notices. The Sky-Drive figures and text in the demo belong to the paper's authors and are not covered by the template licence.

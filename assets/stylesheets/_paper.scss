@@ -1,5 +1,5 @@
 // Paper-page parts on top of Clarity: type roles (display face for the title,
-// headings and chips), the top bar and the paper header inside the cover, a
+// headings and chips; text leading), the top bar and the paper header inside the cover, a
 // more compact cover, link buttons with SVG icons, figures and captions,
 // results table, video grid, BibTeX, footer, and small utilities.
 // Imported last. Sizes are Clarity's (percentages of the body size, vh, vw).
@@ -68,36 +68,34 @@ video {
 
 // ======================================================== Type roles
 // Clarity sets everything in $default-sans / $default-serif, which both point at
-// the text face (EB Garamond). The title, headings and the chip-style labels get
-// the display face (Marcellus) instead. Marcellus has a single weight, so the
-// heading hierarchy comes from Clarity's sizes alone: the weight is pinned to
-// 400 (over Clarity's 500-700) and font-synthesis is off, so the browser never
-// draws a faux bold. The second selector outranks `.container.blog h2` and
-// `h1.title` in _base.scss / _base_free.scss.
+// the text face. The title, headings and the chip-style labels use the display
+// face (by default the same family; see _tokens.scss). Headings are set at 400
+// (over Clarity's 500-700): a geometric sans reads clearly at Clarity's sizes
+// without bold, and the bundled look-alike has no real bold. The second
+// selector outranks `.container.blog h2` and `h1.title` in _base.scss /
+// _base_free.scss.
 h1, h2, h3, h4,
 .container.blog :is(h1, h2, h3, h4) {
     font-family: $default-display;
     font-weight: 400;
-    font-synthesis: none;
-    letter-spacing: 0.01em;
-}
-
-// Section and sub-section headings lose Clarity's 600 weight, so they are set
-// a touch larger instead (about 8%: Marcellus's x-height is 0.5 em, this asks
-// for 0.54 em). The line box still follows Clarity's font-size.
-.container.blog :is(h2, h3, h4) {
-    font-size-adjust: 0.54;
 }
 
 // Link chips, the copy button and outcome tags keep Clarity's uppercase,
-// letter-spaced label, now as small inscriptional capitals.
+// letter-spaced label.
 .button,
 .code-copy-btn,
 .tag-pass,
 .tag-fail {
     font-family: $default-display;
-    font-weight: 400;
-    font-synthesis: none;
+}
+
+// Running text: a geometric sans with a large x-height wants more leading
+// than Clarity's 1.5. Sizes stay Clarity's (16-22px by screen width), which
+// gives about 85-90 characters on a 750px text column.
+.container.blog {
+    :is(p:is(.text, :not([class])), ul, ol, li) {
+        line-height: 1.7;
+    }
 }
 
 // ======================================================== Cover
@@ -110,10 +108,17 @@ h1, h2, h3, h4,
 // </header>
 // Same as Clarity's cover, but content-height: the top bar replaces the top
 // padding and the intro / cover keep only a little room above and below.
-// The cover band's gradient (set in _tokens.scss); the flat --cover-bg shows
-// where gradients are off or the token is "none".
+// The cover band: --cover-bg with an optional --cover-gradient (both set in
+// _tokens.scss; plain white in light mode), and a hairline (--band-rule) along
+// its bottom edge. The blurred copy behind the cover image is toned down by
+// --cover-glow, so the glow stays soft on a white band.
 .container.blog#first-content {
     background-image: var(--cover-gradient);
+    box-shadow: inset 0 -1px 0 var(--band-rule);
+}
+
+.container.blog#first-content div.blog-title .blog-cover img.background {
+    opacity: var(--cover-glow);
 }
 
 .container.blog#first-content {
@@ -392,7 +397,8 @@ a.link-btn {
     }
 }
 
-// On the cover the chip is translucent, as in Clarity's demo.
+// On the cover the chip takes --chip-bg: a pale fill on the white light-mode
+// cover, translucent on the dark one (as in Clarity's demo).
 #first-content ul.paper-links :is(a.button, a.link-btn) {
     background-color: var(--chip-bg);
 
@@ -423,11 +429,10 @@ a.link-btn {
     font-family: $default-sans, sans-serif;
     font-weight: 400;
     // Paper captions run to several lines, so they get a little more size and
-    // leading than Clarity's one-line labels (70% / 1.2); 80% rather than 75%
-    // because EB Garamond's small x-height reads smaller than upstream's sans.
+    // leading than Clarity's one-line labels (70% / 1.2).
     line-height: 1.5;
     letter-spacing: 0px;
-    font-size: 80%;
+    font-size: 75%;
     color: $black;
 
     b {
@@ -478,8 +483,8 @@ figure.container.blog:is(.gray, .gray-linear) {
         padding: 0 0 1vh;
         font-family: $default-sans, sans-serif;
         font-weight: 400;
-        line-height: 1.2;
-        font-size: 75%; // Clarity: 70%; EB Garamond reads smaller
+        line-height: 1.5; // like figcaption: table captions run to two lines
+        font-size: 75%;
         color: $black;
         text-align: left;
 
@@ -537,7 +542,7 @@ figure.container.blog:is(.gray, .gray-linear) {
     }
 
     tbody tr.ours {
-        background-color: $gray-10;
+        background-color: var(--ours-bg);
 
         td:first-child {
             color: var(--accent);
@@ -596,7 +601,7 @@ figure.container.blog:is(.gray, .gray-linear) {
         grid-column: 1 / -1;
         padding: 1.5vh 0 0;
         font-family: $default-sans, sans-serif;
-        font-size: 75%; // Clarity: 70%; EB Garamond reads smaller
+        font-size: 70%;
         font-weight: 600;
         line-height: 1.2;
 
@@ -647,6 +652,11 @@ img-comparison-slider.rendered [slot="second"] {
 }
 
 // ======================================================== Code / BibTeX
+// Clarity's outline, in the --rule hairline colour (white blocks in light mode).
+code {
+    border-color: var(--rule);
+}
+
 // Long BibTeX lines wrap instead of running under the copy button.
 pre.bibtex code {
     white-space: pre-wrap;
@@ -669,6 +679,8 @@ pre.bibtex code {
 // ======================================================== Footer
 // <footer class="site-footer"><div class="container"><p>...</p></div></footer>
 footer.site-footer {
+    box-shadow: inset 0 1px 0 var(--band-rule);
+
     p {
         color: $gray-80;
     }

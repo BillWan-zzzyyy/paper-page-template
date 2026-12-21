@@ -46,23 +46,16 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------
 
-Marcellus typeface (assets/fonts/Marcellus/)
-Designed by Brian J. Bonislawsky (Astigmatic); woff2 file (latin subset)
-taken from the @fontsource/marcellus package
-(https://fontsource.org/fonts/marcellus).
+Didact Gothic typeface (assets/fonts/DidactGothic/)
+https://github.com/ossobuffo/didact-gothic ; woff2 files, regular (latin and
+latin-ext subsets), taken from the @fontsource/didact-gothic package
+(https://fontsource.org/fonts/didact-gothic). The page uses it as a free
+stand-in for Century Gothic, a commercial Monotype typeface that is NOT
+distributed with this template.
 
-Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
-(astigma@astigmatic.com), with Reserved Font Name "Marcellus"
+Copyright 2016 The Didact Gothic Project Authors (il.basso.buffo@gmail.com)
 
-EB Garamond typeface (assets/fonts/EBGaramond/)
-https://github.com/octaviopardo/EBGaramond12 ; variable woff2 files, roman
-and italic (latin subset), taken from the @fontsource-variable/eb-garamond
-package (https://fontsource.org/fonts/eb-garamond).
-
-Copyright 2017 The EB Garamond Project Authors
-(https://github.com/octaviopardo/EBGaramond12)
-
-Both typefaces are licensed under the SIL Open Font License, Version 1.1.
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
 
