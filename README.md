@@ -32,7 +32,7 @@
       <div class="byline">                作者、会议名、概述、链接（主栏）| 单位和脚注（页边栏）
         <ol class="paper-authors">        作者
         <div class="paper-affil">         单位和脚注（页边栏，与下面几行并排）
-        <p class="paper-venue">           期刊/会议名（斜体，强调色）
+        <p class="paper-venue">           期刊/会议名（斜体，标题色）
         <p class="paper-summary">         一句话概述（可选）
         <ul class="paper-links">          链接行：图标 + 小号大写文字
       </div>
@@ -242,7 +242,7 @@ ffmpeg -ss 1 -i assets/videos/clip.mp4 -frames:v 1 -q:v 3 assets/videos/clip.jpg
 
 ### 修改配色
 
-颜色都在 `assets/stylesheets/paper.css` 开头的 Tokens 部分：`:root` 是浅色，`:root[data-theme="dark"]` 和下面 `prefers-color-scheme: dark` 里的那一组是深色（两处值相同，改深色时两处一起改）。浅色模式：背景纯白 `--bg: #ffffff`（不是 Tufte 原版的米白 `#fffff8`），正文近黑 `--text`，标题深蓝 `--heading: #16233f`，链接和强调色深红 `--accent: #b4161b`（正文链接、期刊行、“ours” 方法名、旁注编号），细线 `--rule`，表格线 `--rule-strong`。改完保存即可，不需要编译。
+颜色都在 `assets/stylesheets/paper.css` 开头的 Tokens 部分：`:root` 是浅色，`:root[data-theme="dark"]` 和下面 `prefers-color-scheme: dark` 里的那一组是深色（两处值相同，改深色时两处一起改）。浅色模式：背景纯白 `--bg: #ffffff`（不是 Tufte 原版的米白 `#fffff8`），正文近黑 `--text`，标题和期刊行深蓝 `--heading: #16233f`，链接和强调色深红 `--accent: #b4161b`（正文链接、“ours” 方法名、旁注编号），细线 `--rule`，表格线 `--rule-strong`。改完保存即可，不需要编译。
 
 ### 字体
 
@@ -302,7 +302,7 @@ The pages are plain HTML, edited by hand. If you would rather write Markdown, Tu
 
 ### Page structure
 
-`<main><article>` holds a `<header class="paper-header">` and the `<section>`s. The header contains, in order: the top bar (`nav.site-bar`: an optional home link, a few small links and the theme toggle at the top right), the title (`h1.title`, regular weight, main column), the byline (`div.byline`, which holds, in order, `ol.paper-authors`, `div.paper-affil` with affiliations and notes in the margin column beside the following rows, the venue `p.paper-venue` (italic, accent colour), an optional TL;DR `p.paper-summary` and the link row `ul.paper-links`) and an optional teaser (`figure.teaser`). The `<footer class="site-footer">` follows `</main>`.
+`<main><article>` holds a `<header class="paper-header">` and the `<section>`s. The header contains, in order: the top bar (`nav.site-bar`: an optional home link, a few small links and the theme toggle at the top right), the title (`h1.title`, regular weight, main column), the byline (`div.byline`, which holds, in order, `ol.paper-authors`, `div.paper-affil` with affiliations and notes in the margin column beside the following rows, the venue `p.paper-venue` (italic, heading colour), an optional TL;DR `p.paper-summary` and the link row `ul.paper-links`) and an optional teaser (`figure.teaser`). The `<footer class="site-footer">` follows `</main>`.
 
 Everything inside a `<section>` sits in the main column. A `<figure>` puts its media in the main column and its `<figcaption>` in the margin, top-aligned; `class="fullwidth"` makes a figure or block span both columns. Section headings are `<h2>` and sub-sections `<h3>` (the title is the page's only `<h1>`). Plain `<p>` and lists need no class.
 
@@ -349,7 +349,7 @@ The small toggle at the top right cycles system → light → dark and follows t
 
 ### Colours
 
-The colours are custom properties in the Tokens part at the top of `assets/stylesheets/paper.css`: `:root` holds the light set, and `:root[data-theme="dark"]` plus the `prefers-color-scheme: dark` block hold the dark set (the same values twice; change both). Light mode is a plain white page (`--bg: #ffffff`, not Tufte's off-white `#fffff8`) with near-black text (`--text`), ink-navy headings (`--heading: #16233f`), a deep-red accent for links, the venue, the "ours" method name and sidenote numbers (`--accent: #b4161b`), hairlines (`--rule`) and table rules (`--rule-strong`). Save and reload; there is nothing to compile.
+The colours are custom properties in the Tokens part at the top of `assets/stylesheets/paper.css`: `:root` holds the light set, and `:root[data-theme="dark"]` plus the `prefers-color-scheme: dark` block hold the dark set (the same values twice; change both). Light mode is a plain white page (`--bg: #ffffff`, not Tufte's off-white `#fffff8`) with near-black text (`--text`), ink-navy headings and venue (`--heading: #16233f`), a deep-red accent for links, the "ours" method name and sidenote numbers (`--accent: #b4161b`), hairlines (`--rule`) and table rules (`--rule-strong`). Save and reload; there is nothing to compile.
 
 ### Fonts
 

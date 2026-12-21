@@ -138,7 +138,7 @@
   --text: #1f2023; /* body text */
   --muted: #6b6e74; /* affiliations, footer, small labels */
   --heading: #16233f; /* title and section headings */
-  --accent: #b4161b; /* links, venue, "ours" */
+  --accent: #b4161b; /* links, "ours" */
   --rule: #dfe2e7; /* hairlines: code box, footer */
   --rule-strong: #1f2023; /* table rules */
   --link-line: #c9ccd2; /* underline in the link row */
@@ -506,13 +506,13 @@ ol.paper-authors a:hover {
   margin-right: 0.2em;
 }
 
-/* Venue: the journal or conference name, italic, in the accent colour. */
+/* Venue: the journal or conference name, italic, in the heading colour. */
 p.paper-venue {
   margin: 1.1rem 0 0;
   font-size: 1.05rem;
   font-style: italic;
   line-height: 1.5;
-  color: var(--accent);
+  color: var(--heading);
 }
 
 /* Optional TL;DR under the venue. */
