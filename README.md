@@ -45,7 +45,7 @@
 <footer class="site-footer"> 页脚 </footer>
 ```
 
-`<section>` 里的所有内容默认都在主栏里；`<figure>` 的图在主栏、`<figcaption>` 在页边栏，顶端对齐；加 `class="fullwidth"` 的图或区块横跨两栏。章节标题用 `<h2>`，小节用 `<h3>`（全页只有标题一个 `<h1>`）。普通 `<p>` 和列表不用加类名。
+`<section>` 里的所有内容默认都在主栏里；`<figure>` 的图在主栏、`<figcaption>` 在页边栏，顶端对齐；视频网格加 `class="fullwidth"` 可以横跨两栏。章节标题用 `<h2>`，小节用 `<h3>`（全页只有标题一个 `<h1>`）。普通 `<p>` 和列表不用加类名。
 
 ### 在哪里改什么
 
@@ -60,7 +60,7 @@
 | 链接 | `ul.paper-links` | 见下方“链接行” |
 | 预览图 | `figure.teaser` | 可选；图注在页边栏 |
 | 摘要 | `<section id="abstract">` | 建议与论文原文一致；`ul.key-points` 可选 |
-| 图 | `<figure>`；宽图 `<figure class="fullwidth">` | 见下方“图” |
+| 图 | `<figure>` | 见下方“图” |
 | 旁注 | `span.sidenote-number` + `span.sidenote` | 见下方“旁注” |
 | 表格 | `<figure class="table">` 里的 `div.table-wrapper > table` | 见下方“结果表格” |
 | 视频 | `div.video-grid` | 视频放 `assets/videos/`（自己新建目录） |
@@ -108,7 +108,7 @@
 
 可用图标：`i-paper` `i-arxiv` `i-code` `i-video` `i-data` `i-poster` `i-slides` `i-cite` `i-globe`。图标定义在 `<body>` 开头的 SVG sprite 里，要加新图标就在那里加一个 `<symbol>`（24×24 网格、2px 线条）。
 
-**图。** 图在主栏，图注在右侧页边栏、和图的顶端对齐；"Figure N." 用 `<b>`。宽图（总览图、流程图）加 `class="fullwidth"`，横跨主栏和页边栏，图注放在图下方。几张图连续写就会上下堆叠，每张的图注在各自旁边。手机上图注一律显示在图下方。
+**图。** 图在主栏，图注在右侧页边栏、和图的顶端对齐；"Figure N." 用 `<b>`。图的大小有上限：宽度不超过主栏，高度不超过屏幕高度的 72%（很高的图会按比例缩小），这样图注总能放在右边。总览图、流程图这类宽图也照样放在主栏里。几张图连续写就会上下堆叠，每张的图注在各自旁边。手机上图注一律显示在图下方。
 
 ```html
 <figure>
@@ -116,7 +116,7 @@
   <figcaption><b>Figure 2.</b> A smaller diagram that sits with the text.</figcaption>
 </figure>
 
-<figure class="fullwidth">
+<figure>
   <img src="assets/figures/overview.webp" width="1600" height="900" alt="Describe the method overview figure.">
   <figcaption><b>Figure 1.</b> Method overview. Name the inputs, the main components and the output.</figcaption>
 </figure>
@@ -304,7 +304,7 @@ The pages are plain HTML, edited by hand. If you would rather write Markdown, Tu
 
 `<main><article>` holds a `<header class="paper-header">` and the `<section>`s. The header contains, in order: the top bar (`nav.site-bar`: an optional home link, a few small links and the theme toggle at the top right), the title (`h1.title`, regular weight, main column), the byline (`div.byline`, which holds, in order, `ol.paper-authors`, `div.paper-affil` with affiliations and notes in the margin column beside the following rows, the venue `p.paper-venue` (italic, heading colour), an optional TL;DR `p.paper-summary` and the link row `ul.paper-links`) and an optional teaser (`figure.teaser`). The `<footer class="site-footer">` follows `</main>`.
 
-Everything inside a `<section>` sits in the main column. A `<figure>` puts its media in the main column and its `<figcaption>` in the margin, top-aligned; `class="fullwidth"` makes a figure or block span both columns. Section headings are `<h2>` and sub-sections `<h3>` (the title is the page's only `<h1>`). Plain `<p>` and lists need no class.
+Everything inside a `<section>` sits in the main column. A `<figure>` puts its media in the main column and its `<figcaption>` in the margin, top-aligned. Figure media is capped at the main column's width and 72% of the screen height, so the caption always fits on the right; a video grid can take `class="fullwidth"` to span both columns. Section headings are `<h2>` and sub-sections `<h3>` (the title is the page's only `<h1>`). Plain `<p>` and lists need no class.
 
 ### What to edit
 
@@ -316,7 +316,7 @@ The Chinese section has copy-paste snippets for each component, taken from `star
 
 - Byline: `div.byline` with `ol.paper-authors` (one `<li>` per author, superscripts for affiliations, `*` equal contribution, `✉` corresponding author) and `div.paper-affil` (one `<p>` per affiliation, then `p.paper-notes`), followed by the venue, TL;DR and link row. Affiliations sit in the margin beside the authors, venue and links, and under the authors on phones.
 - Link row: `ul.paper-links`, each link an icon plus a `<span>` label, set in small letter-spaced capitals with a hairline under the label; no boxes. Drop the `href` and add `role="link" aria-disabled="true"` for links that are not ready (they turn grey). Icons: `i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe`, defined in the SVG sprite at the top of `<body>` (24×24 grid, 2px strokes).
-- Figures: `<figure><img><figcaption><b>Figure N.</b> …</figcaption></figure>`, media in the main column and caption in the margin; `figure.fullwidth` for wide diagrams (both columns, caption below). Consecutive figures stack, each with its caption beside it. On phones captions sit under their figure, always visible. Give images their real `width` and `height`.
+- Figures: `<figure><img><figcaption><b>Figure N.</b> …</figcaption></figure>`, media in the main column (at most 72vh tall) and caption in the margin, wide diagrams included. Consecutive figures stack, each with its caption beside it. On phones captions sit under their figure, always visible. Give images their real `width` and `height`.
 - Sidenotes: `<span class="sidenote-number"></span><span class="sidenote">…</span>` right after the word, inside a `<p>`; numbered automatically. `<span class="marginnote">…</span>` for an unnumbered note. On phones they appear as an indented block under the line, always visible (Tufte Project Pages uses a tap-to-reveal toggle there; its `label.margin-toggle` + `input.margin-toggle` markup still works here).
 - Results table: `<figure class="table">` with `div.table-wrapper > table` and a `<figcaption>` in the margin. Booktabs rules, tabular figures, `class="num"` for right-aligned numeric cells, `<b>` for the best value per column, `tr.ours` turns your method's name accent-coloured. Cells do not wrap (headers may); a table wider than the column scrolls sideways inside its wrapper, never the page. Add `class="wrap"` to a cell that should wrap.
 - Video grid: `div.video-grid.columns-2|3|4` (add `fullwidth` to span both columns), each clip `<video muted loop playsinline preload="none" poster data-src data-autoplay>`; `p.row-label` above a row. `data-src` loads the file near the viewport; `data-autoplay` plays it while visible; a click pauses or resumes.

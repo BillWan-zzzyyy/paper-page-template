@@ -590,7 +590,8 @@ article figure.teaser {
 /* ===================================================================== Figures
    <figure><img ...><figcaption><b>Figure 1.</b> ...</figcaption></figure>
    Media in the main column, caption level with its top in the margin column.
-   <figure class="fullwidth"> spans both columns, caption below. */
+   Wide diagrams too (see the size cap below). <figure class="fullwidth"> still
+   spans both columns with the caption below, for the rare figure that needs it. */
 article figure {
   display: grid;
   grid-template-columns: calc(var(--main) / var(--wide) * 100%) calc(var(--side) / var(--wide) * 100%);
@@ -625,6 +626,23 @@ figure img,
 figure video {
   width: 100%;
   background: var(--figure-bg);
+}
+
+/* Size cap for figure media: never wider than the main column, never taller
+   than 72% of the screen (a tall figure scales down, keeping its shape), so
+   the caption always has the margin column beside it. */
+article figure > img,
+article figure > picture img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 72vh;
+}
+
+/* A video keeps the column width (it has no size before its poster or data
+   loads); only its height is capped, the picture letterboxed inside. */
+article figure > video {
+  max-height: 72vh;
 }
 
 figcaption,

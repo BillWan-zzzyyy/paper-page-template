@@ -75,7 +75,8 @@
 
   <!-- LAYOUT: two columns, as in Tufte Project Pages. Everything inside a <section> sits in the
        main column (about 55% of the text block); captions, affiliations and sidenotes sit in the
-       margin column on the right. class="fullwidth" makes a figure or block span both columns.
+       margin column on the right. Figures stay in the main column (capped at 72% of the screen
+       height) so their captions sit beside them; class="fullwidth" lets a video grid span both columns.
        Below 900px wide the page becomes one column and margin material moves under its figure or line. -->
   <main id="main">
     <article>
@@ -165,8 +166,9 @@
              use <span class="marginnote">...</span> alone. On phones the note appears under the line. -->
         <p>Describe the approach in a few short paragraphs. A short aside, a definition or a pointer to related work can go in a sidenote<span class="sidenote-number"></span><span class="sidenote">A sidenote sits in the margin next to the line it belongs to. Keep it to a sentence or two; it may contain <a href="https://example.com">links</a>.</span> instead of a footnote. Point to the overview figure below and explain each stage in the order the figure shows it.</p>
 
-        <!-- WIDE FIGURE: class="fullwidth" spans both columns; the caption goes underneath. -->
-        <figure class="fullwidth">
+        <!-- FIGURE: image in the main column, caption beside it in the margin. Wide diagrams too:
+             keep them in the main column so the caption stays on the right. -->
+        <figure>
           <img src="assets/figures/placeholder-wide.svg" width="2000" height="760" loading="lazy" decoding="async" alt="Describe the method overview figure.">
           <figcaption><b>Figure 1.</b> Method overview. Name the inputs, the main components and the output.</figcaption>
         </figure>
