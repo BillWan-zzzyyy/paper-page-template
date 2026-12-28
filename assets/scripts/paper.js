@@ -1,75 +1,11 @@
-/* Paper page: theme toggle, copy buttons, lazy videos.
+/* Paper page: BibTeX copy button and lazy videos.
  * Plain script, no dependencies. Load with <script defer src="assets/scripts/paper.js">. */
 (function () {
   "use strict";
 
-  var root = document.documentElement;
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
   var noop = function () {};
-  var media = function (q) { return window.matchMedia ? window.matchMedia(q) : null; };
-  var reduceMotionQuery = media("(prefers-reduced-motion: reduce)");
-  var reduceMotion = !!(reduceMotionQuery && reduceMotionQuery.matches);
-
-  /* ---------------------------------------------------------------- Theme
-   * localStorage.theme = "light" | "dark"; absent = follow the system.
-   * html[data-theme-setting] = system | light | dark (what the user chose)
-   * html[data-theme]         = light | dark          (what is shown)      */
-  var darkQuery = media("(prefers-color-scheme: dark)");
-  var toggles = document.querySelectorAll(".theme-toggle");
-  var NEXT = { system: "light", light: "dark", dark: "system" };
-
-  function readSetting() {
-    try {
-      var v = localStorage.getItem("theme");
-      return v === "light" || v === "dark" ? v : "system";
-    } catch (e) { return "system"; }
-  }
-
-  function saveSetting(s) {
-    try {
-      if (s === "system") localStorage.removeItem("theme");
-      else localStorage.setItem("theme", s);
-    } catch (e) { /* storage blocked: the choice lasts for this page view */ }
-  }
-
-  var setting = readSetting();
-
-  function applyTheme() {
-    var resolved = setting === "system" ? (darkQuery && darkQuery.matches ? "dark" : "light") : setting;
-    root.setAttribute("data-theme-setting", setting);
-    root.setAttribute("data-theme", resolved);
-    each(toggles, function (btn) {
-      btn.setAttribute("aria-label", "Theme: " + setting);
-      btn.setAttribute("title", "Theme: " + setting);
-    });
-  }
-
-  var transitionTimer;
-  each(toggles, function (btn) {
-    btn.addEventListener("click", function () {
-      setting = NEXT[setting] || "system";
-      saveSetting(setting);
-      if (!reduceMotion) {
-        root.classList.add("theme-transition");
-        clearTimeout(transitionTimer);
-        transitionTimer = setTimeout(function () { root.classList.remove("theme-transition"); }, 250);
-      }
-      applyTheme();
-    });
-  });
-
-  if (darkQuery) {
-    var onSystemChange = function () { if (setting === "system") applyTheme(); };
-    if (darkQuery.addEventListener) darkQuery.addEventListener("change", onSystemChange);
-    else if (darkQuery.addListener) darkQuery.addListener(onSystemChange);
-  }
-
-  // Keep several open tabs in step.
-  window.addEventListener("storage", function (e) {
-    if (e.key === "theme" || e.key === null) { setting = readSetting(); applyTheme(); }
-  });
-
-  applyTheme();
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   /* ---------------------------------------------------------------- Copy buttons */
   var liveRegion;

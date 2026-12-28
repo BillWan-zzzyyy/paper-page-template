@@ -3,22 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
-
-  <!-- Apply the saved theme before first paint (no flash). Keep this above the stylesheet. -->
-  <script>
-    (function () {
-      try {
-        var s = localStorage.getItem("theme");
-        if (s !== "light" && s !== "dark") s = null;
-        var d = document.documentElement;
-        d.setAttribute("data-theme-setting", s || "system");
-        d.setAttribute("data-theme", s || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-      } catch (e) {}
-    })();
-  </script>
+  <meta name="theme-color" content="#d6eeff">
 
   <!-- PAGE INFO: title, one-sentence description and the page's final URL. -->
   <title>Paper Title: A Short Descriptive Subtitle</title>
@@ -46,7 +31,10 @@
   <meta name="citation_arxiv_id" content="0000.00000">
 
   <link rel="icon" href="assets/figures/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/DidactGothic/didact-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Roboto/roboto-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/NotoSans/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/stylesheets/bulma.min.css">
+  <link rel="stylesheet" href="assets/stylesheets/index.css">
   <link rel="stylesheet" href="assets/stylesheets/paper.css">
 
   <script defer src="assets/scripts/paper.js"></script>
@@ -68,232 +56,249 @@
     <symbol id="i-slides" viewBox="0 0 24 24"><path d="M2 4h20M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4M12 16v5M8 21h8"/></symbol>
     <symbol id="i-cite" viewBox="0 0 24 24"><path d="M10 12H5V7h5v5c0 3-1.7 4.8-4.5 5.5M19 12h-5V7h5v5c0 3-1.7 4.8-4.5 5.5"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/></symbol>
-    <symbol id="i-system" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 20h8M12 16v4"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13A8.5 8.5 0 1 1 11 3.5a7 7 0 0 0 9.5 9.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 7l8.5 6.5L20.5 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
   </svg>
 
-  <!-- LAYOUT: two columns, as in Tufte Project Pages. Everything inside a <section> sits in the
-       main column (about 55% of the text block); captions, affiliations and sidenotes sit in the
-       margin column on the right. Figures stay in the main column (capped at 72% of the screen
-       height) so their captions sit beside them; class="fullwidth" lets a video grid span both columns.
-       Below 900px wide the page becomes one column and margin material moves under its figure or line. -->
+  <!-- LAYOUT: one <section> per part of the page. White sections use class="hero", sections on the pastel
+       gradient use class="hero is-gradient"; alternate the two. Text sits in "container is-max-desktop" (960px),
+       figures in <figure class="paper-figure"> (860px) or "paper-figure is-wide" (1100px). -->
   <main id="main">
-    <article>
-      <header class="paper-header">
-        <!-- TOP BAR: an optional home link on the left (delete the site-bar-home line to drop it),
-             a few small links and the theme toggle on the right. -->
-        <nav class="site-bar" aria-label="Site">
-          <a class="site-bar-home" href="https://example.com">Lab or Group Name</a>
-          <div class="site-bar-links">
-            <a href="https://example.com">Lab</a>
-            <a href="https://github.com/">GitHub</a>
-            <button class="theme-toggle" type="button" aria-label="Theme: system" title="Theme: system">
-              <svg class="icon icon-system" aria-hidden="true"><use href="#i-system"/></svg>
-              <svg class="icon icon-light" aria-hidden="true"><use href="#i-sun"/></svg>
-              <svg class="icon icon-dark" aria-hidden="true"><use href="#i-moon"/></svg>
-            </button>
+    <section class="hero is-gradient publication-header">
+      <!-- CORNER LINKS (optional): small links in the top-right corner, e.g. your lab. Delete the nav if not needed. -->
+      <nav class="corner-links" aria-label="Site">
+        <a href="https://example.com">Lab</a>
+        <a href="https://github.com/">GitHub</a>
+      </nav>
+      <div class="hero-body">
+        <div class="container">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <!-- TITLE: the method name goes in title-name (it gets the animated colours), the rest of the title
+                   in title-rest. The hidden ": " keeps the full title correct for search engines and screen readers.
+                   No method name? Delete the first two spans and keep only title-rest. -->
+              <h1 class="title publication-title"><span class="title-name">Paper Title</span><span class="visually-hidden">: </span><span class="title-rest">A Short Descriptive Subtitle</span></h1>
+
+              <!-- AUTHORS: one author-block per person; commas are added automatically.
+                   Superscripts map to the affiliations; * equal contribution, the envelope icon marks the
+                   corresponding author (its hidden text is for screen readers and copy-paste). -->
+              <div class="is-size-5 publication-authors author-list">
+                <span class="author-block"><a href="https://example.com">First Author</a><sup>1,*</sup></span>
+                <span class="author-block"><a href="https://example.com">Second Author</a><sup>1,*</sup></span>
+                <span class="author-block"><a href="https://example.com">Third Author</a><sup>2</sup></span>
+                <span class="author-block"><a href="https://example.com">Fourth Author</a><sup>1,2</sup></span>
+                <span class="author-block"><a href="https://example.com">Fifth Author</a><sup>3</sup></span>
+                <span class="author-block"><a href="https://example.com">Last Author</a><sup>1,<svg class="mail-icon" aria-hidden="true"><use href="#i-mail"/></svg><span class="visually-hidden">corresponding author</span></sup></span>
+              </div>
+
+              <!-- AFFILIATIONS: one author-block each, numbered to match the superscripts. -->
+              <div class="is-size-5 publication-authors affiliation-list">
+                <span class="author-block"><sup>1</sup>University Name</span>
+                <span class="author-block"><sup>2</sup>Second University Name</span>
+                <span class="author-block"><sup>3</sup>Company or Institute</span>
+              </div>
+              <div class="publication-authors affiliation-list author-notes">
+                <span class="author-block"><sup>*</sup>Equal contribution</span>
+                <span class="author-block"><svg class="mail-icon" aria-hidden="true"><use href="#i-mail"/></svg>Corresponding author</span>
+              </div>
+
+              <!-- VENUE: the conference or journal name, e.g. "CVPR 2026 (Oral)". Delete if not needed. -->
+              <p class="publication-venue">Conference or Journal Name</p>
+
+              <!-- LINKS: pill-warm, pill-cool or pill-dark sets the fill; add "pulse" to the one link you want people to click.
+                   Not ready yet? Use <a class="pill" role="link" aria-disabled="true"> without an href; it turns grey.
+                   Icons: i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe i-mail -->
+              <div class="publication-links">
+                <a class="pill pill-warm" href="https://example.com/paper.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a>
+                <a class="pill pill-warm" href="https://arxiv.org/abs/0000.00000"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a>
+                <a class="pill pill-cool pulse" href="https://github.com/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a>
+                <a class="pill pill-cool" href="https://example.com/video"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Video</span></a>
+                <a class="pill" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg><span>Data (coming soon)</span></a>
+                <a class="pill pill-dark" href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a>
+              </div>
+            </div>
           </div>
-        </nav>
 
-        <h1 class="title">Paper Title: A Short Descriptive Subtitle</h1>
+          <!-- TAGLINE (optional): one bold claim above the videos. Delete if not needed. -->
+          <p class="tagline-title">One Bold Line That Says What This Work Makes Possible!</p>
 
-        <!-- BYLINE: authors in the main column, affiliations and notes beside them in the margin.
-             One <li> per author; superscripts map to the affiliations; * equal contribution, ✉ corresponding author. -->
-        <div class="byline">
-          <ol class="paper-authors" role="list">
-            <li><a href="https://example.com">First Author</a><sup>1,*</sup></li>
-            <li><a href="https://example.com">Second Author</a><sup>1,*</sup></li>
-            <li><a href="https://example.com">Third Author</a><sup>2</sup></li>
-            <li><a href="https://example.com">Fourth Author</a><sup>1,2</sup></li>
-            <li><a href="https://example.com">Fifth Author</a><sup>3</sup></li>
-            <li><a href="https://example.com">Last Author</a><sup>1,✉</sup></li>
-          </ol>
+          <!-- VIDEOS: every video on this page works the same way:
+               <video muted loop playsinline preload="none" poster="assets/videos/clip.jpg" data-src="assets/videos/clip.mp4" data-autoplay></video>
+               data-src loads the file when it nears the screen; data-autoplay plays it while it is visible.
+               The placeholders have no data-src yet, so nothing is requested. -->
 
-          <!-- AFFILIATIONS: one <p> each, numbered to match the superscripts. -->
-          <div class="paper-affil">
-            <p><sup>1</sup>University Name</p>
-            <p><sup>2</sup>Second University Name</p>
-            <p><sup>3</sup>Company or Institute</p>
-            <p class="paper-notes"><sup>*</sup>Equal contribution<br><sup>✉</sup>Corresponding author</p>
+          <!-- TWO VIDEOS SIDE BY SIDE (optional); they stack on phones. -->
+          <div class="columns is-centered figure-pair">
+            <div class="column">
+              <figure class="paper-figure is-rounded">
+                <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
+              </figure>
+            </div>
+            <div class="column">
+              <figure class="paper-figure is-rounded">
+                <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
+              </figure>
+            </div>
           </div>
 
-          <!-- VENUE: just the conference or journal name, e.g. "CVPR" or "Journal of Machine Learning Research". Delete if not needed. -->
-          <p class="paper-venue">Conference or Journal Name</p>
+          <!-- TEASER (optional): one video or image with a caption, up to 720px wide so that the abstract
+               stays close to the first screen. To widen it, drop "teaser-figure" (860px) or use "is-wide" instead (1100px). -->
+          <figure class="paper-figure teaser-figure">
+            <div class="is-rounded">
+              <video muted loop playsinline preload="none" poster="assets/figures/placeholder-teaser.svg" data-autoplay></video>
+              <!-- Or an image:
+              <img src="assets/figures/teaser.webp" width="1600" height="1100" fetchpriority="high" alt="Describe the teaser image.">
+              -->
+            </div>
+            <figcaption>One sentence on what the teaser shows.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-          <!-- TL;DR: one short paragraph on what the paper shows. Delete if not needed. -->
-          <p class="paper-summary">One or two sentences that tell a reader what the paper shows and why it matters.</p>
-
-          <!-- LINKS: icon + label, small capitals, no boxes. Not ready yet? Use
-               <a role="link" aria-disabled="true"> without an href; it turns grey.
-               Icons: i-paper i-arxiv i-code i-video i-data i-poster i-slides i-cite i-globe -->
-          <ul class="paper-links" role="list">
-            <li><a href="https://example.com/paper.pdf"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span>Paper</span></a></li>
-            <li><a href="https://arxiv.org/abs/0000.00000"><svg class="icon" aria-hidden="true"><use href="#i-arxiv"/></svg><span>arXiv</span></a></li>
-            <li><a href="https://github.com/"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></a></li>
-            <li><a href="https://example.com/video"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Video</span></a></li>
-            <li><a role="link" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg><span>Data (coming soon)</span></a></li>
-            <li><a href="#bibtex"><svg class="icon" aria-hidden="true"><use href="#i-cite"/></svg><span>BibTeX</span></a></li>
-          </ul>
+    <!-- ABSTRACT: keep the published wording. -->
+    <section class="hero" id="abstract">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content">
+            <p>Replace this with the paper's abstract. Keep the published wording; the page is easier to cite and search when the abstract matches the PDF. A paragraph of 150 to 250 words reads comfortably at this width. The text is left-aligned.</p>
+          </div>
         </div>
 
-        <!-- TEASER (optional): one image or video under the header, caption in the margin.
-             A video works too: <video muted loop playsinline autoplay poster="teaser.jpg" src="teaser.mp4"></video>
-             Delete the whole figure if the page has no teaser. -->
-        <figure class="teaser">
-          <img src="assets/figures/placeholder-teaser.svg" width="1600" height="1100" fetchpriority="high" alt="Describe the teaser image.">
-          <figcaption>One sentence on what the teaser shows.</figcaption>
-        </figure>
-      </header>
-
-      <!-- TEXT: one <section> per part of the page. Headings are <h2> (sections) and <h3>
-           (sub-sections); plain <p> paragraphs and lists need no class. -->
-      <section id="abstract">
-        <h2>Abstract</h2>
-        <p>Replace this with the paper's abstract. Keep the published wording; the page is easier to cite and search when the abstract matches the PDF. A paragraph of 150 to 250 words reads comfortably at this width.</p>
-        <!-- Optional: the main contributions as a plain list. Delete if not needed. -->
-        <ul class="key-points">
-          <li>First contribution, stated in one line.</li>
-          <li>Second contribution, stated in one line.</li>
-          <li>Third contribution, stated in one line.</li>
-        </ul>
-      </section>
-
-      <section id="method">
-        <h2>Method</h2>
-        <!-- SIDENOTE: a numbered note in the margin, level with its line. Put the two spans right after
-             the word they belong to, inside a <p>; numbering is automatic. For a note without a number
-             use <span class="marginnote">...</span> alone. On phones the note appears under the line. -->
-        <p>Describe the approach in a few short paragraphs. A short aside, a definition or a pointer to related work can go in a sidenote<span class="sidenote-number"></span><span class="sidenote">A sidenote sits in the margin next to the line it belongs to. Keep it to a sentence or two; it may contain <a href="https://example.com">links</a>.</span> instead of a footnote. Point to the overview figure below and explain each stage in the order the figure shows it.</p>
-
-        <!-- FIGURE: image in the main column, caption beside it in the margin. Wide diagrams too:
-             keep them in the main column so the caption stays on the right. -->
-        <figure>
+        <!-- FIGURE on white: no frame needed. "is-wide" is for dense diagrams; leave it out for smaller ones.
+             For a photo, wrap the <img> in <div class="is-rounded"> to round its corners. -->
+        <figure class="paper-figure is-wide">
           <img src="assets/figures/placeholder-wide.svg" width="2000" height="760" loading="lazy" decoding="async" alt="Describe the method overview figure.">
           <figcaption><b>Figure 1.</b> Method overview. Name the inputs, the main components and the output.</figcaption>
         </figure>
+      </div>
+    </section>
 
-        <h3>A design choice worth explaining</h3>
-        <p>Use sub-sections for details that need their own heading. Inline links look <a href="https://example.com">like this</a>.</p>
-
-        <!-- FIGURE: image in the main column, caption in the margin beside it. -->
-        <figure>
-          <img src="assets/figures/placeholder-16x9.svg" width="1600" height="900" loading="lazy" decoding="async" alt="Describe the figure.">
-          <figcaption><b>Figure 2.</b> A smaller diagram that sits with the text.</figcaption>
-        </figure>
-        <p>Continue the text after the figure.</p>
-      </section>
-
-      <section id="results">
-        <h2>Results</h2>
-        <p>Summarise the main finding first, then the evidence: one table for the numbers, then clips or figures that show what the numbers mean.</p>
-
-        <!-- TABLE: booktabs rules; the caption goes in the margin like a figure caption.
-             Numeric cells get class="num" so they line up on the right. Mark your method's row with
-             class="ours" (its name turns accent-coloured) and the best value in each column with <b>.
-             On phones a wide table scrolls sideways inside its wrapper. -->
-        <figure class="table">
-          <div class="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Method</th>
-                  <th scope="col" class="num">Metric A ↑</th>
-                  <th scope="col" class="num">Metric B ↑</th>
-                  <th scope="col" class="num">Metric C ↓</th>
-                  <th scope="col" class="num">Time (s) ↓</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Baseline A</td><td class="num">61.2</td><td class="num">0.712</td><td class="num">4.31</td><td class="num">2.4</td></tr>
-                <tr><td>Baseline B</td><td class="num">64.8</td><td class="num">0.745</td><td class="num">3.96</td><td class="num"><b>1.1</b></td></tr>
-                <tr><td>Baseline C</td><td class="num">66.0</td><td class="num">0.751</td><td class="num">3.72</td><td class="num">3.8</td></tr>
-                <tr class="ours"><td>Ours</td><td class="num"><b>71.5</b></td><td class="num"><b>0.803</b></td><td class="num"><b>3.10</b></td><td class="num">1.6</td></tr>
-              </tbody>
-            </table>
+    <section class="hero is-gradient" id="method">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3">Method</h2>
+          <div class="content">
+            <p>Describe the approach in a few short paragraphs. Point to the overview figure and explain each stage in the order the figure shows it.</p>
+            <ul>
+              <li>First contribution, stated in one line.</li>
+              <li>Second contribution, stated in one line.</li>
+              <li>Third contribution, stated in one line.</li>
+            </ul>
           </div>
-          <figcaption><b>Table 1.</b> Main results on the benchmark. ↑ higher is better, ↓ lower is better. Best in bold.</figcaption>
-        </figure>
-
-        <!-- VIDEO GRID: columns-2, -3 or -4; "fullwidth" lets it span both columns. Each clip:
-             <video muted loop playsinline preload="none" poster="poster.jpg" data-src="assets/videos/clip.mp4" data-autoplay></video>
-             data-src loads the file when it nears the screen; data-autoplay plays it while visible.
-             The placeholders below have no data-src, so nothing is requested. -->
-        <div class="video-grid columns-3 fullwidth">
-          <p class="row-label">Scene or task name</p>
-          <figure class="clip">
-            <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
-            <figcaption>Clip one</figcaption>
-          </figure>
-          <figure class="clip">
-            <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
-            <figcaption>Clip two</figcaption>
-          </figure>
-          <figure class="clip">
-            <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
-            <figcaption>Clip three</figcaption>
-          </figure>
-
-          <!-- COMPARISON ROW: same input, one clip per method; mark yours with figcaption class="ours". -->
-          <p class="row-label">Comparison on the same input</p>
-          <figure class="clip">
-            <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
-            <figcaption>Baseline A <span class="tag-fail">Failure</span></figcaption>
-          </figure>
-          <figure class="clip">
-            <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
-            <figcaption>Baseline B <span class="tag-fail">Failure</span></figcaption>
-          </figure>
-          <figure class="clip">
-            <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
-            <figcaption class="ours">Ours <span class="tag-pass">Success</span></figcaption>
-          </figure>
         </div>
 
-        <!-- BEFORE / AFTER SLIDER: needs assets/scripts/img-comparison-slider.js (see <head>).
-             Add class "white" to the slider for a light divider and labels on dark images. -->
-        <figure>
-          <img-comparison-slider class="slider-container">
-            <figure slot="first" class="before">
+        <!-- FIGURE on a gradient section: "figure-card" puts it on a white rounded card. -->
+        <figure class="paper-figure">
+          <div class="figure-card">
+            <img src="assets/figures/placeholder-16x9.svg" width="1600" height="900" loading="lazy" decoding="async" alt="Describe the figure.">
+          </div>
+          <figcaption><b>Figure 2.</b> A diagram on a white card.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="hero" id="results">
+      <div class="hero-body">
+        <h2 class="title is-3">Results</h2>
+        <p class="lead-in">Short centred text for one or two sentences that introduce a table or a video.</p>
+
+        <!-- TABLE: the arrows are icons (i-up, i-down) because the bundled fonts have none; copy them as they are.
+             Mark your method's row with class="ours" and the best value in each column with <b>.
+             On phones a wide table scrolls sideways inside its wrapper. -->
+        <h3 class="title is-4">Comparison with baselines</h3>
+        <figure class="paper-figure is-wide">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Table 1">
+            <table class="results-table">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Metric A <svg class="arrow-icon" aria-hidden="true"><use href="#i-up"/></svg><span class="visually-hidden">↑</span></th>
+              <th scope="col">Metric B <svg class="arrow-icon" aria-hidden="true"><use href="#i-up"/></svg><span class="visually-hidden">↑</span></th>
+              <th scope="col">Metric C <svg class="arrow-icon" aria-hidden="true"><use href="#i-down"/></svg><span class="visually-hidden">↓</span></th>
+              <th scope="col">Time (s) <svg class="arrow-icon" aria-hidden="true"><use href="#i-down"/></svg><span class="visually-hidden">↓</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Baseline A</td><td>61.2</td><td>0.712</td><td>4.31</td><td>2.4</td></tr>
+            <tr><td>Baseline B</td><td>64.8</td><td>0.745</td><td>3.96</td><td><b>1.1</b></td></tr>
+            <tr><td>Baseline C</td><td>66.0</td><td>0.751</td><td>3.72</td><td>3.8</td></tr>
+            <tr class="ours"><td>Ours</td><td><b>71.5</b></td><td><b>0.803</b></td><td><b>3.10</b></td><td>1.6</td></tr>
+          </tbody>
+            </table>
+          </div>
+          <figcaption><b>Table 1.</b> Main results on the benchmark. <svg class="arrow-icon" aria-hidden="true"><use href="#i-up"/></svg><span class="visually-hidden">↑</span> higher is better, <svg class="arrow-icon" aria-hidden="true"><use href="#i-down"/></svg><span class="visually-hidden">↓</span> lower is better. Best in bold.</figcaption>
+        </figure>
+
+        <!-- BEFORE / AFTER SLIDER: needs assets/scripts/img-comparison-slider.js (see <head>). -->
+        <h3 class="title is-4">Before and after</h3>
+        <figure class="paper-figure is-rounded">
+          <img-comparison-slider>
+            <div slot="first">
               <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201600%20900'%3E%3Crect%20width='1600'%20height='900'%20fill='%23e8e8ed'/%3E%3C/svg%3E" width="1600" height="900" alt="Input image.">
-              <figcaption>Input</figcaption>
-            </figure>
-            <figure slot="second" class="after">
+              <span class="slider-label">Input</span>
+            </div>
+            <div slot="second">
               <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201600%20900'%3E%3Crect%20width='1600'%20height='900'%20fill='%23cfd6e3'/%3E%3C/svg%3E" width="1600" height="900" alt="Our result on the same image.">
-              <figcaption>Ours</figcaption>
-            </figure>
+              <span class="slider-label">Ours</span>
+            </div>
           </img-comparison-slider>
           <figcaption><b>Figure 3.</b> Drag the divider to compare the input with our result.</figcaption>
         </figure>
-      </section>
+      </div>
+    </section>
 
-      <section id="limitations">
-        <h2>Limitations</h2>
-        <p>State where the method falls short and what you would try next. Readers trust a page that is clear about this.</p>
-      </section>
+    <!-- WIDE VIDEO on a gradient section. -->
+    <section class="hero is-gradient" id="video">
+      <div class="hero-body">
+        <h2 class="title is-3">Video results</h2>
+        <figure class="paper-figure is-wide">
+          <div class="is-rounded">
+            <video muted loop playsinline preload="none" poster="assets/figures/placeholder-16x9.svg" data-autoplay></video>
+          </div>
+          <figcaption>One sentence on what to look for in the clip.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <!-- BIBTEX: paste the entry; a Copy button is added automatically. -->
-      <section id="bibtex">
-        <h2>BibTeX</h2>
-        <pre class="bibtex"><code>@inproceedings{author2026title,
+    <!-- BIBTEX: paste the entry; a Copy button is added automatically. -->
+    <section class="hero" id="bibtex">
+      <div class="hero-body">
+        <div class="container is-max-desktop content">
+          <h2 class="title is-3">BibTeX</h2>
+          <pre class="bibtex"><code>@inproceedings{author2026title,
   title     = {Paper Title: A Short Descriptive Subtitle},
   author    = {Author, First and Author, Second and Author, Third},
   booktitle = {Conference},
   year      = {2026}
 }</code></pre>
-      </section>
 
-      <section id="acknowledgements">
-        <h2>Acknowledgements</h2>
-        <p>Thank the people, funding and compute that made the work possible.</p>
-      </section>
-    </article>
+          <h2 class="title is-3" id="acknowledgements">Acknowledgements</h2>
+          <p>Thank the people, funding and compute that made the work possible.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- FOOTER: the first line is yours; please keep the template credit line. -->
-  <footer class="site-footer">
-    <p>© 2026 Authors.</p>
-    <p>Page template: <a href="https://github.com/BillWan-zzzyyy/paper-page-template">paper-page-template</a> (<a href="https://opensource.org/license/mit">MIT</a>), based on <a href="https://github.com/tansh-kwa/tufte-project-pages">Tufte Project Pages</a> by Amritansh Kwatra.</p>
+  <!-- FOOTER: the first line is yours; please keep the template credit line (the licence asks for it). -->
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content is-small has-text-centered">
+            <p>© 2026 Authors.</p>
+            <p>
+              Page template: <a href="https://github.com/BillWan-zzzyyy/paper-page-template">paper-page-template</a>
+              (<a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>),
+              based on the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies template</a>;
+              design after the <a href="https://ziyc.github.io/omnire/">OmniRe project page</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

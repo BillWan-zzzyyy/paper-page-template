@@ -1,16 +1,25 @@
 paper-page-template
 Copyright (c) 2026 Zhengyang Wan
-Released under the MIT License; the full text is in the LICENSE file.
+Licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0); the full text is in the LICENSE file.
 
-The stylesheet (assets/stylesheets/paper.css) is adapted from style/tufte.css
-of Tufte Project Pages by Amritansh Kwatra
-(https://github.com/tansh-kwa/tufte-project-pages), which is based on Tufte
-CSS by Dave Liepmann (https://github.com/edwardtufte/tufte-css). Both are
-released under the MIT License; their notices are below. The changes from
-upstream are listed at the top of paper.css. The page layout (main column
-with captions, affiliations and sidenotes in a right margin column) follows
-Tufte Project Pages. The HTML pages, paper.js and the icons were written for
-this template.
+This template is adapted from the Nerfies website
+(https://github.com/nerfies/nerfies.github.io) by Keunhong Park, Utkarsh Sinha,
+Jonathan T. Barron, Sofien Bouaziz, Dan B Goldman, Steven M. Seitz and Ricardo
+Martin-Brualla, which is licensed under CC BY-SA 4.0
+(https://creativecommons.org/licenses/by-sa/4.0/). Its authors ask that pages
+built from it link back to it in the footer.
+  - assets/stylesheets/index.css is the upstream file, unmodified.
+  - index.html and starter.html follow the upstream page structure, with new
+    content, inline SVG icons instead of Font Awesome, and without upstream's
+    navigation bar, carousel, slider, jQuery and analytics code.
+  - assets/stylesheets/paper.css and assets/scripts/paper.js were written for
+    this template.
+
+The visual design (gradient bands, colourful method name, pill buttons, wide
+rounded media) follows the OmniRe project page (https://ziyc.github.io/omnire/),
+itself based on the Nerfies template. The styles were rewritten for this
+template.
 
 The demo page (index.html) shows text and figures from the paper
 "Sky-Drive: A Distributed Multi-Agent Simulation Platform for Human-AI
@@ -22,12 +31,12 @@ belong to the paper's authors and are NOT covered by this licence.
 Third-party notices
 ----------------------------------------------------------------------------
 
-Tufte Project Pages (basis of assets/stylesheets/paper.css)
-https://github.com/tansh-kwa/tufte-project-pages
+Bulma 0.9.1 (assets/stylesheets/bulma.min.css, unmodified)
+https://github.com/jgthms/bulma
 
 The MIT License (MIT)
 
-Copyright (c) 2025 Amritansh Kwatra
+Copyright (c) 2020 Jeremy Thomas
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -36,43 +45,16 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-----------------------------------------------------------------------------
-
-Tufte CSS (on which Tufte Project Pages' stylesheet is based)
-https://github.com/edwardtufte/tufte-css
-
-The MIT License (MIT)
-
-Copyright (c) 2014 Dave Liepmann
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
 
 ----------------------------------------------------------------------------
 
@@ -103,18 +85,20 @@ SOFTWARE.
 
 ----------------------------------------------------------------------------
 
-Didact Gothic typeface (assets/fonts/DidactGothic/)
-https://github.com/ossobuffo/didact-gothic ; woff2 files, regular (latin and
-latin-ext subsets), taken from the @fontsource/didact-gothic package
-(https://fontsource.org/fonts/didact-gothic). The page uses it as a free
-stand-in for Century Gothic, a commercial Monotype typeface that is NOT
-distributed with this template.
+Typefaces (assets/fonts/), taken as woff2 files from the packages
+@fontsource-variable/roboto 6.0.1 and @fontsource-variable/noto-sans 6.0.1
+(https://fontsource.org). Both are licensed under the SIL Open Font License,
+Version 1.1, printed below.
 
-Copyright 2016 The Didact Gothic Project Authors (il.basso.buffo@gmail.com)
+Roboto (assets/fonts/Roboto/)
+Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+
+Noto Sans (assets/fonts/NotoSans/)
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------
@@ -130,7 +114,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
+fonts, including any derivative works, can be bundled, embedded, 
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -203,5 +187,3 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-
-----------------------------------------------------------------------------

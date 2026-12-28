@@ -1,916 +1,501 @@
-@charset "UTF-8";
+/* paper.css: what this template adds to the Nerfies page.
+ *
+ * Load order: bulma.min.css (Bulma 0.9.1, unmodified), index.css (Nerfies,
+ * unmodified), then this file. The look follows the OmniRe project page
+ * (https://ziyc.github.io/omnire/): pastel gradient bands, a colourful
+ * method name, pill buttons and wide, rounded media. */
 
-/* paper-page-template: the whole stylesheet. Plain CSS, no build step.
-
-   Adapted from style/tufte.css of Tufte Project Pages by Amritansh Kwatra
-   (https://github.com/tansh-kwa/tufte-project-pages, MIT), which is itself
-   based on Tufte CSS by Dave Liepmann (https://github.com/edwardtufte/tufte-css,
-   MIT). Licence texts are in LICENSE and NOTICE.
-
-   Kept from upstream: the page box (body 87.5% wide, 12.5% left padding,
-   max 1400px), the 55% main column with notes and captions set in a right
-   margin column, numbered sidenotes and unnumbered margin notes (counter,
-   superscript markers, the float-and-negative-margin technique), full-width
-   figures with the caption below, the regular-weight title, restrained
-   underlined links, a scrolling .table-wrapper, a single-column layout on
-   narrow screens, and upstream's toggle markup (label.margin-toggle +
-   input.margin-toggle) still works.
-
-   Changed from upstream:
-   - Typeface: Century Gothic where the visitor has it, else the bundled
-     look-alike Didact Gothic, for everything except code; ET Book and its
-     @font-face rules are gone. Body text is 17.25px / 1.7 (upstream 18px /
-     1.42 in ET Book) so the wider geometric sans still sets about 70-85
-     characters on the main column.
-   - Colours are custom properties with a light and a dark set, switched by
-     html[data-theme] (theme toggle) or the system setting; white page
-     (#ffffff, not #fffff8), ink-navy headings, one deep-red accent.
-   - Column widths are three numbers (--main 55, --gutter 4, --side 32, in
-     % of the text block); the margin column is a little wider than
-     upstream's 27.5% because captions in a sans run longer.
-   - Figures are a two-column grid (media | caption) instead of a float
-     after the image, so the caption always starts level with the figure.
-   - On narrow screens captions, sidenotes and margin notes are always
-     shown, under their figure or line, instead of behind a tap-to-reveal
-     toggle. The two-column layout switches off below 900px (upstream
-     760px), and between 900px and 1100px the page uses more of the window.
-   - Headings are upright (upstream sets h2/h3 in italic ET Book).
-   - Tables are booktabs (rules above, below and under the header; no cell
-     borders), sans with tabular figures, not monospace cells.
-   - Added: paper header (authors with affiliations in the margin, venue,
-     icon link row), teaser figure, theme toggle, BibTeX block with copy
-     button, video grid, comparison slider, footer.
-   - Removed: upstream's personal-site classes (publication lists, awards,
-     stanza, colour helpers), epigraphs and iframe helpers. */
-
-/* ===================================================================== Fonts
-   One family for the page (code excepted): Century Gothic, a commercial
-   Monotype face that is NOT included. Two families are declared:
-   - "Page Gothic Local" uses the visitor's own copy of Century Gothic
-     (common on Windows with Microsoft Office); nothing is downloaded.
-   - "Page Gothic" is the bundled, free look-alike Didact Gothic (SIL OFL
-     1.1, latin + latin-ext subsets, regular only). size-adjust scales it
-     to Century Gothic's apparent size and width, and the overrides give it
-     Century Gothic's line metrics (ascent 1.006 em, descent 0.220 em,
-     divided by the size-adjust because the overrides are scaled with it),
-     so text sets and wraps the same in both cases. The browser synthesizes
-     bold and italic for this face.
-   URLs are relative to this file. */
-@font-face {
-  font-family: "Page Gothic Local";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: local("Century Gothic"), local("CenturyGothic"), local("Century Gothic Regular");
-}
-
-@font-face {
-  font-family: "Page Gothic Local";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: local("Century Gothic Bold"), local("CenturyGothic-Bold");
-}
-
-@font-face {
-  font-family: "Page Gothic Local";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: local("Century Gothic Italic"), local("CenturyGothic-Italic");
-}
-
-@font-face {
-  font-family: "Page Gothic Local";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: local("Century Gothic Bold Italic"), local("CenturyGothic-BoldItalic");
-}
-
-@font-face {
-  font-family: "Page Gothic";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  size-adjust: 115%;
-  ascent-override: 87.5%;
-  descent-override: 19.1%;
-  line-gap-override: 0%;
-  src: url("../fonts/DidactGothic/didact-gothic-latin-400-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Page Gothic";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  size-adjust: 115%;
-  ascent-override: 87.5%;
-  descent-override: 19.1%;
-  line-gap-override: 0%;
-  src: url("../fonts/DidactGothic/didact-gothic-latin-ext-400-normal.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-/* ===================================================================== Tokens
-   Fonts: --font-text is the whole page; --font-mono is code and BibTeX.
-   Layout: column widths in % of the text block, unitless so calc() can
-   combine them; main + gutter + side must stay at or under 100.
-   Colours: a light set here and a dark set below. */
+/* ===================================================================== Colours
+   Change the page's colours here. */
 :root {
-  --font-text: "Page Gothic Local", "Page Gothic", "Century Gothic", CenturyGothic, "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  /* OmniRe-style sunny pastels and candy pills, with the reds and blues of
+     UW-Madison, Sky Lab and zhengyangwan.com; navy headings. */
+  --ink: #16233f;        /* headings, table rules, bold labels */
+  --venue: #555;
+  --link: #0f6ac4; /* dark enough for AA on the tinted band */
+  --link-hover: #125594;
 
-  --main: 55; /* main column: text, figures, tables */
-  --gutter: 4; /* space between the two columns */
-  --side: 32; /* margin column: captions, sidenotes, affiliations */
-  --wide: calc(var(--main) + var(--gutter) + var(--side));
+  /* Gradient band: page header and every section with "is-gradient" */
+  --band-1: #d6eeff;
+  --band-2: #ebf8f0;
+  --band-3: #fff0bd;
 
-  --text-size: 1.15rem; /* 17.25px at the 15px root */
-  --text-leading: 1.7;
-  --note-size: 0.95rem; /* captions, sidenotes, margin notes */
-  --note-leading: 1.55;
+  /* Method name in the title: four colours that drift across the letters */
+  --name-1: #e53935;
+  --name-2: #ff8f1f;
+  --name-3: #1fb6e0;
+  --name-4: #2f6fe4;
 
-  color-scheme: light;
-  --bg: #ffffff;
-  --text: #1f2023; /* body text */
-  --muted: #6b6e74; /* affiliations, footer, small labels */
-  --heading: #16233f; /* title and section headings */
-  --accent: #b4161b; /* links, "ours" */
-  --rule: #dfe2e7; /* hairlines: code box, footer */
-  --rule-strong: #1f2023; /* table rules */
-  --link-line: #c9ccd2; /* underline in the link row */
-  --figure-bg: transparent; /* backing behind figures */
-  --placeholder: #eceef1; /* empty video frames */
+  /* Pill buttons: start and end colour of each fill. */
+  --pill-warm-1: #e42a2a;
+  --pill-warm-2: #f06a16;
+  --pill-cool-1: #0e9bc8;
+  --pill-cool-2: #2563eb;
+  --pill-dark-1: #6b7c93;
+  --pill-dark-2: #52657d;
+  --pill-pulse: rgba(31, 160, 224, 0.45);
+
+  --tagline: #d32f2f;   /* large line above the videos */
+  --row-ours: #e3f3fe;  /* highlighted table row */
+  --caption: #555;
+  --radius: 15px;       /* corners of photos, videos and white cards */
 }
 
-/* Explicit choice from the theme toggle */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #111113;
-  --text: #e6e6e8;
-  --muted: #a1a1a6;
-  --heading: #e6ebf5;
-  --accent: #ff7b72;
-  --rule: #3a3a3d;
-  --rule-strong: #c8c8cc;
-  --link-line: #55555a;
-  --figure-bg: #ffffff; /* paper figures are drawn for a white page */
-  --placeholder: #242426;
-}
-
-/* No stored choice (or no script): follow the system. Same values as above. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --bg: #111113;
-    --text: #e6e6e8;
-    --muted: #a1a1a6;
-    --heading: #e6ebf5;
-    --accent: #ff7b72;
-    --rule: #3a3a3d;
-    --rule-strong: #c8c8cc;
-    --link-line: #55555a;
-    --figure-bg: #ffffff;
-    --placeholder: #242426;
-  }
-}
-
-/* ===================================================================== Page box */
-html {
-  font-size: 15px;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  width: 87.5%;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 12.5%;
-  font-family: var(--font-text);
-  background-color: var(--bg);
-  color: var(--text);
-  max-width: 1400px;
-  counter-reset: sidenote-counter;
-  /* Kerning off: the bundled Didact Gothic kerns the space before D, M, P, H,
-     F and B to about twice its width, which leaves holes between words. */
-  font-kerning: none;
-}
-
-article {
-  padding: 0 0 2rem;
-}
-
-section {
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-
-/* Everything sits in the main column unless it says otherwise. */
-article > header > *,
-article > section > * {
-  max-width: calc(var(--main) * 1%);
-}
-
-/* Main column + gutter + margin column. */
-article .fullwidth,
-article > header > .site-bar,
-article > header > .byline,
-article > header > figure,
-article > section > figure {
-  max-width: calc(var(--wide) * 1%);
-}
-
-/* ===================================================================== Type */
-h1,
-h2,
-h3,
-h4 {
-  font-weight: 400;
-  color: var(--heading);
-}
-
-h1 {
-  margin-top: 1.5rem;
-  margin-bottom: 1.4rem;
-  font-size: 2.2rem;
-  line-height: 1.22;
-}
-
-h2 {
-  margin-top: 3rem;
-  margin-bottom: 1rem;
-  font-size: 1.6rem;
-  line-height: 1.25;
-}
-
-h3 {
-  margin-top: 2.2rem;
-  margin-bottom: 0.6rem;
-  font-size: 1.25rem;
-  line-height: 1.3;
-}
-
-p,
-dl,
-ol,
-ul {
-  font-size: var(--text-size);
-  line-height: var(--text-leading);
-}
-
-p {
-  margin-top: 1.1rem;
-  margin-bottom: 1.1rem;
-  padding-right: 0;
-  vertical-align: baseline;
-}
-
-article > section > :is(ul, ol, dl) {
-  padding-left: 1.4em;
-}
-
-li:not(:first-child),
-dt:not(:first-child) {
-  margin-top: 0.35rem;
-}
-
-/* The bundled Didact Gothic has no bold, and the browser's synthesized bold
-   is too faint to tell a best value from its neighbours; a thin stroke makes
-   it read as bold. (With Century Gothic installed it adds a little weight to
-   the real bold, which is harmless.) */
-b,
-strong {
-  font-weight: 700;
-  -webkit-text-stroke: 0.035em currentColor;
-}
-
-sup {
-  font-size: 0.68em;
-  line-height: 0;
-}
-
-hr {
-  display: block;
-  height: 1px;
-  border: 0;
-  border-top: 1px solid var(--rule);
-  margin: 2rem 0;
-  padding: 0;
-}
-
-blockquote {
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: 1.2em;
-  border-left: 1px solid var(--rule);
-}
-
-/* Tufte's opening small caps: <span class="newthought">In the beginning</span> */
-span.newthought {
-  font-variant: small-caps;
-  font-size: 1.1em;
-  letter-spacing: 0.02em;
-}
-
-/* Links: accent colour, thin underline set a little below the baseline. */
-a:link,
-a:visited {
-  color: var(--accent);
-  text-decoration-line: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.18em;
+a {
+  color: var(--link);
 }
 
 a:hover {
-  text-decoration-thickness: 0.1em;
+  color: var(--link-hover);
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* ".content .title" outranks Bulma's ".content h2" */
+.title,
+.content .title {
+  color: var(--ink);
 }
 
-img,
-video {
-  display: block;
-  max-width: 100%;
-  height: auto;
+/* ===================================================================== Fonts
+   Self-hosted variable fonts (weights 100 to 900); nothing is loaded from a
+   third-party server. Roboto sets the title, Noto Sans everything else. */
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/Roboto/roboto-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 
-/* ===================================================================== Paper header
-   <header class="paper-header">
-     <nav class="site-bar">links and theme toggle, top right</nav>
-     <h1 class="title">...</h1>
-     <div class="byline">
-       <ol class="paper-authors">...</ol>   main column
-       <div class="paper-affil">...</div>  margin column, beside the rows below
-       <p class="paper-venue">...</p>
-       <p class="paper-summary">...</p>    optional
-       <ul class="paper-links">...</ul>
-     </div>
-     <figure class="teaser">...</figure>
-   </header> */
-
-/* Top bar: a few small muted links and the theme toggle, right-aligned. */
-nav.site-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.4em;
-  padding: 1.2rem 0 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
+/* latin-ext (names such as Božić) is fetched only when a page needs it. Keep it
+   above the latin file: both hold the space, and the later one wins. */
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/NotoSans/noto-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7CA, U+A7D0-A7D1, U+A7D3, U+A7D5-A7D9, U+A7F2-A7FF;
 }
 
-nav.site-bar a:link,
-nav.site-bar a:visited {
-  color: var(--muted);
-  text-decoration: none;
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/NotoSans/noto-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 
-nav.site-bar a:hover {
-  color: var(--accent);
-}
-
-nav.site-bar .site-bar-home {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.site-bar-links {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 1.4em;
-  margin-left: auto; /* stays on the right without a home link */
-}
-
-/* Three icons in the button; CSS shows the one for the current setting. */
-button.theme-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 2em;
-  height: 2em;
-  margin: 0 -0.5em 0 -0.4em;
-  padding: 0;
-  font: inherit;
-  color: var(--muted);
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-button.theme-toggle:hover {
-  color: var(--accent);
-}
-
-button.theme-toggle .icon {
-  display: none;
-  width: 1.15em;
-  height: 1.15em;
-}
-
-html[data-theme-setting="system"] .theme-toggle .icon-system,
-html[data-theme-setting="light"] .theme-toggle .icon-light,
-html[data-theme-setting="dark"] .theme-toggle .icon-dark {
-  display: block;
-}
-
-/* No script, no toggle. */
-html:not([data-theme-setting]) .theme-toggle {
-  display: none;
-}
-
-h1.title {
-  margin-top: 2.2rem;
-  margin-bottom: 1.2rem;
-}
-
-/* Authors, venue, TL;DR and link row in the main column; affiliations and
-   notes beside them in the margin column, spanning those rows so the venue
-   follows the authors directly (the figure grid below uses the same columns). */
-.byline {
-  display: grid;
-  grid-template-columns: calc(var(--main) / var(--wide) * 100%) calc(var(--side) / var(--wide) * 100%);
-  grid-template-rows: repeat(4, auto);
-  column-gap: calc(var(--gutter) / var(--wide) * 100%);
-  align-items: start;
-}
-
-.byline > * {
-  grid-column: 1;
-  min-width: 0;
-}
-
-.byline > .paper-affil {
-  grid-column: 2;
-  grid-row: 1 / -1;
-}
-
-/* One <li> per author, set as running text: "A¹, B², C³". A line may break
-   between authors, never inside a name or between a name and its superscript. */
-ol.paper-authors {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1.1rem;
-  line-height: 1.65;
-}
-
-ol.paper-authors li {
-  display: inline;
-  margin: 0;
-  white-space: nowrap;
-}
-
-ol.paper-authors li:not(:last-child)::after {
-  content: ", ";
-  white-space: normal;
-}
-
-ol.paper-authors a:link,
-ol.paper-authors a:visited {
-  color: inherit;
-  text-decoration: none;
-}
-
-ol.paper-authors a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-}
-
-.paper-affil {
-  padding-top: 0.2rem;
-  font-size: var(--note-size);
-  line-height: var(--note-leading);
-  color: var(--muted);
-}
-
-.paper-affil p {
-  margin: 0;
-  font-size: inherit;
-  line-height: inherit;
-}
-
-.paper-affil p.paper-notes {
-  margin-top: 0.5rem;
-}
-
-.paper-affil sup {
-  margin-right: 0.2em;
-}
-
-/* Venue: the journal or conference name, italic, in the heading colour. */
-p.paper-venue {
-  margin: 1.1rem 0 0;
-  font-size: 1.05rem;
+@font-face {
+  font-family: "Noto Sans";
   font-style: italic;
-  line-height: 1.5;
-  color: var(--heading);
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/NotoSans/noto-sans-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 
-/* Optional TL;DR under the venue. */
-p.paper-summary {
-  margin: 1rem 0 0;
+.publication-authors {
+  font-family: "Noto Sans", sans-serif;
 }
 
-/* Link row: small capitals with an icon, a hairline underline, no boxes.
-   Not ready yet? <a role="link" aria-disabled="true"> without an href. */
-ul.paper-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.7rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.82rem;
-  line-height: 1.4;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+/* ===================================================================== Sections */
+.hero.is-gradient {
+  background: linear-gradient(135deg, var(--band-1), var(--band-2), var(--band-3));
 }
 
-ul.paper-links li {
-  margin: 0;
+.hero > .hero-body {
+  padding: 4rem 1.5rem;
 }
 
-ul.paper-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  white-space: nowrap;
-}
-
-ul.paper-links a:link,
-ul.paper-links a:visited,
-ul.paper-links a[aria-disabled] {
-  color: var(--text);
-  text-decoration: none;
-}
-
-ul.paper-links a span {
-  padding-bottom: 0.1em;
-  border-bottom: 1px solid var(--link-line);
-}
-
-ul.paper-links a:hover {
-  color: var(--accent);
-}
-
-ul.paper-links a:hover span {
-  border-bottom-color: currentColor;
-}
-
-ul.paper-links a .icon {
-  width: 1.25em;
-  height: 1.25em;
-  stroke-width: 1.8;
-}
-
-ul.paper-links a[aria-disabled="true"] {
-  color: var(--muted);
-  cursor: default;
-  pointer-events: none;
-}
-
-ul.paper-links a[aria-disabled="true"] span {
-  border-bottom-color: transparent;
-}
-
-/* Teaser figure right under the header: a figure like any other. */
-article figure.teaser {
-  margin-top: 2.5rem;
-}
-
-/* ===================================================================== Figures
-   <figure><img ...><figcaption><b>Figure 1.</b> ...</figcaption></figure>
-   Media in the main column, caption level with its top in the margin column.
-   Wide diagrams too (see the size cap below). <figure class="fullwidth"> still
-   spans both columns with the caption below, for the rare figure that needs it. */
-article figure {
-  display: grid;
-  grid-template-columns: calc(var(--main) / var(--wide) * 100%) calc(var(--side) / var(--wide) * 100%);
-  column-gap: calc(var(--gutter) / var(--wide) * 100%);
-  align-items: start;
-  margin: 2rem 0 2.2rem;
-  padding: 0;
-  border: 0;
-}
-
-article figure > * {
-  grid-column: 1;
-  min-width: 0;
-}
-
-article figure > figcaption {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-article figure.fullwidth > * {
-  grid-column: 1 / -1;
-}
-
-article figure.fullwidth > figcaption {
-  grid-column: 1;
-  grid-row: auto;
-  margin-top: 0.8rem;
-}
-
-figure img,
-figure video {
-  width: 100%;
-  background: var(--figure-bg);
-}
-
-/* Size cap for figure media: never wider than the main column, never taller
-   than 72% of the screen (a tall figure scales down, keeping its shape), so
-   the caption always has the margin column beside it. */
-article figure > img,
-article figure > picture img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 72vh;
-}
-
-/* A video keeps the column width (it has no size before its poster or data
-   loads); only its height is capped, the picture letterboxed inside. */
-article figure > video {
-  max-height: 72vh;
-}
-
-figcaption,
-.sidenote,
-.marginnote {
-  font-size: var(--note-size);
-  line-height: var(--note-leading);
-}
-
-figcaption {
-  margin: 0;
-}
-
-/* ===================================================================== Sidenotes
-   Numbered:   text<span class="sidenote-number"></span><span class="sidenote">Note.</span> more text
-   Unnumbered: <span class="marginnote">Note.</span>
-   Both go inside a <p> in the main column. Upstream's markup with
-   <label class="margin-toggle sidenote-number"> and <input class="margin-toggle">
-   also works; the checkbox is hidden and the note is always shown. */
-.sidenote,
-.marginnote {
-  float: right;
-  clear: right;
-  width: calc(var(--side) / var(--main) * 100%);
-  margin-right: calc(-1 * (var(--side) + var(--gutter)) / var(--main) * 100%);
-  margin-top: 0.3rem;
-  margin-bottom: 0.6rem;
-  vertical-align: baseline;
+.publication-header {
   position: relative;
 }
 
-.sidenote-number {
-  counter-increment: sidenote-counter;
-}
-
-.sidenote-number::after,
-.sidenote::before {
-  position: relative;
-  vertical-align: baseline;
-  color: var(--accent);
-}
-
-.sidenote-number::after {
-  content: counter(sidenote-counter);
-  font-size: 0.68em;
-  top: -0.6em;
-  left: 0.08em;
-}
-
-.sidenote::before {
-  content: counter(sidenote-counter) "\2002";
-  font-size: 0.8em;
-  top: -0.4em;
-}
-
-input.margin-toggle,
-label.margin-toggle:not(.sidenote-number) {
-  display: none;
-}
-
-/* ===================================================================== Tables
-   <figure class="table">
-     <div class="table-wrapper"><table>...</table></div>
-     <figcaption><b>Table 1.</b> ...</figcaption>
-   </figure>
-   Booktabs rules, tabular figures. Numeric cells: class="num"; your method's
-   row: tr.ours (its name turns accent-coloured); best values in <b>. */
-.table-wrapper {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.table-wrapper table {
-  width: 100%;
-  margin: 0;
-  border-collapse: collapse;
-  border-top: 1.5px solid var(--rule-strong);
-  border-bottom: 1.5px solid var(--rule-strong);
-  font-size: 0.9rem;
-  line-height: 1.4;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.table-wrapper th,
-.table-wrapper td {
-  padding: 0.42em 0.55em;
-  border: 0;
-  text-align: left;
-  vertical-align: baseline;
-  white-space: nowrap;
-}
-
-.table-wrapper th:first-child,
-.table-wrapper td:first-child {
-  padding-left: 0;
-}
-
-.table-wrapper th:last-child,
-.table-wrapper td:last-child {
-  padding-right: 0;
-}
-
-.table-wrapper thead th {
-  font-weight: 400;
-  vertical-align: bottom;
-  white-space: normal; /* long column heads wrap; the numbers below do not */
-  padding-top: 0.6em;
-  padding-bottom: 0.5em;
-  border-bottom: 1px solid var(--rule-strong);
-}
-
-.table-wrapper .num {
-  text-align: right;
-}
-
-.table-wrapper tbody tr:first-child td {
-  padding-top: 0.65em;
-}
-
-.table-wrapper tbody tr:last-child td {
-  padding-bottom: 0.65em;
-}
-
-.table-wrapper td.wrap,
-.table-wrapper th.wrap {
-  white-space: normal;
-}
-
-.table-wrapper tr.ours td:first-child {
-  color: var(--accent);
-}
-
-/* ===================================================================== Code and BibTeX
-   <pre class="bibtex"><code>...</code></pre>; paper.js adds the Copy button. */
-code {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-}
-
-pre {
-  position: relative;
-  margin: 1.1rem 0;
-}
-
-pre > code {
-  display: block;
-  overflow-x: auto;
-  padding: 1rem 5.5rem 1rem 1.1rem;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-}
-
-pre.bibtex > code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.code-copy-btn {
-  position: absolute;
-  top: 0.55rem;
-  right: 0.6rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0.3em 0.45em;
-  font-family: var(--font-text);
-  font-size: 0.72rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  color: var(--muted);
-  background: var(--bg);
-  border: 0;
-  cursor: pointer;
-}
-
-.code-copy-btn:hover,
-.code-copy-btn.copied {
-  color: var(--accent);
-}
-
-.code-copy-btn .icon {
-  width: 1.2em;
-  height: 1.2em;
-}
-
-/* ===================================================================== Video grid
-   <div class="video-grid columns-3 fullwidth">
-     <p class="row-label">...</p>
-     <figure class="clip"><video ...></video><figcaption>...</figcaption></figure> ...
-   </div> */
-.video-grid {
-  display: grid;
-  gap: 0.9rem 1.1rem;
-  margin: 2rem 0;
-}
-
-.video-grid.columns-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.video-grid.columns-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.video-grid.columns-4 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-article .video-grid > figure.clip {
-  display: block;
-  margin: 0;
-}
-
-.video-grid video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: var(--placeholder);
-}
-
-.video-grid figcaption {
-  margin-top: 0.4rem;
+.title.is-3 {
   text-align: center;
 }
 
-.video-grid figcaption.ours {
-  color: var(--accent);
+/* A second heading in the same section */
+.content > .title.is-3:not(:first-child) {
+  margin-top: 3.5rem;
 }
 
-.video-grid > p.row-label {
-  grid-column: 1 / -1;
-  margin: 0.8rem 0 0;
-  font-size: 0.78rem;
-  line-height: 1.3;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
+.title.is-4 {
+  margin-top: 3.5rem;
+  text-align: center;
 }
 
-.video-grid > p.row-label:first-child {
-  margin-top: 0;
+.lead-in {
+  max-width: 47rem;
+  margin: 0 auto;
+  text-align: center;
+  text-wrap: balance;
 }
 
-/* Outcome labels in a caption: small capitals, no box. */
-.tag-pass,
-.tag-fail {
-  margin-left: 0.5em;
-  font-size: 0.78em;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
+/* Small links in the top-right corner of the header */
+.corner-links {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  z-index: 1;
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.875rem;
 }
 
-.tag-fail {
-  color: var(--accent);
+.corner-links a {
+  color: var(--caption);
 }
 
-/* ===================================================================== Comparison slider
-   <figure><img-comparison-slider class="slider-container">
-     <figure slot="first" class="before">...</figure><figure slot="second" class="after">...</figure>
-   </img-comparison-slider><figcaption>...</figcaption></figure>
-   The first four rules follow img-comparison-slider's README (MIT): hide
-   the element until it has upgraded. */
+.corner-links a:hover {
+  text-decoration: underline;
+}
+
+/* ===================================================================== Title
+   ".title" is repeated in the first rule because Bulma resets the weight of
+   every span inside a title. */
+.title.publication-title {
+  margin-bottom: 1.75rem;
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.title .title-name {
+  display: table;
+  margin: 0 auto 0.35rem;
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(45deg, var(--name-1), var(--name-2), var(--name-3), var(--name-4));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: name-shift 5s ease infinite;
+}
+
+.title-rest {
+  display: block;
+  max-width: 64rem;
+  margin: 0 auto;
+  font-size: 2rem;
+  text-wrap: balance;
+}
+
+/* Keeps a hyphenated term such as "Human-AI" on one line */
+.keep {
+  white-space: nowrap;
+}
+
+@keyframes name-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ===================================================================== Authors, venue */
+.publication-authors {
+  max-width: 54rem;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+
+/* index.css sets this colour with !important */
+.publication-authors a {
+  color: var(--link) !important;
+}
+
+.publication-authors a:hover {
+  color: var(--link-hover) !important;
+}
+
+.publication-authors .author-block {
+  white-space: nowrap;
+}
+
+.author-list .author-block:not(:last-child)::after {
+  content: ",";
+}
+
+.affiliation-list .author-block {
+  margin: 0 0.4rem;
+}
+
+.publication-authors sup {
+  margin-left: 0.05em;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: 0.45em;
+}
+
+.affiliation-list sup {
+  margin-right: 0.15em;
+}
+
+/* Envelope for the corresponding author: raised in the author list, on the
+   text line in the note */
+.mail-icon,
+.arrow-icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mail-icon {
+  margin-left: 0.1em;
+  vertical-align: -0.14em;
+}
+
+.author-notes .mail-icon {
+  margin: 0 0.3em 0 0;
+}
+
+.author-notes {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+}
+
+.publication-venue {
+  margin: 0.75rem auto 0;
+  font-size: 1.5rem;
+  color: var(--venue);
+}
+
+/* ===================================================================== Link pills
+   <a class="pill pill-warm" href="..."><svg class="icon">...</svg><span>Paper</span></a>
+   pill-warm, pill-cool or pill-dark sets the fill; "pulse" draws the eye to one. */
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 0.95rem;
+  margin-top: 1.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 25px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pill:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pill:focus-visible {
+  outline: 3px solid var(--name-4);
+  outline-offset: 3px;
+}
+
+.pill-warm {
+  background: linear-gradient(45deg, var(--pill-warm-1), var(--pill-warm-2));
+}
+
+.pill-cool {
+  background: linear-gradient(45deg, var(--pill-cool-1), var(--pill-cool-2));
+}
+
+.pill-dark {
+  background: linear-gradient(45deg, var(--pill-dark-1), var(--pill-dark-2));
+}
+
+.pill[aria-disabled="true"] {
+  color: #5f6670;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+  transform: none;
+  cursor: default;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--pill-pulse);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+/* Sprite icons: 2px strokes on a 24px grid */
+svg.icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===================================================================== Tagline */
+.tagline-title {
+  margin: 2.75rem auto 2.25rem;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--tagline);
+}
+
+/* ===================================================================== Figures and videos
+   <figure class="paper-figure is-wide">  up to 1100px, for dense diagrams
+   <figure class="paper-figure">          up to 860px
+   teaser-figure  up to 720px, so the abstract starts near the first screen
+   figure-card  white rounded card, for paper figures on a gradient band
+   is-rounded   rounded corners, for photos and videos */
+.paper-figure {
+  max-width: 860px;
+  margin: 2.5rem auto 0;
+}
+
+.paper-figure.is-wide {
+  max-width: 1100px;
+}
+
+.paper-figure.teaser-figure {
+  max-width: 720px;
+}
+
+.paper-figure img,
+.paper-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.is-rounded img,
+.is-rounded video,
+.is-rounded img-comparison-slider {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.figure-card {
+  padding: 1rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 18px rgba(22, 35, 63, 0.08);
+}
+
+.paper-figure figcaption {
+  max-width: 54rem;
+  margin: 1rem auto 0;
+  font-size: 0.95rem;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--caption);
+}
+
+.paper-figure figcaption b {
+  color: var(--ink);
+}
+
+/* Text that follows a figure */
+.paper-figure + .content {
+  margin-top: 2.5rem;
+}
+
+/* Two figures or videos side by side */
+.figure-pair {
+  max-width: 1280px;
+  margin: 2.5rem auto 0;
+}
+
+.figure-pair .paper-figure {
+  max-width: none;
+  margin: 0;
+}
+
+/* Same box for both images, so the two captions start on one line */
+.figure-pair img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+/* ===================================================================== Results table */
+/* "relative" keeps the arrows' hidden text inside the scrolling box */
+.table-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+/* Up and down arrows: the bundled fonts have none */
+.arrow-icon {
+  width: 0.85em;
+  height: 0.85em;
+  stroke-width: 2.5;
+  vertical-align: -0.07em;
+}
+
+.results-table {
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.results-table tr th,
+.results-table tr td {
+  padding: 0.55rem 1rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.results-table tr th:first-child,
+.results-table tr td:first-child {
+  text-align: left;
+}
+
+.results-table thead th {
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.results-table b {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.results-table .ours td {
+  background: var(--row-ours);
+}
+
+.results-table .ours td:first-child {
+  font-weight: 700;
+}
+
+/* ===================================================================== Before / after slider
+   The first four rules follow img-comparison-slider's README (MIT): hide the
+   element until its script has run. */
 img-comparison-slider {
   visibility: hidden;
 }
@@ -927,247 +512,153 @@ img-comparison-slider.rendered [slot="second"] {
   display: unset;
 }
 
-.slider-container {
+img-comparison-slider {
   display: block;
   outline: none;
-  --divider-width: 1px;
-  --divider-color: #000;
-  --default-handle-width: clamp(10px, 5vw, 40px);
-  --default-handle-color: #000;
-}
-
-.slider-container.white {
+  --divider-width: 2px;
   --divider-color: #fff;
   --default-handle-color: #fff;
 }
 
-article img-comparison-slider figure {
-  display: block;
-  position: relative;
-  margin: 0;
-}
-
-img-comparison-slider figure > figcaption {
+img-comparison-slider .slider-label {
   position: absolute;
-  bottom: 0.5rem;
-  padding: 0.15em 0.4em;
-  font-size: 0.75rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  line-height: 1.2;
-  color: #1f2023;
+  bottom: 0.75rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 25px;
 }
 
-img-comparison-slider .before > figcaption {
-  left: 0.5rem;
+img-comparison-slider [slot="first"] .slider-label {
+  left: 0.75rem;
 }
 
-img-comparison-slider .after > figcaption {
-  right: 0.5rem;
+img-comparison-slider [slot="second"] .slider-label {
+  right: 0.75rem;
 }
 
-img-comparison-slider.white figure > figcaption {
-  color: #f4f4f4;
+/* ===================================================================== BibTeX */
+pre.bibtex {
+  padding-top: 1.5rem;
+  position: relative;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
 }
 
-/* ===================================================================== Footer */
-footer.site-footer {
-  max-width: calc(var(--wide) * 1%);
-  padding: 1.2rem 0 3rem;
-  border-top: 1px solid var(--rule);
+.code-copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  font-family: "Noto Sans", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 25px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
 }
 
-footer.site-footer p {
-  max-width: calc(var(--main) / var(--wide) * 100%);
-  margin: 0.3rem 0;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--muted);
+.code-copy-btn:hover,
+.code-copy-btn.copied {
+  color: #fff;
+  background: linear-gradient(45deg, var(--pill-cool-1), var(--pill-cool-2));
 }
 
-footer.site-footer a:link,
-footer.site-footer a:visited {
-  color: inherit;
+.code-copy-btn .icon {
+  width: 1rem;
+  height: 1rem;
 }
 
-/* ===================================================================== Utilities */
+/* ===================================================================== Helpers */
 .visually-hidden {
-  position: absolute !important;
+  position: absolute;
   width: 1px;
   height: 1px;
   margin: -1px;
-  padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
 
-/* Sprite icons: <svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>
-   2px strokes on a 24px grid. */
-.icon {
-  display: inline-block;
-  flex: none;
-  width: 1em;
-  height: 1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vertical-align: -0.125em;
-}
-
-/* Added by paper.js for 250ms during a manual theme switch. */
-@media (prefers-reduced-motion: no-preference) {
-  html.theme-transition,
-  html.theme-transition *,
-  html.theme-transition *::before,
-  html.theme-transition *::after {
-    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ===================================================================== Medium screens
-   900-1099px: less left padding and a slightly wider main column, so the
-   text keeps a readable measure; slightly smaller text. */
-@media (max-width: 1099px) {
-  body {
-    width: 92%;
-    padding-left: 4%;
-    padding-right: 4%;
-    max-width: none;
+/* ===================================================================== Phones */
+@media (max-width: 768px) {
+  .hero > .hero-body {
+    padding: 3rem 1.25rem;
   }
 
-  :root {
-    --main: 58;
-    --gutter: 4;
-    --side: 36;
-    --text-size: 1.08rem;
-    --note-size: 0.9rem;
+  .publication-header > .hero-body {
+    padding-top: 3.75rem;
   }
 
-  /* A results table is too wide for the narrower main column: let it span
-     both columns, caption above it. */
-  article figure.table > * {
-    grid-column: 1 / -1;
+  .title .title-name {
+    font-size: 2.1rem;
   }
 
-  article figure.table > figcaption {
-    grid-column: 1;
-    grid-row: 1;
-    margin-bottom: 0.8rem;
-  }
-}
-
-/* ===================================================================== Narrow screens
-   One column. Captions sit under their figure, affiliations under the
-   authors, and sidenotes and margin notes become indented blocks under the
-   line they belong to; all are always shown (upstream hides captions and
-   notes behind a tap-to-reveal toggle). */
-@media (max-width: 899px) {
-  body {
-    width: 88%;
-    padding-left: 6%;
-    padding-right: 6%;
+  .title-rest {
+    font-size: 1.35rem;
   }
 
-  article > header > *,
-  article > section > *,
-  article .fullwidth,
-  article > header > .site-bar,
-  article > header > .byline,
-  article > header > figure,
-  article > section > figure,
-  footer.site-footer,
-  footer.site-footer p {
-    max-width: 100%;
+  .publication-authors {
+    font-size: 1.05rem !important;
   }
 
-  h1.title {
-    font-size: 1.85rem;
-    margin-top: 1.6rem;
+  .author-notes {
+    font-size: 0.95rem !important;
   }
 
-  h2 {
-    font-size: 1.45rem;
-    margin-top: 2.4rem;
+  .publication-venue {
+    font-size: 1.2rem;
   }
 
-  .byline,
-  article figure {
-    grid-template-columns: minmax(0, 1fr);
-    column-gap: 0;
-  }
-
-  .byline {
-    grid-template-rows: none;
-  }
-
-  .byline > .paper-affil {
-    grid-column: 1;
-    grid-row: auto;
-    padding-top: 0.6rem;
-  }
-
-  article figure > *,
-  article figure.fullwidth > * {
-    grid-column: 1;
-  }
-
-  article figure > figcaption,
-  article figure.fullwidth > figcaption {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 0.7rem;
-  }
-
-  .sidenote,
-  .marginnote {
-    display: block;
-    float: none;
-    width: auto;
-    margin: 0.5rem 0 0.7rem;
-    padding-left: 0.9rem;
-    border-left: 1px solid var(--rule);
-  }
-
-  .video-grid.columns-3,
-  .video-grid.columns-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  ul.paper-links {
-    gap: 0.6rem 1.3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  body {
-    width: 90%;
-    padding-left: 5%;
-    padding-right: 5%;
-  }
-
-  h1.title {
+  .tagline-title {
     font-size: 1.6rem;
   }
 
-  .video-grid.columns-2,
-  .video-grid.columns-3,
-  .video-grid.columns-4 {
-    grid-template-columns: minmax(0, 1fr);
+  .figure-card {
+    padding: 0.5rem;
+  }
+
+  .figure-pair .column + .column {
+    margin-top: 1.25rem;
+  }
+
+  .results-table tr th,
+  .results-table tr td {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+/* ===================================================================== Reduced motion, forced colours */
+@media (prefers-reduced-motion: reduce) {
+  .title .title-name {
+    background-size: 100% 100%;
+    animation: none;
+  }
+
+  .pulse {
+    animation: none;
+  }
+
+  .pill,
+  .pill:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .title .title-name {
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
 }
