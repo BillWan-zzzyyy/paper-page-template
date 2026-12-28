@@ -195,7 +195,9 @@ body {
   color: var(--text);
   max-width: 1400px;
   counter-reset: sidenote-counter;
-  font-kerning: normal;
+  /* Kerning off: the bundled Didact Gothic kerns the space before D, M, P, H,
+     F and B to about twice its width, which leaves holes between words. */
+  font-kerning: none;
 }
 
 article {
